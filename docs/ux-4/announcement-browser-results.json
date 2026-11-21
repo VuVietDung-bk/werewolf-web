@@ -1,0 +1,54 @@
+{
+  "scope": "UX4 announcements: Chromium, HTTP, WebSocket, PostgreSQL14",
+  "checks": [
+    {
+      "case": "lobby-direct-send-without-confirm-player-readonly-and-safe-unicode-text",
+      "result": "pass"
+    },
+    {
+      "case": "announcement-server-unread-clears-from-visible-viewport-and-survives-reload",
+      "result": "pass"
+    },
+    {
+      "case": "full-text-edit-and-player-reaction-appear-live-in-another-session",
+      "result": "pass"
+    },
+    {
+      "case": "delete-confirm-removes-live-row-without-erasing-original-history",
+      "result": "pass"
+    },
+    {
+      "case": "lost-schedule-ack-reload-keeps-timing-and-draft-retry-creates-one-schedule",
+      "result": "pass"
+    },
+    {
+      "case": "schedule-editor-mobile-width-height-and-native-modal-focus",
+      "result": "pass"
+    },
+    {
+      "case": "host-only-schedule-popup-edit-pause-resume-and-single-phase-release",
+      "result": "pass"
+    },
+    {
+      "case": "cancelled-schedule-never-enters-public-timeline",
+      "result": "pass"
+    },
+    {
+      "case": "confirmed-roster-only-publication-updates-members-without-automatic-death-post",
+      "result": "pass"
+    },
+    {
+      "case": "optional-roster-message-and-state-release-together-at-next-phase",
+      "result": "pass"
+    },
+    {
+      "case": "announcement-timeline-scroll-and-fixed-composer-fit-320-390-and-desktop-widths",
+      "result": "pass"
+    },
+    {
+      "case": "postgame-pagination-reveals-deleted-original-and-edits-with-all-writes-locked",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

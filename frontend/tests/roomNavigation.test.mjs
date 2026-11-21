@@ -36,8 +36,8 @@ test('players cannot open host screens or another active private conversation', 
   assert.deepEqual(plain(normalizeRoute(read('#chat/dm/other'), player)), {view:'chat',selection:{channel:'host'}})
 })
 test('a player in the draft keeps a working role selection screen', () => {
-  assert.equal(normalizeRoute(read('#role/mine'), {status:'drafting',is_host:false}).view, 'distribution')
-  assert.equal(normalizeRoute(read('#role/distribution'), {status:'drafting',is_host:false}).view, 'distribution')
+  assert.equal(normalizeRoute(read('#role/mine'), {status:'drafting',is_host:false}).view, 'assignment')
+  assert.equal(normalizeRoute(read('#role/distribution'), {status:'drafting',is_host:false}).view, 'assignment')
 })
 test('host assignments become board during the game, history waits for finish', () => {
   assert.equal(normalizeRoute(read('#role/distribution'), {...room,status:'assigned'}).view, 'assignment')
@@ -47,7 +47,7 @@ test('host assignments become board during the game, history waits for finish', 
 })
 test('normalization converges for every lifecycle and role', () => {
   for (const is_host of [true,false]) for (const status of ['open','closed','drafting','assigned','playing','finished']) {
-    for (const hash of ['#lobby','#catalog','#manage','#distribution','#assignment','#requests','#control','#transcript','#chat/dm/other']) {
+    for (const hash of ['#lobby','#catalog','#manage','#distribution','#assignment','#requests','#control','#transcript','#chat/dm/other','#management/settings','#management/members']) {
       let route = read(hash), settled = false
       const visited = new Set()
       for (let i=0;i<5;i++) {
@@ -59,4 +59,25 @@ test('normalization converges for every lifecycle and role', () => {
       assert.ok(settled,`${status}/${is_host}/${hash} does not converge`)
     }
   }
+})
+test('management settings are host-only and lifecycle routes stay in useful screens',()=>{
+  assert.equal(read('#management/settings').view,'settings')
+  assert.equal(read('#management/members').view,'members')
+  assert.equal(routeHash({view:'settings'}),'#management/settings')
+  assert.equal(normalizeRoute(read('#management/settings'),{is_host:false,status:'playing'}).view,'lobby')
+  assert.equal(normalizeRoute(read('#management/settings'),{is_host:true,status:'finished'}).view,'lobby')
+  assert.equal(normalizeRoute(read('#management/members'),{is_host:true,status:'playing'}).view,'control')
+  assert.equal(normalizeRoute(read('#management/members'),{is_host:false,status:'playing'}).view,'lobby')
+})
+
+test('player management exposes help and results without host operation routes',()=>{
+ assert.equal(read('#management/help').view,'help')
+ assert.equal(routeHash({view:'help'}),'#management/help')
+ for(const status of ['open','closed','drafting','assigned','playing']){
+  assert.equal(normalizeRoute(read('#management/game'),{is_host:false,status}).view,'lobby')
+  assert.equal(normalizeRoute(read('#management/members'),{is_host:false,status}).view,'lobby')
+ }
+ assert.equal(normalizeRoute(read('#management/game'),{is_host:false,status:'finished'}).view,'game')
+ assert.equal(normalizeRoute(read('#management/game'),{is_host:true,status:'open'}).view,'lobby')
+ assert.equal(normalizeRoute(read('#management/requests'),{is_host:true,status:'finished'}).view,'transcript')
 })

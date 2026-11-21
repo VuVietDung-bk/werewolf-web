@@ -6,7 +6,7 @@ let hydrated=false
 let pending:ReturnType<typeof setTimeout>|null=null
 let generation=0
 export function positionGeneration(){return generation}
-const sourceKey=/^(chat|private_message|role_request):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const sourceKey=/^(chat|private_message|role_request|announcement|vote_activity):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 function valid(value:unknown):value is ChatAnchor {
   if(!value||typeof value!=='object')return false

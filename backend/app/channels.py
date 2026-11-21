@@ -46,6 +46,7 @@ class AddressedMessage(BaseModel):
     model_config = ConfigDict(extra="forbid")
     client_request_id: UUID
     text: str = Field(min_length=1, max_length=2000)
+    publish_timing: Literal["immediate", "next_phase"] = "immediate"
 
     @model_validator(mode="after")
     def normalize(self):
@@ -56,7 +57,7 @@ class AddressedMessage(BaseModel):
 
 
 class MessageAck(BaseModel):
-    source_kind: Literal["chat"] = "chat"
+    source_kind: Literal["chat", "announcement", "scheduled_announcement"] = "chat"
     id: UUID
     repeated: bool
 
@@ -113,10 +114,11 @@ async def visible_channels(db: AsyncSession, room_id: UUID, user: User) -> list[
             can_send = context.can_send_host and not departed
         else:
             name = "Thông báo" if kind == "announcement" else "Vote"
+            can_send = kind == "announcement" and host and not finished
         reason = readonly_reason(kind, key, room, context, host, departed) if not can_send else None
         result.append(ChannelRef(id=channel.id, kind=kind, name=name,
             unread=channel.id in unread,
-            capabilities=Capabilities(send=can_send, react=can_send and kind in {'common','team','moderator_dm'}, submit_request=submit_request), readonly_reason=reason,
+            capabilities=Capabilities(send=can_send, react=context.can_send_common if kind=='announcement' else can_send and kind in {'common','team','moderator_dm'}, submit_request=submit_request), readonly_reason=reason,
             team_label=key if kind == "team" else None, participant_user_id=participant, departed=departed,
             last_activity_id=activity.get(('host' if kind == 'moderator_dm' else kind,
                                            key if kind == 'team' else None, participant))))
@@ -127,7 +129,7 @@ def readonly_reason(kind: str, key: str, room: Room, context: ChatContext, host:
     if room.status == "finished":
         return "Ván đã kết thúc · Lịch sử chỉ đọc."
     if kind == "announcement":
-        return "Thông báo dùng công cụ đăng riêng của quản trò."
+        return "Chỉ quản trò được gửi thông báo. Bạn có thể đọc và dùng reaction khi được phép chat chung."
     if kind == "vote":
         return "Dùng biểu mẫu vote khi quản trò mở vòng."
     if departed:
@@ -178,6 +180,11 @@ async def send_addressed_message(room_id: UUID, channel_id: UUID, body: Addresse
                 or (member.left_at is not None and room.status != "finished")):
             raise HTTPException(status_code=403, detail="Không có quyền vào phòng")
     channel = await resolve_channel(db, room_id, channel_id, user)
+    if channel.kind == "announcement":
+        from app.announcement_commands import send_announcement
+        return MessageAck(**await send_announcement(db,room,channel,user,body))
+    if body.publish_timing != "immediate":
+        raise HTTPException(status_code=422, detail="Kênh này không hỗ trợ hẹn chuyển pha")
     if channel.kind not in {"common", "team", "moderator_dm"}:
         raise HTTPException(status_code=409, detail="Kênh này không nhận tin nhắn thường")
     kind = "host" if channel.kind == "moderator_dm" else channel.kind

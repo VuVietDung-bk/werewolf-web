@@ -1,0 +1,1443 @@
+{
+  "events": [
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:29.771012Z",
+      "id": "bc283c72-a202-4b1d-aaf1-f55cdc034a01",
+      "kind": "room.created",
+      "payload": {
+        "name": "Ván tích hợp G1",
+        "seat_limit": 3
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 1,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:30.183399Z",
+      "id": "aadd454c-4a4a-4fcf-b643-2e805f64a3cd",
+      "kind": "member.joined",
+      "payload": {
+        "policy": "postgame-full-v1",
+        "seat_number": 1,
+        "user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 2,
+      "subject_name": "G1 An",
+      "subject_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 Bình",
+      "actor_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:30.697502Z",
+      "id": "3d4558a3-f29c-47d2-be6b-861f9f09f883",
+      "kind": "member.joined",
+      "payload": {
+        "policy": "postgame-full-v1",
+        "seat_number": 2,
+        "user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 3,
+      "subject_name": "G1 Bình",
+      "subject_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 Cúc",
+      "actor_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:31.172891Z",
+      "id": "707d254f-f32a-474f-8f65-b46db84f8a83",
+      "kind": "member.joined",
+      "payload": {
+        "policy": "postgame-full-v1",
+        "seat_number": 3,
+        "user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 4,
+      "subject_name": "G1 Cúc",
+      "subject_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": "91e9f537-27ba-41d1-9214-7d1d036ff9b9",
+      "created_at": "2026-11-21T11:06:31.714489Z",
+      "id": "0fcab3d4-977b-4311-ade2-37d907ae8576",
+      "kind": "chat.sent",
+      "payload": {
+        "channel": "common",
+        "participant_user_id": null,
+        "phase_type": null,
+        "recipient_ids": [],
+        "request": {
+          "channel": "common",
+          "participant_user_id": null,
+          "team_label": null,
+          "text": "Sảnh G1 · xin chào 🐺"
+        },
+        "round_number": 0,
+        "team_label": null
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 5,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:33.896868Z",
+      "id": "33bcb47b-9c63-44dd-ae8a-b9305347e559",
+      "kind": "role.created",
+      "payload": {
+        "description": "Mô tả đầy đủ: dùng ngày hoặc đêm, quản trò xét. <b>Văn bản</b> 🐺",
+        "faction_label": "Sói",
+        "host_contact": {
+          "can_initiate": true,
+          "initiate_phases": [
+            "day",
+            "night"
+          ],
+          "reply_allowed": true,
+          "when_dead": false
+        },
+        "icon_id": null,
+        "icon_key": "auto",
+        "id": "3359bce0-89c9-464b-aa2b-f7da85b3d94f",
+        "name": "Sói G1",
+        "quantity": 0,
+        "request_phases": [
+          "day",
+          "night"
+        ],
+        "request_when_dead": false,
+        "role_kind": "active",
+        "seer_result": "Ác",
+        "team_chat_label": "Bầy G1"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "3359bce0-89c9-464b-aa2b-f7da85b3d94f": "Sói G1"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 6,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": 0,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:34.082141Z",
+      "id": "77c85531-9ed7-4fb6-b668-e3646ca5d245",
+      "kind": "role.quantity_updated",
+      "payload": {
+        "name": "Sói G1",
+        "previous": 0,
+        "quantity": 2,
+        "role_id": "3359bce0-89c9-464b-aa2b-f7da85b3d94f"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "3359bce0-89c9-464b-aa2b-f7da85b3d94f": "Sói G1"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 7,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:34.609594Z",
+      "id": "2f5eb0b4-24b8-416d-a630-8d6675c9728d",
+      "kind": "role.created",
+      "payload": {
+        "description": "Mô tả đầy đủ: dùng ngày hoặc đêm, quản trò xét. <b>Văn bản</b> 🐺",
+        "faction_label": "Làng",
+        "host_contact": {
+          "can_initiate": true,
+          "initiate_phases": [
+            "day",
+            "night"
+          ],
+          "reply_allowed": true,
+          "when_dead": false
+        },
+        "icon_id": null,
+        "icon_key": "auto",
+        "id": "e4af4d3f-8a08-4d32-9957-4b0c2244cba7",
+        "name": "Tiên Tri G1",
+        "quantity": 0,
+        "request_phases": [
+          "day",
+          "night"
+        ],
+        "request_when_dead": false,
+        "role_kind": "active",
+        "seer_result": "Thiện",
+        "team_chat_label": null
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "e4af4d3f-8a08-4d32-9957-4b0c2244cba7": "Tiên Tri G1"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 8,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": 0,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:35.052489Z",
+      "id": "f70d4bc0-aff3-4758-b919-98a22332136a",
+      "kind": "role.quantity_updated",
+      "payload": {
+        "name": "Tiên Tri G1",
+        "previous": 0,
+        "quantity": 1,
+        "role_id": "e4af4d3f-8a08-4d32-9957-4b0c2244cba7"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "e4af4d3f-8a08-4d32-9957-4b0c2244cba7": "Tiên Tri G1"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 9,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "3d5f8a70-ac56-431e-84f5-66b692542abe",
+      "created_at": "2026-11-21T11:06:35.481442Z",
+      "id": "93c9c40a-13e5-40eb-bcdb-879bb26d3f44",
+      "kind": "room.settings_updated",
+      "payload": {
+        "name": "Ván tích hợp G1",
+        "registration_open": false,
+        "request": {
+          "expected_settings_version": null,
+          "name": "Ván tích hợp G1",
+          "registration_open": false,
+          "seat_limit": 3
+        },
+        "seat_limit": 3
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 10,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:36.184682Z",
+      "id": "055fe3d0-424a-4211-ad7f-77e236d03d3b",
+      "kind": "roles.distributed",
+      "payload": {
+        "assignments": [
+          {
+            "role_id": "3359bce0-89c9-464b-aa2b-f7da85b3d94f",
+            "user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+          },
+          {
+            "role_id": "3359bce0-89c9-464b-aa2b-f7da85b3d94f",
+            "user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd"
+          },
+          {
+            "role_id": "e4af4d3f-8a08-4d32-9957-4b0c2244cba7",
+            "user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+          }
+        ],
+        "mode": "random"
+      },
+      "phase_type": null,
+      "reason": null,
+      "references": {
+        "3359bce0-89c9-464b-aa2b-f7da85b3d94f": "Sói G1",
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An",
+        "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình",
+        "e4af4d3f-8a08-4d32-9957-4b0c2244cba7": "Tiên Tri G1",
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": null,
+      "sequence": 11,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "08c60f00-9acf-4640-8260-eb9ae4d35bc0",
+      "created_at": "2026-11-21T11:06:36.431747Z",
+      "id": "611971d8-1441-445f-b76f-f6cd9e3d7d64",
+      "kind": "game.started",
+      "payload": {
+        "phase_type": "day",
+        "request": {},
+        "round_number": 0
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 12,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": "329e719d-1f44-4a3c-b5f9-4a3d43c2825d",
+      "created_at": "2026-11-21T11:06:37.284476Z",
+      "id": "bec912f8-cd84-4460-b359-bd504e30da1b",
+      "kind": "chat.sent",
+      "payload": {
+        "channel": "common",
+        "participant_user_id": null,
+        "phase_type": "day",
+        "recipient_ids": [],
+        "request": {
+          "channel": "common",
+          "participant_user_id": null,
+          "team_label": null,
+          "text": "Ngày 0 vẫn trò chuyện được"
+        },
+        "round_number": 0,
+        "team_label": null
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 13,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 Bình",
+      "actor_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "after": null,
+      "before": null,
+      "client_request_id": "a6c33d54-910c-4be2-be1a-065809ab5dea",
+      "created_at": "2026-11-21T11:06:38.104046Z",
+      "id": "26a34eed-f486-4876-88f3-13c4530d8d53",
+      "kind": "chat.sent",
+      "payload": {
+        "channel": "common",
+        "participant_user_id": null,
+        "phase_type": "day",
+        "recipient_ids": [],
+        "request": {
+          "channel": "common",
+          "participant_user_id": null,
+          "team_label": null,
+          "text": "Tin được commit khi bạn mất mạng"
+        },
+        "round_number": 0,
+        "team_label": null
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 14,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": "23ff3235-450c-4c63-9740-747e6876a0c7",
+      "created_at": "2026-11-21T11:06:39.093919Z",
+      "id": "07b4ae49-af8d-42ec-bdff-f407021e9a7e",
+      "kind": "chat.sent",
+      "payload": {
+        "channel": "common",
+        "participant_user_id": null,
+        "phase_type": "day",
+        "recipient_ids": [],
+        "request": {
+          "channel": "common",
+          "participant_user_id": null,
+          "team_label": null,
+          "text": "Nháp G1 lúc mất mạng"
+        },
+        "round_number": 0,
+        "team_label": null
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 15,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "8cb4ec1e-7915-41cc-9327-3c96e65ba8d0",
+      "created_at": "2026-11-21T11:06:41.031087Z",
+      "id": "c218c1fd-f4d5-4768-91df-8f9cdf8a156b",
+      "kind": "vote.opened",
+      "payload": {
+        "closes_at": "2026-11-21T11:07:41.040825+00:00",
+        "countdown_seconds": 60,
+        "day_number": 0,
+        "visibility": "public",
+        "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 16,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": {
+        "choice": "target",
+        "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+      },
+      "before": null,
+      "client_request_id": "ce8ebefd-73fa-4a2e-af8c-13461982973b",
+      "created_at": "2026-11-21T11:06:42.128241Z",
+      "id": "b394545f-cad2-4ebb-a830-b5b6df6fccc8",
+      "kind": "vote.ballot_submitted",
+      "payload": {
+        "current": {
+          "choice": "target",
+          "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+        },
+        "previous": null,
+        "public_event_id": "deb93644-c46b-43fc-8e65-f55bcc4f69c6",
+        "request": {
+          "choice": "target",
+          "expected_visibility": "public",
+          "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+          "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d"
+        },
+        "visibility": "public"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [
+        "deb93644-c46b-43fc-8e65-f55bcc4f69c6"
+      ],
+      "round_number": 0,
+      "sequence": 17,
+      "subject_name": "G1 Cúc",
+      "subject_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": {
+        "choice": "target",
+        "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+      },
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:42.128241Z",
+      "id": "deb93644-c46b-43fc-8e65-f55bcc4f69c6",
+      "kind": "vote.ballot_published",
+      "payload": {
+        "current": {
+          "choice": "target",
+          "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+        },
+        "day_number": 0,
+        "previous": null,
+        "source_ballot_event_id": "b394545f-cad2-4ebb-a830-b5b6df6fccc8",
+        "text": "vote G1 Cúc",
+        "visibility": "public",
+        "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d",
+        "voter_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An",
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 18,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 Bình",
+      "actor_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "after": {
+        "choice": "skip",
+        "target_user_id": null
+      },
+      "before": null,
+      "client_request_id": "51c6b4b9-62b5-4db4-8eb0-2fa9901f83f1",
+      "created_at": "2026-11-21T11:06:43.182323Z",
+      "id": "f5164620-1d58-4ec1-b355-2851da06a703",
+      "kind": "vote.ballot_submitted",
+      "payload": {
+        "current": {
+          "choice": "skip",
+          "target_user_id": null
+        },
+        "previous": null,
+        "public_event_id": "9b302a87-8001-4661-b183-593ae7f087df",
+        "request": {
+          "choice": "skip",
+          "expected_visibility": "public",
+          "target_user_id": null,
+          "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d"
+        },
+        "visibility": "public"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [
+        "9b302a87-8001-4661-b183-593ae7f087df"
+      ],
+      "round_number": 0,
+      "sequence": 19,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 Bình",
+      "actor_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "after": {
+        "choice": "skip",
+        "target_user_id": null
+      },
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:43.182323Z",
+      "id": "9b302a87-8001-4661-b183-593ae7f087df",
+      "kind": "vote.ballot_published",
+      "payload": {
+        "current": {
+          "choice": "skip",
+          "target_user_id": null
+        },
+        "day_number": 0,
+        "previous": null,
+        "source_ballot_event_id": "f5164620-1d58-4ec1-b355-2851da06a703",
+        "text": "bỏ qua",
+        "visibility": "public",
+        "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d",
+        "voter_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {
+        "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình"
+      },
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 20,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "f2d0448b-3256-4f36-87a5-f7d5c096c8fb",
+      "created_at": "2026-11-21T11:06:43.615496Z",
+      "id": "44e74094-7e98-4f7c-887b-51ea1c5ab4a9",
+      "kind": "vote.closed",
+      "payload": {
+        "day_number": 0,
+        "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 21,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "158f25b5-62ae-408d-843a-587f29337970",
+      "created_at": "2026-11-21T11:06:44.204494Z",
+      "id": "a9832e59-cfe0-4240-a23e-c8c765cde79d",
+      "kind": "vote.decided",
+      "payload": {
+        "day_number": 0,
+        "not_submitted_count": 1,
+        "request": {
+          "decision_text": "Không loại ai ở Ngày 0",
+          "reason": "G1 quản trò tự quyết định, không ép đủ phiếu.",
+          "target_user_id": null,
+          "vote_round_id": "c76ba441-5050-47b7-9c71-febb2c8e4c5d"
+        },
+        "skip_count": 1,
+        "tally": [
+          {
+            "count": 1,
+            "display_name": "G1 Cúc",
+            "seat_number": 3,
+            "target_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+          }
+        ],
+        "visibility": "public",
+        "withdrawn_count": 0
+      },
+      "phase_type": "day",
+      "reason": "G1 quản trò tự quyết định, không ép đủ phiếu.",
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": 0,
+      "sequence": 22,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": {
+        "phase_type": "night",
+        "round_number": 1
+      },
+      "before": {
+        "phase_type": "day",
+        "round_number": 0
+      },
+      "client_request_id": "089ff257-7225-4e0f-b2ec-a894c24cfd3c",
+      "created_at": "2026-11-21T11:06:45.530533Z",
+      "id": "cf1533a4-0357-4d02-a036-965b63dd0adf",
+      "kind": "game.phase_advanced",
+      "payload": {
+        "current": {
+          "phase_type": "night",
+          "round_number": 1
+        },
+        "previous": {
+          "phase_type": "day",
+          "round_number": 0
+        },
+        "request": {
+          "expected_phase_type": "day",
+          "expected_round_number": 0
+        }
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 23,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": "640a6bb9-323d-4f82-9b88-04d76d76753c",
+      "created_at": "2026-11-21T11:06:46.611196Z",
+      "id": "a4b4e3f1-566e-48c8-8de3-8c154a83a672",
+      "kind": "chat.sent",
+      "payload": {
+        "channel": "team",
+        "participant_user_id": null,
+        "phase_type": "night",
+        "recipient_ids": [
+          "4514a65f-7153-4086-b1f6-46fabef43c0e",
+          "7ee8dc59-8a53-40c1-97cf-2eae993715dd"
+        ],
+        "request": {
+          "channel": "team",
+          "participant_user_id": null,
+          "team_label": null,
+          "text": "Trao đổi kín Bầy G1"
+        },
+        "round_number": 1,
+        "team_label": "Bầy G1"
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An",
+        "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 24,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 An",
+      "actor_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "after": null,
+      "before": null,
+      "client_request_id": "58bc9bfe-17e5-4f22-b111-0309b1a01c53",
+      "created_at": "2026-11-21T11:06:47.323738Z",
+      "id": "96f965c0-4387-4000-a84c-09e38bd1bd0a",
+      "kind": "role.request_submitted",
+      "payload": {
+        "phase_type": "night",
+        "request": {
+          "text": "G1 xin đặt hiệu ứng lên đồng đội",
+          "user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+        },
+        "role_id": "3359bce0-89c9-464b-aa2b-f7da85b3d94f",
+        "role_name": "Sói G1",
+        "round_number": 1
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "3359bce0-89c9-464b-aa2b-f7da85b3d94f": "Sói G1",
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 25,
+      "subject_name": "G1 An",
+      "subject_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": {
+        "effects": [
+          "Hiệu ứng từ yêu cầu G1"
+        ],
+        "is_alive": true,
+        "publication_disposition": "published"
+      },
+      "before": {
+        "effects": [],
+        "is_alive": true,
+        "publication_disposition": "published"
+      },
+      "client_request_id": "f9063932-589d-48e6-b0fb-8f5767c15f55",
+      "created_at": "2026-11-21T11:06:48.230568Z",
+      "id": "da1b202d-92b0-44e8-9a66-0903ef54df9e",
+      "kind": "player.add_effect",
+      "payload": {
+        "current": {
+          "effects": [
+            "Hiệu ứng từ yêu cầu G1"
+          ],
+          "is_alive": true,
+          "publication_disposition": "published"
+        },
+        "previous": {
+          "effects": [],
+          "is_alive": true,
+          "publication_disposition": "published"
+        },
+        "request": {
+          "action": "add_effect",
+          "reason": null,
+          "text": "Hiệu ứng từ yêu cầu G1",
+          "user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd"
+        }
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 26,
+      "subject_name": "G1 Bình",
+      "subject_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": "pending",
+      "client_request_id": "efe5e26d-4786-4032-8181-947aa3be5cc2",
+      "created_at": "2026-11-21T11:06:48.512320Z",
+      "id": "708d90de-3958-4f1c-b98e-13227f2ce7e6",
+      "kind": "role.request_reviewed",
+      "payload": {
+        "previous_status": "pending",
+        "request": {
+          "linked_event_ids": [
+            "da1b202d-92b0-44e8-9a66-0903ef54df9e"
+          ],
+          "reply_text": "Đã áp hiệu ứng đúng người được chọn",
+          "request_id": "5c220a45-fc2f-4eae-83bd-460b5c156c5d",
+          "status": "accepted",
+          "user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+        }
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An"
+      },
+      "related_event_ids": [
+        "da1b202d-92b0-44e8-9a66-0903ef54df9e"
+      ],
+      "round_number": 1,
+      "sequence": 27,
+      "subject_name": "G1 An",
+      "subject_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": {
+        "effects": [],
+        "is_alive": false,
+        "publication_disposition": "pending"
+      },
+      "before": {
+        "effects": [],
+        "is_alive": true,
+        "publication_disposition": "published"
+      },
+      "client_request_id": "15208406-e477-489b-8451-26e8e0366d0f",
+      "created_at": "2026-11-21T11:06:49.615542Z",
+      "id": "6876b546-7b7f-4b74-95b0-0239fc888a25",
+      "kind": "player.kill",
+      "payload": {
+        "current": {
+          "effects": [],
+          "is_alive": false,
+          "publication_disposition": "pending"
+        },
+        "previous": {
+          "effects": [],
+          "is_alive": true,
+          "publication_disposition": "published"
+        },
+        "request": {
+          "action": "kill",
+          "reason": null,
+          "text": null,
+          "user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+        }
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 28,
+      "subject_name": "G1 Cúc",
+      "subject_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": "pending",
+      "client_request_id": "f08f1231-2d04-494d-b322-8a26f98a7ec5",
+      "created_at": "2026-11-21T11:06:49.871534Z",
+      "id": "4dcbadca-cb6c-4fa4-8b9a-117c81d15275",
+      "kind": "player.announcement_scheduled",
+      "payload": {
+        "phase_type": "night",
+        "previous_disposition": "pending",
+        "request": {
+          "expected_is_alive": false,
+          "moderator_reason": null,
+          "public_cause": null,
+          "public_message": "Sáng nay công bố người đã mất G1",
+          "publish_notice": false,
+          "publish_timing": "next_phase",
+          "reveal_role": false,
+          "user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+        },
+        "round_number": 1
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 29,
+      "subject_name": "G1 Cúc",
+      "subject_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "7a441480-2cf1-4e39-b17b-9c2abd676dc7",
+      "created_at": "2026-11-21T11:06:50.227900Z",
+      "id": "84017219-74a2-4bf0-8ae5-077361a15f2a",
+      "kind": "event.announcement_message_decided",
+      "payload": {
+        "request": {
+          "channel_id": "6a23d49a-0b2b-4a94-8d57-e2765f766873",
+          "publish_timing": "next_phase",
+          "text": "Bình minh G1 đã đến"
+        },
+        "source_id": "84017219-74a2-4bf0-8ae5-077361a15f2a",
+        "source_kind": "scheduled_announcement"
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 30,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "f184a192-da2d-4a71-a4e1-ff6a089253f3",
+      "created_at": "2026-11-21T11:06:50.547122Z",
+      "id": "9351b409-b605-45f3-aeb2-ceef4b81c290",
+      "kind": "game.paused",
+      "payload": {
+        "phase_type": "night",
+        "reason": "G1 kiểm tra thông báo chưa phát",
+        "request": {
+          "reason": "G1 kiểm tra thông báo chưa phát"
+        },
+        "round_number": 1
+      },
+      "phase_type": "night",
+      "reason": "G1 kiểm tra thông báo chưa phát",
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 31,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "64c2d807-0d0b-4614-bb10-27d8b85ba7fa",
+      "created_at": "2026-11-21T11:06:50.728840Z",
+      "id": "b08594c2-14a5-408d-ba0c-5be7a338b222",
+      "kind": "game.resumed",
+      "payload": {
+        "phase_type": "night",
+        "request": {},
+        "round_number": 1
+      },
+      "phase_type": "night",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 32,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": {
+        "phase_type": "day",
+        "round_number": 1
+      },
+      "before": {
+        "phase_type": "night",
+        "round_number": 1
+      },
+      "client_request_id": "116eb6be-d630-4aaf-9fd2-2be03a3a7469",
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "d869a433-c6d0-4339-a338-91d712bc8caf",
+      "kind": "game.phase_advanced",
+      "payload": {
+        "current": {
+          "phase_type": "day",
+          "round_number": 1
+        },
+        "previous": {
+          "phase_type": "night",
+          "round_number": 1
+        },
+        "request": {
+          "expected_phase_type": "night",
+          "expected_round_number": 1
+        }
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 33,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "6b2eddb6-aec4-4286-a291-66e4e7dddfba",
+      "kind": "player.public_status_changed",
+      "payload": {
+        "display_name": "G1 Cúc",
+        "phase_type": "day",
+        "public_cause": null,
+        "revealed_role_name": null,
+        "round_number": 1,
+        "seat_number": 3,
+        "status": "dead",
+        "user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {
+        "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 34,
+      "subject_name": "G1 Cúc",
+      "subject_user_id": "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3",
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "09c4e108-cc01-429e-83a0-739be594fca9",
+      "kind": "event.custom_announcement",
+      "payload": {
+        "kind": "general",
+        "phase_type": "day",
+        "related_player": null,
+        "round_number": 1,
+        "source_player": null,
+        "text": "Sáng nay công bố người đã mất G1"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 35,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "2cb93e5a-4008-4f0c-9fde-36df4be82eae",
+      "kind": "event.scheduled_announcement_released",
+      "payload": {
+        "kind": "status",
+        "phase_type": "day",
+        "public_event_id": "6b2eddb6-aec4-4286-a291-66e4e7dddfba",
+        "round_number": 1,
+        "scheduled_event_id": "4dcbadca-cb6c-4fa4-8b9a-117c81d15275"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [
+        "6b2eddb6-aec4-4286-a291-66e4e7dddfba",
+        "4dcbadca-cb6c-4fa4-8b9a-117c81d15275"
+      ],
+      "round_number": 1,
+      "sequence": 36,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "cffcc9f5-8d46-432b-86bb-f9c18752f345",
+      "kind": "event.custom_announcement",
+      "payload": {
+        "kind": "general",
+        "phase_type": "day",
+        "related_player": null,
+        "round_number": 1,
+        "source_player": null,
+        "text": "Bình minh G1 đã đến"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 37,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": null,
+      "created_at": "2026-11-21T11:06:50.961478Z",
+      "id": "4b5a0dc5-eeba-46b7-af29-af737dd127ef",
+      "kind": "event.scheduled_announcement_released",
+      "payload": {
+        "kind": "custom",
+        "phase_type": "day",
+        "public_event_id": "cffcc9f5-8d46-432b-86bb-f9c18752f345",
+        "round_number": 1,
+        "scheduled_event_id": "84017219-74a2-4bf0-8ae5-077361a15f2a"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [
+        "cffcc9f5-8d46-432b-86bb-f9c18752f345",
+        "84017219-74a2-4bf0-8ae5-077361a15f2a"
+      ],
+      "round_number": 1,
+      "sequence": 38,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "8c433a74-ae90-40aa-b2ae-d3290b68ac31",
+      "created_at": "2026-11-21T11:06:52.585444Z",
+      "id": "307712b1-6adf-4f5b-a189-939e4dcbc656",
+      "kind": "vote.opened",
+      "payload": {
+        "closes_at": "2026-11-21T11:07:52.593475+00:00",
+        "countdown_seconds": 60,
+        "day_number": 1,
+        "visibility": "secret",
+        "vote_round_id": "1b068194-0192-4b72-b038-f8dd35c180bf"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 39,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 Bình",
+      "actor_user_id": "7ee8dc59-8a53-40c1-97cf-2eae993715dd",
+      "after": {
+        "choice": "target",
+        "target_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+      },
+      "before": null,
+      "client_request_id": "02d76712-dc91-4b11-ab87-f69f6162fd07",
+      "created_at": "2026-11-21T11:06:54.094626Z",
+      "id": "e07f2de8-d5ae-490e-be7b-259fba386fa7",
+      "kind": "vote.ballot_submitted",
+      "payload": {
+        "current": {
+          "choice": "target",
+          "target_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+        },
+        "previous": null,
+        "request": {
+          "choice": "target",
+          "expected_visibility": "secret",
+          "target_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+          "vote_round_id": "1b068194-0192-4b72-b038-f8dd35c180bf"
+        },
+        "visibility": "secret"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 40,
+      "subject_name": "G1 An",
+      "subject_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e",
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "d54d6d80-b2a9-4b4d-bba2-f456598bc1c8",
+      "created_at": "2026-11-21T11:06:55.150253Z",
+      "id": "a98f59e4-51d4-426a-96cd-742b3f8d843d",
+      "kind": "vote.closed",
+      "payload": {
+        "day_number": 1,
+        "vote_round_id": "1b068194-0192-4b72-b038-f8dd35c180bf"
+      },
+      "phase_type": "day",
+      "reason": null,
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 41,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "60025e67-5116-4fc4-bd26-febe8628ce57",
+      "created_at": "2026-11-21T11:06:55.449332Z",
+      "id": "40055348-b261-4938-9985-a6ef7e7c581b",
+      "kind": "vote.decided",
+      "payload": {
+        "day_number": 1,
+        "not_submitted_count": 1,
+        "request": {
+          "decision_text": "Ghi nhận kết quả phiếu kín",
+          "reason": "G1 quản trò tự quyết định, không ép đủ phiếu.",
+          "target_user_id": null,
+          "vote_round_id": "1b068194-0192-4b72-b038-f8dd35c180bf"
+        },
+        "skip_count": 0,
+        "tally": [
+          {
+            "count": 1,
+            "display_name": "G1 An",
+            "seat_number": 1,
+            "target_user_id": "4514a65f-7153-4086-b1f6-46fabef43c0e"
+          }
+        ],
+        "visibility": "secret",
+        "withdrawn_count": 0
+      },
+      "phase_type": "day",
+      "reason": "G1 quản trò tự quyết định, không ép đủ phiếu.",
+      "references": {
+        "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An"
+      },
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 42,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "host"
+    },
+    {
+      "actor_name": "G1 quản trò",
+      "actor_user_id": "e79028a4-bbdf-41aa-97dd-5047c207b9c1",
+      "after": null,
+      "before": null,
+      "client_request_id": "2f17e958-9444-49be-818c-6b0e8f983e5e",
+      "created_at": "2026-11-21T11:06:56.181975Z",
+      "id": "a2827e12-9ae1-4ac5-872d-f65775037c15",
+      "kind": "game.finished",
+      "payload": {
+        "phase_type": "day",
+        "request": {
+          "result_label": "G1 hoàn tất ván",
+          "result_reason": "Quản trò tự quyết định kết quả kiểm tra."
+        },
+        "result_label": "G1 hoàn tất ván",
+        "result_reason": "Quản trò tự quyết định kết quả kiểm tra.",
+        "round_number": 1
+      },
+      "phase_type": "day",
+      "reason": "Quản trò tự quyết định kết quả kiểm tra.",
+      "references": {},
+      "related_event_ids": [],
+      "round_number": 1,
+      "sequence": 43,
+      "subject_name": null,
+      "subject_user_id": null,
+      "visibility": "room"
+    }
+  ],
+  "info": {
+    "ended_at": "2026-11-21T11:06:56.189933Z",
+    "limitation": "Nhật ký ghi lại dữ liệu và thao tác đã diễn ra trên web. Nó không tự chứng minh quản trò áp dụng luật role đúng hoặc ghi nhận việc ngoài web.",
+    "members": {
+      "4514a65f-7153-4086-b1f6-46fabef43c0e": "G1 An",
+      "7ee8dc59-8a53-40c1-97cf-2eae993715dd": "G1 Bình",
+      "e79028a4-bbdf-41aa-97dd-5047c207b9c1": "G1 quản trò",
+      "fcb22ca3-d1d7-4ae1-b189-922f8d5b28b3": "G1 Cúc"
+    },
+    "result_label": "G1 hoàn tất ván",
+    "result_reason": "Quản trò tự quyết định kết quả kiểm tra.",
+    "roles": {
+      "3359bce0-89c9-464b-aa2b-f7da85b3d94f": "Sói G1",
+      "e4af4d3f-8a08-4d32-9957-4b0c2244cba7": "Tiên Tri G1"
+    },
+    "room_id": "8cdd3cd4-92a5-4fab-95f2-e66d4e41c1b4",
+    "room_name": "Ván tích hợp G1"
+  }
+}

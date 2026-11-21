@@ -1,19 +1,29 @@
-# Quy tắc vote mặc định của MVP
+# Quy tắc Vote
 
-Chủ dự án đã chốt quy tắc này khi triển khai bước 5.7a. Vote là công cụ thu phiếu; quản trò quyết định kết quả và mọi thay đổi trạng thái người chơi bằng thao tác riêng. Hệ thống không ép đủ người bỏ phiếu.
+Cập nhật theo UX4 ngày 2026-11-21, thay phần mặc định chỉ có phiếu kín của bước 5.7a. Vote thu phiếu để quản trò quyết định; hệ thống không ép đủ người tham gia, không tự giết người hoặc chuyển pha. [Triển khai UX4, API và kiểm chứng](../ux-4/votes.md).
 
 | Tình huống | Quy tắc |
 | --- | --- |
-| Ngày 0 | Quản trò có thể mở vote ngay từ Ngày 0; không tự mở. |
-| Mở/đóng vòng | Chỉ quản trò mở và có thể đóng sớm; chỉ mở khi trận đang chơi, đang là ban ngày và không tạm dừng. Khi mở, chọn không đếm ngược hoặc tự đóng sau 10–3.600 giây; mốc hết giờ do server lưu và kiểm tra. Có thể đóng vòng khi tạm dừng hoặc khi thiếu phiếu. Mỗi phòng chỉ có một vòng đang mở; có thể mở vòng khác sau khi đóng. |
-| Hết giờ | Phiếu mới/đổi/rút sau mốc hết giờ bị từ chối, kể cả khi trình duyệt chưa kịp tải trạng thái. API ghi đúng một sự kiện `vote.closed` tự động khi lần truy cập tiếp theo nhận ra đã hết giờ. Đồng hồ tính theo thời gian thực, kể cả khi trận đang tạm dừng; quản trò vẫn quyết định kết quả sau khi đóng. |
-| Người gửi phiếu | Thành viên có ghế và **được công bố là sống**; quản trò không có phiếu. Trạng thái chết kín không tự làm mất quyền vote để API không tiết lộ thông tin chưa công bố. |
-| Người được chọn | Ghế đang được công bố là sống, kể cả chính mình. Quản trò xử lý ngoại lệ của role thủ công. |
-| Nội dung phiếu | Chọn một người, bấm Bỏ qua, hoặc không gửi gì. Người đã gửi có thể đổi lựa chọn hoặc rút trước khi vòng đóng. Bỏ qua là một trạng thái đã gửi; rút phiếu trở về trạng thái không tính phiếu. |
-| Khi tạm dừng/ban đêm/vòng đã đóng | Không nhận phiếu mới. Phải đóng vòng đang mở trước khi chuyển pha hoặc kết thúc trận. Màn điều khiển báo vòng còn mở và dẫn sang tab Vote; sau khi đóng, quản trò vẫn phải xác nhận lệnh chuyển pha/kết thúc. Server kiểm tra lại trạng thái để chặn lệnh nếu có thay đổi đồng thời. |
-| Quyền xem trong trận | Người chơi thấy vòng đang mở/đóng và phiếu hiện tại của chính mình; không thấy phiếu hoặc số phiếu của người khác. Quản trò thấy từng phiếu, tổng hợp theo người được chọn, số bỏ qua, đã rút và chưa gửi. |
-| Quyết định | Sau khi đóng vòng, quản trò ghi kết quả và lý do; có thể gắn một người liên quan hoặc để trống. Quyết định có thể khác số đông, hòa hoặc không loại ai. Lưu quyết định không tự công bố, giết, hồi sinh hoặc chuyển pha. |
-| Công bố | Sau khi có quyết định, quản trò có thể chọn công bố kết quả, tên người đã gửi phiếu (không kèm lựa chọn), lý do, hoặc kết hợp các phần này. Ít nhất một phần phải được chọn. Không bấm công bố thì toàn bộ vẫn kín trong trận. Mỗi vòng chỉ công bố một lần; thông báo đã đăng có thể sửa/xóa trên tab Thông báo, bản gốc vẫn nằm trong sự kiện. |
-| Sau trận | Sự kiện mở/đóng, từng phiếu, mọi lần đổi/rút và quyết định được giữ để đưa vào transcript ở bước 8. |
+| Mở vòng | Chỉ quản trò, khi đang chơi/ban ngày/không tạm dừng, kể cả Ngày 0. Một phòng chỉ có một vòng đang mở. Có thể mở vòng khác sau khi đóng. |
+| Chế độ | Quản trò chọn **Công khai** hoặc **Bí mật**, mặc định bí mật. Chế độ bất biến sau khi mở; vòng cũ được migration giữ bí mật. Không thể đổi chế độ để công khai ngược các phiếu kín. |
+| Người gửi/ứng viên | Người có ghế và **được công bố là sống**, kể cả chọn chính mình; quản trò không bỏ phiếu. Chết kín không làm mất quyền vote để tránh lộ thông tin. Role bị động vẫn vote được. Ngoại lệ của role do quản trò quyết định thủ công. |
+| Nháp và chốt | Chọn người hoặc Bỏ qua mới là nháp, chưa gửi API. Bấm **Chốt phiếu** mới ghi. Được đổi/rút tới khi đóng; không gửi gì cũng được. Bỏ qua là phiếu đã gửi; rút không tính như Bỏ qua. |
+| Công khai | Mỗi lần chốt, đổi, bỏ qua hoặc rút tạo một dòng bất biến trong kênh Vote ngay sau commit. Dòng có tác giả thực, lựa chọn hiện tại và lựa chọn trước đó nếu có. Retry cùng lệnh không thêm dòng. |
+| Bí mật | Người chơi chỉ thấy phiếu hiện tại của mình; quản trò thấy toàn bộ phiếu/tổng hợp trong popup. Phiếu kín không tạo dòng công khai, count, badge, cursor hay WebSocket invalidation cho người khác. Kênh vẫn có thông tin mở/đóng vòng công khai. |
+| Đồng hồ | Chọn không đếm ngược hoặc 10–3.600 giây. Server lưu deadline; giao diện dựa thời gian server và đồng hồ đơn điệu của trình duyệt. Đồng hồ vẫn chạy khi tạm dừng. Hết giờ chỉ đóng vote, không quyết định kết quả hoặc chuyển pha. |
+| Đóng vòng | Quản trò được đóng sớm, khi thiếu phiếu hoặc đang tạm dừng. Phiếu mới/đổi/rút sau deadline hoặc đóng vòng bị từ chối, kể cả trình duyệt chưa cập nhật. Chỉ một sự kiện tự đóng được ghi khi API nhận ra đã hết giờ. |
+| Chuyển pha/kết thúc | Phải đóng vòng đang mở trước. Không nhận phiếu khi tạm dừng, ban đêm hoặc vòng đã đóng. Server kiểm tra trạng thái/deadline/quyền sau khóa phòng. Lệnh quản trò chuyển pha/kết thúc vẫn cần xác nhận. |
+| Quyết định | Sau khi đóng, quản trò nhập kết quả và lý do, có thể gắn người liên quan. Được quyết định khác số đông, hòa, thiếu phiếu hoặc không loại ai. Lưu quyết định cần xác nhận và vẫn kín cho đến khi công bố. |
+| Công bố kết quả | Quản trò chọn kết quả, tên người đã gửi phiếu (không kèm lựa chọn), lý do, hoặc kết hợp; cần xác nhận. Tin được đăng vào Thông báo, tách khỏi dòng phiếu công khai. Không công bố review kín. Mỗi vòng công bố một lần; sửa/xóa tin không đổi phiếu, quyết định gốc hoặc trạng thái người chơi. |
+| Lịch sử | Selector cho xem các vòng cũ, giữ đúng chế độ từng vòng. Sau trận, người từng tham gia và đã consent xem mọi lần gửi/đổi/rút, quyết định và lý do qua nhật ký, kể cả vòng bí mật. Kênh Vote giữ các diễn biến đã công khai; không có composer chat thường hoặc reaction. |
 
-API hiện có: `GET /api/rooms/{id}/votes/latest`, `POST /api/rooms/{id}/votes`, `POST /api/rooms/{id}/votes/{vote_id}/ballots`, `POST /api/rooms/{id}/votes/{vote_id}/close`, `GET /api/rooms/{id}/votes/{vote_id}/review` (chỉ quản trò), `POST /api/rooms/{id}/votes/{vote_id}/decision` (chỉ quản trò), `POST /api/rooms/{id}/votes/{vote_id}/publication` (chỉ quản trò), `GET /api/rooms/{id}/votes/publications` (thành viên). `POST /votes` nhận `countdown_seconds` tùy chọn; `null` nghĩa là đóng thủ công. Mỗi POST có `client_request_id`; lệnh lặp đúng mã không tạo thêm tác động. Vòng vote và phiếu được lưu bởi migration `0014_vote_rounds`, mốc hết giờ bởi `0027_vote_countdown`, quyết định bởi `0015_vote_decisions`, lần công bố bởi `0016_vote_publications`. Lần gửi/đổi/rút phiếu, quyết định và công bố đều có sự kiện/outbox trong cùng giao dịch. Sự kiện công khai chỉ chứa dòng chữ đã được quản trò chọn; phiếu và quyết định gốc chỉ ở sự kiện kín cho transcript sau trận.
+API mới để giao diện nhận biết chế độ:
+
+- `GET /api/v2/rooms/{room}/votes`: danh mục vòng công khai tối thiểu, phân trang theo UUID vòng; không có count hoặc trạng thái quyết định kín.
+- `GET /api/v2/rooms/{room}/votes/{vote}`: trạng thái vòng và phiếu của chính actor; count chỉ có giá trị với quản trò.
+- `POST /api/v2/rooms/{room}/votes/{vote}/ballots`: `{client_request_id, expected_visibility, choice, target_user_id?}`. Server tự quyết định mode/quyền; `expected_visibility` chỉ xác nhận UI hiểu đúng mode. Không nhận mode mới hoặc actor tự khai.
+- Timeline/changes/read dùng kênh UUID `vote` của UX3/4, nguồn `vote_activity`; có `round_id` trong query. Cursor được ràng buộc actor/phòng/kênh/vòng, không chứa ordinal công khai.
+
+Các lệnh quản trò tiếp tục dùng `/api/rooms/{room}/votes`: mở vòng nhận thêm `visibility`, cùng `countdown_seconds`; close/review/decision/publication giữ chức năng và quyền cũ. Các endpoint phiếu cũ chỉ hỗ trợ vòng secret; player gọi `latest` hoặc gửi phiếu kiểu cũ vào vòng public nhận 426 để nâng giao diện. Nhờ đó client cũ không hiển thị sai lời nhắc rằng phiếu vẫn kín.
+
+Mỗi lệnh có `client_request_id` và kiểm tra actor/nội dung. Phiếu hiện tại, sự kiện kín, projection công khai, delivery và outbox cùng transaction. Migration **0034_vote_visibility** thêm chế độ và projection, giữ toàn bộ vòng/phiếu cũ là secret. Sau khi có vòng public, migration từ chối downgrade: các phiếu đã công khai không thể bị biến thành dữ liệu được gắn nhãn bí mật.

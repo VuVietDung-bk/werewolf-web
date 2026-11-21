@@ -123,11 +123,11 @@ def main():
 
             nav = ap.get_by_role('navigation', name='Điều hướng phòng')
             nav.get_by_role('button', name='Role', exact=True).click()
-            current = ap.locator('.my-role h3').inner_text()
+            current = ap.locator('.player-role-identity h3').inner_text()
             replacement = next(role for role in roles if role['name'] != current)
             before_version = a.get(base).json()['version']
             command(host, base + f'/game/players/{ids[1]}/actions', action='change_role', role_id=replacement['id'])
-            ap.locator('.my-role h3').get_by_text(replacement['name'], exact=True).wait_for(timeout=3000)
+            ap.locator('.player-role-identity h3').get_by_text(replacement['name'], exact=True).wait_for(timeout=3000)
             assert a.get(base).json()['version'] == before_version
             checks.append('private-role-update-refreshes-current-tab-without-public-room-version-change')
 
@@ -153,7 +153,9 @@ def main():
             reviews = []
             hp.on('request', lambda request: reviews.append(request.url) if '/review' in request.url else None)
             vote = command(host, base + '/votes')
-            hp.locator('.vote-panel').wait_for()
+            hp.locator('.v4-vote-controls').wait_for()
+            hp.get_by_role('button',name='Tổng hợp / Quyết định…',exact=True).click()
+            hp.get_by_role('dialog',name='Tổng hợp phiếu · Ngày 0',exact=True).wait_for()
             hp.wait_for_timeout(300)
             count = len(reviews)
             command(b, base + f"/votes/{vote['vote_round_id']}/ballots", choice='skip')
@@ -164,6 +166,7 @@ def main():
             ap.get_by_text('Thông báo qua provider chung', exact=True).wait_for(timeout=3000)
             checks.append('vote-review-and-announcements-refresh-through-shared-scopes')
 
+            hp.get_by_label('Đóng tổng hợp phiếu',exact=True).click()
             hp.locator('.room-sidebar button .room-entry-name').get_by_text('general', exact=True).click()
             hp.locator('#chat-text').wait_for()
             command(host, base + f"/votes/{vote['vote_round_id']}/close")

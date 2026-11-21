@@ -1,0 +1,38 @@
+{
+  "scope": "Checkpoint F integrated game: Chromium, HTTP/WebSocket, PostgreSQL14, four players/two teams",
+  "checks": [
+    {
+      "case": "F1-lobby-day-zero-common-chat-and-both-teams-readonly-in-day",
+      "result": "pass"
+    },
+    {
+      "case": "F1-F3-two-scoped-dms-passive-can-reply-but-not-request-and-native-family-emoji-roundtrips",
+      "result": "pass"
+    },
+    {
+      "case": "F1-two-teams-send-at-night-and-active-request-review-stays-in-its-own-dm",
+      "result": "pass"
+    },
+    {
+      "case": "F1-F3-team-change-keeps-old-recipient-history-no-new-old-team-delivery-or-new-team-backfill",
+      "result": "pass"
+    },
+    {
+      "case": "F1-F6-mute-rechecks-api-and-hidden-death-plus-eaten-schedule-leave-other-public-views-unchanged",
+      "result": "pass"
+    },
+    {
+      "case": "F4-F5-same-game-public-then-secret-hidden-dead-player-votes-by-public-life-without-observer-signals",
+      "result": "pass"
+    },
+    {
+      "case": "F3-F6-roster-only-publication-and-literal-announcement-do-not-change-each-other",
+      "result": "pass"
+    },
+    {
+      "case": "F6-F7-scheduled-revival-publishes-once-postgame-unifies-private-audit-and-json-csv-order",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

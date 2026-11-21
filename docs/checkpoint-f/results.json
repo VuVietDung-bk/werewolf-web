@@ -1,0 +1,311 @@
+{
+  "date": "2026-11-21",
+  "timezone": "Asia/Bangkok",
+  "checkpoint": "F",
+  "result": "pass",
+  "backend": {
+    "result": "pass",
+    "tests": 124,
+    "new_cases": 3,
+    "summary": "124 passed in 60.82s (0:01:00)",
+    "command": "PYTHONPATH=backend .venv/bin/pytest backend/tests -q --tb=short --maxfail=3"
+  },
+  "frontend": {
+    "result": "pass",
+    "test_files": 7,
+    "build": "TypeScript and Vite production build passed"
+  },
+  "browser": {
+    "result": "pass",
+    "fresh_groups": 52,
+    "command": ".venv/bin/python scripts/run_ux3_browser.py --checks checkpoint-f virtual reactions chat --skip-build",
+    "reports": {
+      "integrated": {
+        "scope": "Checkpoint F integrated game: Chromium, HTTP/WebSocket, PostgreSQL14, four players/two teams",
+        "checks": [
+          {
+            "case": "F1-lobby-day-zero-common-chat-and-both-teams-readonly-in-day",
+            "result": "pass"
+          },
+          {
+            "case": "F1-F3-two-scoped-dms-passive-can-reply-but-not-request-and-native-family-emoji-roundtrips",
+            "result": "pass"
+          },
+          {
+            "case": "F1-two-teams-send-at-night-and-active-request-review-stays-in-its-own-dm",
+            "result": "pass"
+          },
+          {
+            "case": "F1-F3-team-change-keeps-old-recipient-history-no-new-old-team-delivery-or-new-team-backfill",
+            "result": "pass"
+          },
+          {
+            "case": "F1-F6-mute-rechecks-api-and-hidden-death-plus-eaten-schedule-leave-other-public-views-unchanged",
+            "result": "pass"
+          },
+          {
+            "case": "F4-F5-same-game-public-then-secret-hidden-dead-player-votes-by-public-life-without-observer-signals",
+            "result": "pass"
+          },
+          {
+            "case": "F3-F6-roster-only-publication-and-literal-announcement-do-not-change-each-other",
+            "result": "pass"
+          },
+          {
+            "case": "F6-F7-scheduled-revival-publishes-once-postgame-unifies-private-audit-and-json-csv-order",
+            "result": "pass"
+          }
+        ],
+        "page_errors": []
+      },
+      "virtual": {
+        "scope": "UX3 virtual history: Chromium + PostgreSQL14, 10000 real fixture messages",
+        "checks": [
+          "10000-history-items-loaded-through-bounded-http-pages",
+          "scroll-10000-items-keeps-bounded-dom-with-variable-height",
+          "focused-editor-survives-window-movement-in-10000-item-history",
+          "10000-item-mobile-window-stays-bounded-and-resize-keeps-anchor",
+          "unmounted-tail-stays-unread-until-user-jumps-to-visible-row",
+          "live-edit-and-reaction-height-changes-above-viewport-preserve-anchor",
+          "switch-channel-restores-middle-anchor-with-10000-cached-items",
+          "workspace-unmount-restores-anchor-with-one-bounded-page",
+          "reload-seeks-authorized-source-without-history-scan",
+          "middle-window-forward-paging-stays-contiguous-and-jump-latest-fetches-one-page",
+          "mobile-width-and-keyboard-height-preserve-source-anchor",
+          "send-from-restored-history-jumps-to-actual-latest-page",
+          "deleted-saved-anchor-falls-back-to-latest-without-retry-loop",
+          "arrival-after-last-forward-snapshot-is-replayed-once-when-gap-closes",
+          "send-during-initial-history-load-follows-tail-and-discards-stale-window",
+          "session-revocation-clears-position-metadata-without-unmount-repopulation"
+        ],
+        "metrics": {
+          "discovery_seconds": 0.027,
+          "initial_heap_bytes": 3339736,
+          "load_10000_seconds": 37.134,
+          "history_http_pages": 335,
+          "loaded_heap_bytes": 9944040,
+          "loaded_dom_nodes": 356,
+          "max_rendered_rows": 30,
+          "scroll_two_frames_p95_ms": 39.4,
+          "mobile_390_rendered_rows": 23,
+          "mobile_390_heap_bytes": 10347324,
+          "mobile_320_rendered_rows": 19,
+          "mobile_320_heap_bytes": 10316784
+        },
+        "page_errors": [],
+        "note": "Fixture bulk insertion models past committed public history; pagination, live messages/revisions/read ACK use real HTTP. Headless local measurements are not a 500-user or physical-phone load test."
+      },
+      "reactions": {
+        "scope": "UX3 reactions: real Chromium/HTTP/WS/PostgreSQL14",
+        "checks": [
+          {
+            "case": "unicode-zwj-family-kept-whole-safe-text-and-realtime-count",
+            "result": "pass"
+          },
+          {
+            "case": "two-actors-share-count-and-toggle-only-own-reaction",
+            "result": "pass"
+          },
+          {
+            "case": "picker-search-keyboard-and-escape-focus",
+            "result": "pass"
+          },
+          {
+            "case": "reaction-change-does-not-create-unread-chat",
+            "result": "pass"
+          },
+          {
+            "case": "private-message-reaction-does-not-leak-frame-or-catalog-to-third-player",
+            "result": "pass"
+          },
+          {
+            "case": "one-way-and-two-way-dm-sources-react-independently-for-both-sides",
+            "result": "pass"
+          },
+          {
+            "case": "team-reaction-follows-day-night-channel-policy",
+            "result": "pass"
+          },
+          {
+            "case": "mute-blocks-reaction-and-unmute-refreshes-controls-with-draft-intact",
+            "result": "pass"
+          },
+          {
+            "case": "lost-ack-retries-same-id-and-new-opposite-intent-invalidates-stale-command",
+            "result": "pass"
+          },
+          {
+            "case": "late-reaction-response-does-not-enter-a-different-channel",
+            "result": "pass"
+          },
+          {
+            "case": "deleted-source-retains-reactions-postgame-and-full-journal-keeps-add-remove-noop",
+            "result": "pass"
+          }
+        ],
+        "page_errors": []
+      },
+      "chat": {
+        "scope": "UX3 first slice: real API, production frontend, disposable PostgreSQL14",
+        "checks": [
+          {
+            "case": "paginated-grouped-rows-day-phase-multiline-long-name",
+            "result": "pass"
+          },
+          {
+            "case": "prepend-anchor-and-incoming-message-do-not-jump-reader",
+            "result": "pass"
+          },
+          {
+            "case": "restore-channel-position-with-loaded-history",
+            "result": "pass"
+          },
+          {
+            "case": "jump-to-latest-and-follow-at-bottom",
+            "result": "pass"
+          },
+          {
+            "case": "shift-enter-ime-enter-send-and-alias-expansion",
+            "result": "pass"
+          },
+          {
+            "case": "drafts-channel-workspace-reload-user-isolation",
+            "result": "pass"
+          },
+          {
+            "case": "emoji-search-vietnamese-alias-family-recent-keyboard-focus",
+            "result": "pass"
+          },
+          {
+            "case": "html-literal-and-unicode-roundtrip",
+            "result": "pass"
+          },
+          {
+            "case": "lost-ack-retains-draft-reload-retry-idempotent",
+            "result": "pass"
+          },
+          {
+            "case": "late-ack-does-not-clear-new-draft",
+            "result": "pass"
+          },
+          {
+            "case": "original-phase-markers-survive-phase-transition",
+            "result": "pass"
+          },
+          {
+            "case": "fixed-composer-layout-1440",
+            "result": "pass",
+            "metrics": {
+              "width": 1440,
+              "height": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "composerBottom": 880
+            }
+          },
+          {
+            "case": "fixed-composer-layout-390",
+            "result": "pass",
+            "metrics": {
+              "width": 390,
+              "height": 844,
+              "scrollWidth": 390,
+              "scrollHeight": 844,
+              "composerBottom": 824
+            }
+          },
+          {
+            "case": "fixed-composer-layout-320",
+            "result": "pass",
+            "metrics": {
+              "width": 320,
+              "height": 480,
+              "scrollWidth": 320,
+              "scrollHeight": 480,
+              "composerBottom": 460
+            }
+          },
+          {
+            "case": "edit-delete-menu-and-delayed-edit-does-not-leak-into-general",
+            "result": "pass"
+          },
+          {
+            "case": "finished-readonly-transcript-original-edit-delete-retained-once",
+            "result": "pass"
+          },
+          {
+            "case": "logout-clears-private-drafts",
+            "result": "pass"
+          }
+        ],
+        "page_errors": []
+      }
+    }
+  },
+  "legacy": {
+    "scope": "Checkpoint F.7: isolated PostgreSQL14, schema 0027 through 0034, ASGI HTTP API",
+    "checks": [
+      {
+        "case": "fixture-contains-real-schema-0027-with-old-dm-chat-request-vote-notice-and-revisions",
+        "result": "pass"
+      },
+      {
+        "case": "upgrade-to-0034-does-not-rewrite-original-event-id-order-payload-timestamp-or-request-id",
+        "result": "pass"
+      },
+      {
+        "case": "three-source-unified-dm-retains-revisions-request-reply-and-equal-uuid-across-tables-without-duplicates",
+        "result": "pass"
+      },
+      {
+        "case": "private-history-remains-scoped-until-finish-and-export-is-not-an-early-disclosure-route",
+        "result": "pass"
+      },
+      {
+        "case": "legacy-structured-notices-keep-public-name-role-and-edited-cause-deleted-post-hidden-vote-default-secret",
+        "result": "pass"
+      },
+      {
+        "case": "postgame-unified-timeline-reveals-deleted-original-and-all-edited-private-versions",
+        "result": "pass"
+      },
+      {
+        "case": "host-and-consenting-players-export-identical-complete-json-csv-with-utc-and-spreadsheet-safe-cells",
+        "result": "pass"
+      },
+      {
+        "case": "postgame-consent-opens-other-dm-history-but-obsolete-consent-and-outsider-remain-blocked",
+        "result": "pass"
+      }
+    ],
+    "source_events_preserved": 39,
+    "postgame_events": 40,
+    "database": "temporary database deleted afterwards"
+  },
+  "schema": {
+    "head": "0034_vote_visibility",
+    "result": "pass",
+    "command": ".venv/bin/alembic -c backend/alembic.ini check"
+  },
+  "related_evidence": {
+    "path": "../ux-4/vote-verification-results.json",
+    "sha256": "1677466bce2cf15c735574385e4ad5a4a7b8c92b9b2311d11adbed3bb4148e0e",
+    "browser_groups": 130,
+    "note": "Earlier UX4 evidence is referenced, not counted as freshly rerun groups."
+  },
+  "coverage": {
+    "F.1": "pass",
+    "F.2": "pass",
+    "F.3": "pass",
+    "F.4": "pass",
+    "F.5": "pass",
+    "F.6": "pass",
+    "F.7": "pass"
+  },
+  "limits": [
+    "Local PostgreSQL14, production frontend and headless Chromium; no production database changed.",
+    "Legacy fixture is generated through legacy API commands, downgraded to real schema 0027, then upgraded to 0034 in an isolated temporary database.",
+    "Historical request reviews can remain unread under the documented UX3 policy until acknowledged with their own visible receipt.",
+    "Physical-device testing, full 500-player load and checkpoint G remain pending."
+  ]
+}

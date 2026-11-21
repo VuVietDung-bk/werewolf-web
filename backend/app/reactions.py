@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, now_utc, require_room_access
 from app.db.events import append_event
-from app.db.models import (ChannelRead, ChatMessage, ContentRevision, GameEvent, MessageReaction,
+from app.db.models import (ChannelRead, ChatMessage, ContentRevision, GameEvent, MessageReaction, NoticeMessage,
                            PrivateMessage, Room, RoomDelivery, RoomMember, User)
 from app.db.session import get_db
 
@@ -78,15 +78,17 @@ async def apply_reaction(room_id, channel_id, source_kind, source_id, body, pres
         if prior.kind != 'chat.reaction_decided' or prior.actor_user_id != user.id or prior.payload.get('request') != request:
             raise HTTPException(status_code=409, detail='Mã yêu cầu đã dùng cho thao tác khác')
         return {'emoji': body.emoji, 'present': present}
-    if source_kind not in {'chat', 'private_message'}:
+    if source_kind not in {'chat', 'private_message', 'announcement'}:
         raise HTTPException(status_code=404, detail='Không tìm thấy tin được phép xem trong kênh')
-    source = await db.get(ChatMessage if source_kind == 'chat' else PrivateMessage, source_id, populate_existing=True)
+    source = await db.get({'chat':ChatMessage,'private_message':PrivateMessage,'announcement':NoticeMessage}[source_kind], source_id, populate_existing=True)
     valid = source is not None and source.room_id == room_id
     if valid and source_kind == 'chat':
         valid = (source.channel == ('host' if ref.kind == 'moderator_dm' else ref.kind)
                  and source.team_label == ref.team_label and source.participant_user_id == ref.participant_user_id)
         if valid and ref.kind == 'team' and room.owner_user_id != user.id:
             valid = str(user.id) in source.recipient_ids
+    elif valid and source_kind == 'announcement':
+        valid = ref.kind == 'announcement'
     elif valid:
         valid = ref.kind == 'moderator_dm' and source.user_id == ref.participant_user_id
     if not valid:
@@ -127,12 +129,12 @@ async def apply_reaction(room_id, channel_id, source_kind, source_id, body, pres
     decision.created_at = decision_time
     if previous != present:
         payload = {'source_event_id': str(source.event_id), 'emoji': body.emoji, 'present': present,
-            'channel': source.channel if source_kind == 'chat' else 'host',
+            'channel': source.channel if source_kind == 'chat' else 'announcement' if source_kind == 'announcement' else 'host',
             'team_label': source.team_label if source_kind == 'chat' else None,
             'participant_user_id': str(source.participant_user_id) if source_kind == 'chat' and source.participant_user_id else str(source.user_id) if source_kind == 'private_message' else None,
             'recipient_ids': source.recipient_ids if source_kind == 'chat' else []}
         changed = await append_event(db, room_id, user.id, 'chat.reaction_changed',
-            'room' if payload['channel'] == 'common' else 'host', payload)
+            'room' if payload['channel'] in {'common','announcement'} else 'host', payload)
         changed.created_at = decision_time
         source.updated_sequence = changed.sequence
         decision.payload = {**decision.payload, 'public_event_id': str(changed.id)}

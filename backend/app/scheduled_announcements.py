@@ -55,7 +55,8 @@ async def release_scheduled(db: AsyncSession, room: Room, actor_user_id: UUID) -
             state.publication_disposition = "published"
             if payload["revealed_role_name"] is not None:
                 state.public_role_name = payload["revealed_role_name"]
-            public_kind = "player.revival_announced" if state.is_alive else "player.death_announced"
+            public_kind = (("player.revival_announced" if state.is_alive else "player.death_announced")
+                           if payload.get("publish_notice", True) else "player.public_status_changed")
             public_payload = {"user_id": str(item.player_id),
                               "display_name": payload["display_name"],
                               "seat_number": payload["seat_number"],
@@ -70,6 +71,10 @@ async def release_scheduled(db: AsyncSession, room: Room, actor_user_id: UUID) -
                               "source_player": payload["source_player"],
                               "phase_type": room.phase_type, "round_number": room.round_number}
         public_event = await append_event(db, room.id, actor_user_id, public_kind, "room", public_payload)
+        if item.kind == "status" and not payload.get("publish_notice", True) and payload.get("public_message"):
+            await append_event(db,room.id,actor_user_id,"event.custom_announcement","room",
+                {"text":payload["public_message"],"kind":"general","related_player":None,"source_player":None,
+                 "phase_type":room.phase_type,"round_number":room.round_number})
         await append_event(db, room.id, actor_user_id, "event.scheduled_announcement_released", "host",
                            {"scheduled_event_id": str(item.id), "public_event_id": str(public_event.id),
                             "kind": item.kind, "phase_type": room.phase_type,

@@ -1,0 +1,18 @@
+{
+  "migration": "0034_vote_visibility",
+  "result": "pass",
+  "checks": [
+    "all legacy rounds default secret including existing ballots and decisions",
+    "existing ballot IDs/choices/targets remain unchanged",
+    "backfill contains only already-public lifecycle events, never legacy secret ballots/reasons",
+    "read baseline uses recipient delivery position, not global event sequence",
+    "no added delivery or outbox writes during migration",
+    "database rejects changing either secret or public mode after creation",
+    "one public projection per private source ballot enforced by unique constraint",
+    "downgrade with a public round is refused atomically without hiding published ballots",
+    "room retention cascades public projection and source records",
+    "safe downgrade before public usage keeps original ballot/journal records",
+    "re-upgrade reconstructs the same legacy lifecycle and retention clears read state"
+  ],
+  "database": "isolated temporary PostgreSQL14 database, deleted afterwards"
+}

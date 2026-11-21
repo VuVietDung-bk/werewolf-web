@@ -38,4 +38,8 @@ async def append_event(
     await db.flush()
     await register_for_event(db, room_id, kind, payload)
     await record_deliveries(db, room, event)
+    from app.notice_projection import project_notice
+    await project_notice(db, event)
+    from app.vote_projection import project_vote_activity
+    await project_vote_activity(db, event)
     return event

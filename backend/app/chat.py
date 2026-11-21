@@ -42,6 +42,7 @@ class ChatPolicyInput(BaseModel):
     dead_team_send: bool
     slow_mode_seconds: int = Field(default=0, ge=0, le=10)
     reason: str | None = Field(default=None, max_length=1000)
+    expected_policy_version: UUID | None = None
 
     @model_validator(mode="after")
     def valid_reason(self):
@@ -72,7 +73,8 @@ class ChatSendInput(BaseModel):
 
 
 class ChatMessageOutput(BaseModel):
-    source_kind: Literal["chat", "private_message", "role_request"] = "chat"
+    system: bool = False
+    source_kind: Literal["chat", "private_message", "role_request", "announcement", "vote_activity"] = "chat"
     id: UUID
     event_id: UUID
     sequence: int
@@ -117,6 +119,7 @@ class ChatContext(BaseModel):
     writable_team_labels: list[str]
     current_team_label: str | None
     policy: dict[str, bool | int]
+    policy_version: UUID | None = None
     next_chat_at: datetime | None
     can_send_common: bool
     can_send_team: bool
@@ -215,6 +218,8 @@ async def update_chat_policy(room_id: UUID, body: ChatPolicyInput,
     await require_room_host(db, room_id, user.id)
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
     request = body.model_dump(mode="json", exclude={"client_request_id"})
+    if "expected_policy_version" not in body.model_fields_set:
+        request.pop("expected_policy_version", None)
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
@@ -224,6 +229,12 @@ async def update_chat_policy(room_id: UUID, body: ChatPolicyInput,
     if room.status == "finished":
         raise HTTPException(status_code=409, detail="Trận đã kết thúc")
     previous = policy_for(room)
+    if "expected_policy_version" in body.model_fields_set:
+        version = await db.scalar(select(GameEvent.id).where(
+            GameEvent.room_id == room_id, GameEvent.kind == "chat.policy_changed"
+        ).order_by(GameEvent.sequence.desc()).limit(1))
+        if version != body.expected_policy_version:
+            raise HTTPException(status_code=409, detail="Cài đặt chat đã thay đổi ở cửa sổ khác. Tải cài đặt mới trước khi lưu.")
     current = {key: request[key] for key in DEFAULT_CHAT_POLICY}
     if current == previous:
         raise HTTPException(status_code=409, detail="Quyền chat chưa thay đổi")
@@ -382,6 +393,9 @@ async def read_chat_context(room_id: UUID, user: User = Depends(current_user),
                        writable_team_labels=writable_teams,
                        current_team_label=current_team,
                        policy=policy_for(room),
+                       policy_version=await db.scalar(select(GameEvent.id).where(
+                           GameEvent.room_id == room_id, GameEvent.kind == "chat.policy_changed"
+                       ).order_by(GameEvent.sequence.desc()).limit(1)) if is_host else None,
                        next_chat_at=last_chat_at + timedelta(seconds=slow_seconds) if last_chat_at else None,
                        can_send_common=(common_writable(room) if is_host else player_common_writable(room, role_state)) and not is_muted,
                        can_send_team=bool(writable_teams) and not is_muted,

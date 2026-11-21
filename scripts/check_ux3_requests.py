@@ -79,6 +79,7 @@ def main():
             expect(card(ap,first).locator('.u3-request-reply')).to_contain_text('Kết quả đã xác nhận là 2')
             assert card(ap,first).count()==1 and card(hp,first).count()==1
             hp.get_by_role('button',name='Quản lý',exact=True).click();hp.locator('.room-sidebar').get_by_text('Yêu cầu role',exact=True).click()
+            hp.get_by_label('Lọc trạng thái').select_option('all')
             hp.locator('.role-request-list').get_by_text('Kết quả đã xác nhận là 2').wait_for()
             checks.append('review-dialog-updates-existing-card-and-moderator-queue-without-copy')
             second='Xin rút yêu cầu này'

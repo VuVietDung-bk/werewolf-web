@@ -24,7 +24,7 @@ def player_audience(kind: str, visibility: str, payload: dict, active: set[str],
     """Audience from immutable send-time metadata, restricted to authorized members."""
     if kind in {'chat.sent', 'chat.revised', 'chat.reaction_changed'}:
         channel = payload.get('channel')
-        if channel == 'common':
+        if channel in {'common','announcement'}:
             return set(active)
         if channel == 'team':
             return active.intersection(payload.get('recipient_ids', []))
@@ -50,6 +50,8 @@ def invalidation(kind: str, visibility: str, payload: dict) -> tuple[list[str], 
     """Small, public-safe refresh scopes; channel identities still need an audience."""
     if kind in {'chat.sent', 'chat.revised', 'chat.reaction_changed'}:
         channel = payload.get('channel')
+        if channel == 'announcement':
+            return ['channels', 'announcements'], ('announcement', '')
         key = ('common', '') if channel == 'common' else (
             ('team', payload.get('team_label')) if channel == 'team' else
             ('moderator_dm', payload.get('participant_user_id')) if channel == 'host' else None)
@@ -63,11 +65,15 @@ def invalidation(kind: str, visibility: str, payload: dict) -> tuple[list[str], 
         return ['channels', 'roles', 'room'], None
     if kind.startswith('roles.'):
         return ['channels', 'roles', 'room'], None
+    if kind == 'vote.result_announced':
+        return ['channels','announcements','vote'], ('announcement','')
+    if kind in {'vote.opened','vote.closed','vote.ballot_published'}:
+        return ['channels','vote'], ('vote','')
     if kind.startswith('vote.'):
         return ['announcements', 'vote'] if visibility == 'room' else ['vote'], ('vote', '')
     if kind in {'content.notice_edited', 'content.notice_deleted', 'player.death_announced',
-                'player.revival_announced', 'announcement.published'}:
-        return ['announcements', 'room'], ('announcement', '')
+                'player.revival_announced', 'announcement.published', 'event.custom_announcement', 'event.public_correction', 'vote.result_announced'}:
+        return ['channels', 'announcements', 'room'], ('announcement', '')
     if visibility == 'room':
         return ['announcements', 'channels', 'roles', 'room', 'vote'], None
     return ['management'], None

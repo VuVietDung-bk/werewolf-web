@@ -43,6 +43,7 @@ class DraftChoiceInput(BaseModel):
 
 class HostRandomInput(BaseModel):
     reason: str = Field(min_length=1, max_length=1000)
+    expected_turn_index: int | None = Field(default=None, ge=1, le=30)
 
 
 class DraftTurnOutput(BaseModel):
@@ -240,6 +241,10 @@ async def host_random_choice(room_id: UUID, body: HostRandomInput,
     snapshot = await db.get(RoleSnapshot, room_id)
     turns = await all_turns(db, room_id)
     turn = next((item for item in turns if item.chosen_role_id is None), None)
+    if body.expected_turn_index is not None and (
+        turn is None or turn.turn_index != body.expected_turn_index
+    ):
+        raise HTTPException(status_code=409, detail="Lượt chọn đã thay đổi. Hãy kiểm tra người chơi hiện tại trước khi chọn hộ.")
     random_pool = eligible_role_ids(snapshot, turns)
     if not random_pool:
         raise HTTPException(status_code=409, detail="Kho role đã hết")

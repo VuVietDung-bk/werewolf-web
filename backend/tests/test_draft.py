@@ -266,3 +266,40 @@ def test_random_draft_choice_can_draw_role_outside_offers(monkeypatch) -> None:
             await cleanup(room["id"], ids)
 
     asyncio.run(run())
+
+
+def test_host_random_expected_turn_prevents_retry_or_stale_dialog_selecting_next_player() -> None:
+    async def run() -> None:
+        stack, clients, ids, room, roles = await seed_room(3, {"Làng": 3})
+        host, _, *players = clients
+        url = f"/api/rooms/{room['id']}/roles/draft"
+        try:
+            started = await post(host, f"{url}/start", {
+                "candidate_role_ids": [role["id"] for role in roles["Làng"]],
+            })
+            assert started.status_code == 200
+            body = {"reason": "Người chơi vắng mặt", "expected_turn_index": 1}
+            results = await asyncio.gather(*(post(host, f"{url}/host-random", body) for _ in range(2)))
+            assert sorted(result.status_code for result in results) == [200, 409]
+            state = (await host.get(f"{url}/status")).json()
+            assert state["completed"] == 1 and state["current_turn"] == 2
+            assert state["host_turns"][0]["choice_mode"] == "host_random"
+            assert state["host_turns"][1]["chosen_role_id"] is None
+            assert (await post(host, f"{url}/host-random", body)).status_code == 409
+            assert (await post(players[0], f"{url}/host-random", {
+                "reason": "Không có quyền", "expected_turn_index": 2,
+            })).status_code == 403
+            current = state["host_turns"][1]
+            actor = dict(zip(ids[2:], players))[current["user_id"]]
+            assert (await post(actor, f"{url}/choose", {"role_id": current["offers"][0]})).status_code == 200
+            assert (await post(host, f"{url}/host-random", {
+                "reason": "Popup cũ của lượt 2", "expected_turn_index": 2,
+            })).status_code == 409
+            final = (await host.get(f"{url}/status")).json()
+            assert final["completed"] == 2 and final["current_turn"] == 3
+            assert final["host_turns"][2]["chosen_role_id"] is None
+        finally:
+            await stack.aclose()
+            await cleanup(room["id"], ids)
+
+    asyncio.run(run())

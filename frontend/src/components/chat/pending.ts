@@ -19,3 +19,11 @@ export function pendingChatRequest(scope: string, payload: unknown, fallbackId: 
     } catch { /* optional persistence */ }
   } }
 }
+
+/** Read-only recovery check: server state may already match while its ACK is lost. */
+export function hasPendingChatRequest(scope:string,payload:unknown):boolean {
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(PENDING_CHAT_PREFIX+scope)||'null')
+    return saved?.command===JSON.stringify(payload)&&typeof saved.id==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(saved.id)
+  }catch{return false}
+}

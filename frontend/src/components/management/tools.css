@@ -1,0 +1,24 @@
+.settings-dialog.management-dialog { width: min(680px, calc(100vw - 24px)); max-height: 92dvh; padding: 0; overflow: hidden; color: #f2f3f5; background: #2b2d31; border-color: #59637a; }
+.management-dialog[open] { display: flex; flex-direction: column; }
+.management-dialog > .settings-dialog-header { flex: none; padding: 16px; background: #232428; align-items: center; }
+.management-dialog h2 { font-size: 1.2rem; overflow-wrap: anywhere; min-width: 0; }
+.management-dialog .settings-dialog-header button { flex: none; }
+.management-dialog > form { display: flex; flex-direction: column; min-height: 0; }
+.management-dialog-body { min-height: 0; padding: 16px; overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.management-dialog-body > p:first-child { margin-top: 0; }
+.management-dialog-body fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.management-dialog-body input:not([type="checkbox"]), .management-dialog-body select, .management-dialog-body textarea { width: 100%; min-width: 0; padding: 10px; color: #f2f3f5; background: #232428; border: 1px solid #59637a; border-radius: 5px; }
+.management-dialog-body textarea { height: 120px; min-height: 120px; max-height: 120px; resize: none; }
+.management-dialog-body .consent { margin: 0; }
+.management-dialog footer { flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; padding: 14px 16px; background: #232428; }
+.management-dialog-tabs { display: flex; flex: none; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #41434a; }
+.management-dialog-tabs button[aria-pressed="true"] { background: #5865f2; }
+.management-settings-hub h2 { font-size: 1.25rem; margin: 0 0 18px; }
+.management-tool-list { display: grid; gap: 0; }
+.management-tool-list article { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid #41434a; }
+.management-tool-list article > div { flex: 1 1 240px; min-width: 0; }
+.management-tool-list h3 { margin: 0 0 8px; font-size: 1rem; }
+.management-tool-list p { margin: 0; color: #b5bac1; }
+.room-tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.room-topbar .room-quick-controls { flex: none; font-size: .85rem; }
+@media(max-width:760px) { .room-topbar .room-quick-controls { width: 28px; height: 32px; padding: 4px; font-size: 0; } .room-topbar .room-quick-controls::before { content: '⚙'; font-size: 17px; } }

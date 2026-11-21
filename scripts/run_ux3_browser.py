@@ -1,4 +1,4 @@
-"""Start isolated local API/preview and run selected UX3 browser checks."""
+"""Start isolated local API/preview and run selected UX2–UX6/checkpoint browser checks."""
 import argparse
 import os
 from pathlib import Path
@@ -13,14 +13,14 @@ from urllib.parse import urlsplit
 import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKS = {'requests': ['check_ux3_requests.py'], 'virtual': ['check_ux3_virtual.py'], 'reactions': ['check_ux3_reactions.py'], 'reads': ['check_ux3_reads.py'],
+CHECKS = {'checkpoint-g': ['check_checkpoint_g_game.py'], 'lifecycle': ['check_ux6_lifecycle.py'], 'queue': ['check_ux6_requests.py'], 'management': ['check_ux6_management.py'], 'players': ['check_ux6_players.py'], 'player-role': ['check_ux5_player_role.py'], 'distribution': ['check_ux5_distribution.py'], 'roles': ['check_ux5_roles.py'], 'checkpoint-f': ['check_checkpoint_f.py'], 'votes': ['check_ux4_votes.py'], 'announcements': ['check_ux4_announcements.py'], 'requests': ['check_ux3_requests.py'], 'virtual': ['check_ux3_virtual.py'], 'reactions': ['check_ux3_reactions.py'], 'reads': ['check_ux3_reads.py'],
           'realtime': ['check_ux3_realtime.py'], 'channels': ['check_ux3_channels.py', '--opaque'],
           'chat': ['check_ux3.py'], 'shell': ['check_ux2.py']}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--checks', nargs='+', choices=CHECKS, default=list(CHECKS))
+    parser.add_argument('--checks', nargs='+', choices=CHECKS, default=[key for key in CHECKS if key not in {'announcements','votes','checkpoint-f','roles','distribution','player-role','players','management','queue','lifecycle','checkpoint-g'}])
     parser.add_argument('--skip-build', action='store_true')
     args = parser.parse_args()
     parsed = urlsplit(os.environ.get('DATABASE_URL', ''))

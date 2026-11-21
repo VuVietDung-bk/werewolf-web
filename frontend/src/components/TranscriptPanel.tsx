@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, type Room, type TranscriptEvent, type TranscriptInfo, type TranscriptPage } from '../api'
 import { NoticeGlyph } from './StoryGlyph'
 
@@ -11,12 +11,19 @@ const categories = [
 type Category = typeof categories[number][0]
 
 const labels: Record<string, string> = {
+  'room.created': 'Tạo phòng', 'room.settings_updated': 'Đổi cài đặt phòng',
+  'room.cancelled': 'Đóng sảnh', 'member.joined': 'Vào phòng',
+  'member.left': 'Rời phòng', 'member.kicked': 'Quản trò loại người chơi',
+  'member.reconsented': 'Xác nhận quy định công bố',
+  'chat.policy_changed': 'Đổi quyền chat', 'chat.mute_changed': 'Đổi quyền gửi chat cá nhân',
+
   'roles.draft_started': 'Bắt đầu chọn role', 'roles.draft_offered': 'Đưa ra các role',
   'roles.draft_chosen': 'Chốt role', 'roles.draft_completed': 'Hoàn tất chọn role',
   'roles.distributed': 'Phát role ngẫu nhiên', 'role.request_submitted': 'Gửi yêu cầu role',
   'role.request_reviewed': 'Phản hồi yêu cầu role', 'role.request_withdrawn': 'Rút yêu cầu role',
   'chat.sent': 'Tin nhắn', 'chat.revised': 'Sửa hoặc xóa tin nhắn',
   'chat.reaction_decided': 'Thao tác reaction', 'chat.reaction_changed': 'Thêm hoặc gỡ reaction',
+  'vote.ballot_published': 'Phiếu công khai',
   'vote.opened': 'Mở vote', 'vote.ballot_submitted': 'Bỏ hoặc đổi phiếu',
   'vote.closed': 'Đóng vote', 'vote.decided': 'Quản trò chốt vote',
   'vote.publication_decided': 'Chọn cách công bố vote', 'vote.result_announced': 'Công bố vote',
@@ -30,6 +37,9 @@ const labels: Record<string, string> = {
   'player.death_announced': 'Công bố người chết',
   'player.revival_announced': 'Công bố hồi sinh',
   'player.private_message_sent': 'Tin riêng quản trò',
+  'player.public_status_changed': 'Cập nhật trạng thái công khai',
+  'event.announcement_message_decided': 'Gửi hoặc hẹn tin thông báo',
+  'event.scheduled_announcement_edited': 'Sửa lịch thông báo',
   'event.custom_announcement': 'Thông báo công khai',
   'event.announcement_scheduled': 'Hẹn thông báo công khai',
   'event.scheduled_announcement_released': 'Đăng thông báo đã hẹn',
@@ -86,6 +96,7 @@ function summary(item: TranscriptEvent, info: TranscriptInfo): string {
     const data=item.kind==='chat.reaction_decided'?request:payload
     return `${data.present?'Thêm':'Gỡ'} ${String(data.emoji??'')}${payload.changed===false?' · không đổi trạng thái':''}`
   }
+  if (item.kind === 'vote.opened') return `Ngày ${payload.day_number ?? 0} · ${payload.visibility === 'public' ? 'Công khai' : 'Bí mật'}`
   if (item.kind === 'vote.ballot_submitted') {
     const choice = request.choice === 'target' ? named(request.target_user_id, info.members)
       : request.choice === 'skip' ? 'bỏ qua' : 'rút phiếu'
@@ -138,34 +149,41 @@ export default function TranscriptPanel({ room }: { room: Room }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const [reload,setReload]=useState(0)
+  const generation=useRef(0),pageFlight=useRef(false),moreController=useRef<AbortController|null>(null),list=useRef<HTMLOListElement>(null)
   const params = new URLSearchParams({ category, q: query })
   useEffect(() => {
-    let alive = true
+    const token=++generation.current,controller=new AbortController()
+    moreController.current?.abort();pageFlight.current=false
     setLoading(true)
     setError('')
     setData(null)
-    setEvents([])
-    void api<TranscriptPage>(`/api/rooms/${room.id}/transcript?${params.toString()}&limit=50`)
+    setEvents([]);setCursor(null)
+    if(list.current)list.current.scrollTop=0
+    void api<TranscriptPage>(`/api/rooms/${room.id}/transcript?${params.toString()}&limit=50`,{signal:controller.signal})
       .then((page) => {
-        if (!alive) return
+        if (generation.current!==token) return
         setData(page)
         setEvents(page.events)
         setCursor(page.next_after_sequence)
       })
-      .catch((reason: unknown) => { if (alive) setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký.') })
-      .finally(() => { if (alive) setLoading(false) })
-    return () => { alive = false }
-  }, [room.id, room.version, category, query])
+      .catch((reason: unknown) => { if (generation.current===token&&!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký.') })
+      .finally(() => { if (generation.current===token) setLoading(false) })
+    return()=>{controller.abort();moreController.current?.abort();if(generation.current===token)generation.current++}
+  }, [room.id, room.version, category, query,reload])
 
   async function more() {
-    if (cursor === null || loading) return
-    setLoading(true)
+    if (cursor === null || loading || pageFlight.current) return
+    const token=generation.current,controller=new AbortController()
+    moreController.current=controller;pageFlight.current=true
+    setLoading(true);setError('')
     try {
-      const page = await api<TranscriptPage>(`/api/rooms/${room.id}/transcript?${params.toString()}&limit=50&after_sequence=${cursor}`)
-      setEvents((current) => [...current, ...page.events])
+      const page = await api<TranscriptPage>(`/api/rooms/${room.id}/transcript?${params.toString()}&limit=50&after_sequence=${cursor}`,{signal:controller.signal})
+      if(generation.current!==token||controller.signal.aborted)return
+      setEvents(current=>[...current,...page.events.filter(item=>!current.some(old=>old.id===item.id))])
       setCursor(page.next_after_sequence)
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký.') }
-    finally { setLoading(false) }
+    } catch (reason) { if(generation.current===token&&!controller.signal.aborted)setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký.') }
+    finally {if(generation.current===token){setLoading(false);pageFlight.current=false;moreController.current=null}}
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -188,11 +206,13 @@ export default function TranscriptPanel({ room }: { room: Room }) {
       <h2 id="transcript-title">Nhật ký toàn bộ ván</h2>
       <p>{data?.info.result_label ?? room.result_label}{data?.info.result_reason ? ` · ${data.info.result_reason}` : ''}</p>
     </header>
+    <details className="transcript-policy"><summary>Phạm vi công bố và lưu trữ</summary>
     <p className="transcript-limitation">{data?.info.limitation ?? 'Nhật ký ghi nhận thao tác trên web; không tự chứng minh quản trò xét luật đúng hoặc ghi nhận hành động ngoài web.'}</p>
     {deleteAt && <p className="transcript-limitation">Phòng và nhật ký trên web đủ hạn xóa từ {deleteAt.toLocaleString('vi-VN')} (90 ngày sau khi kết thúc ván). Bản sao DB được giữ tối đa 7 ngày từ lúc sao lưu. Hãy tải JSON hoặc CSV trước thời điểm này.</p>}
+    </details>
     <form className="transcript-filters" onSubmit={submit}>
       <label>Loại sự kiện
-        <select value={category} onChange={(event) => setCategory(event.target.value as Category)}>
+        <select aria-label="Loại sự kiện" value={category} onChange={(event) => setCategory(event.target.value as Category)}>
           {categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
@@ -202,15 +222,15 @@ export default function TranscriptPanel({ room }: { room: Room }) {
       <button type="submit">Tìm</button>
     </form>
     <div className="transcript-tools">
-      <span>{data ? `${data.total} sự kiện · đang xem ${events.length}` : 'Đang tải nhật ký…'}</span>
+      <span>{data ? `${data.total} sự kiện · đang xem ${events.length}` : loading?'Đang tải nhật ký…':'Chưa tải được nhật ký'}</span>
       {data && <div className="transcript-downloads">
         <a href={`/api/rooms/${room.id}/transcript/export?${exportParams.toString()}&format=json`} download>Tải JSON</a>
         <a href={`/api/rooms/${room.id}/transcript/export?${exportParams.toString()}&format=csv`} download>Tải CSV</a>
       </div>}
     </div>
-    {error && <p role="alert" className="form-message">{error}</p>}
+    {error && <p role="alert" className="form-message">{error} <button type="button" onClick={()=>setReload(value=>value+1)}>Tải lại nhật ký</button></p>}
     {data && events.length === 0 && <p>Không tìm thấy sự kiện phù hợp.</p>}
-    {data && <ol className="transcript-list">
+    {data && <ol ref={list} className="transcript-list" aria-label="Sự kiện trong nhật ký">
       {events.map((item) => <li key={item.id} id={`event-${item.id}`} className={`transcript-item ${item.phase_type === 'day' ? 'is-day' : item.phase_type === 'night' ? 'is-night' : ''}`}>
         <div className="transcript-icon"><NoticeGlyph kind={glyphKind(item)} size={26} /></div>
         <article>

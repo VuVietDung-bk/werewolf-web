@@ -256,7 +256,7 @@ def test_vote_round_and_ballot_permissions() -> None:
                                         if event.id == UUID(publication.json()["public_event_id"]))
                     assert private_publication.visibility == "host"
                     assert first_public.payload == {"vote_round_id": vote_id,
-                        "day_number": 0, "text": public_notice["text"]}
+                        "day_number": 0, "visibility": "secret", "text": public_notice["text"]}
                     for event in events:
                         assert await db.scalar(select(Outbox).where(
                             Outbox.event_id == event.id)) is not None

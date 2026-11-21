@@ -1,0 +1,42 @@
+{
+  "scope": "UX5.3 real HTTP/WebSocket PostgreSQL14 + Chromium desktop/320/390; random and shrinking 3→2→1 draft pool",
+  "checks": [
+    {
+      "case": "adjacent-random-draft-modes-registration-and-quantity-preflight-refresh-live",
+      "result": "pass"
+    },
+    {
+      "case": "random-confirm-cancel-does-nothing-confirm-distributes-exact-configured-copies",
+      "result": "pass"
+    },
+    {
+      "case": "distribution-nav-hidden-and-catalog-readonly-after-start",
+      "result": "pass"
+    },
+    {
+      "case": "33-role-pool-picker-search-faction-bulk-cancel-apply-reload-and-320px",
+      "result": "pass"
+    },
+    {
+      "case": "insufficient-pool-blocks-start-with-count-and-can-be-fixed-without-leaving-workspace",
+      "result": "pass"
+    },
+    {
+      "case": "switching-modes-preserves-pool-draft-start-uses-unique-types-not-random-quantities",
+      "result": "pass"
+    },
+    {
+      "case": "first-player-sees-three-private-offers-and-chosen-role-leaves-host-pool",
+      "result": "pass"
+    },
+    {
+      "case": "two-offer-turn-player-random-advances-stale-host-dialog-cannot-select-next-player",
+      "result": "pass"
+    },
+    {
+      "case": "last-player-sees-one-offer-host-random-lost-ack-recovers-to-assigned-once",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

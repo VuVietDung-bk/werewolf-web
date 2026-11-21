@@ -39,7 +39,7 @@ export function phaseText(item: DisplayMessage): string | null {
 }
 
 export function timelineMessage(item:TimelineItem):ChatMessage {
-  return {source_kind:item.source.kind,id:item.source.id,sender_user_id:item.author.id,sender_name:item.author.name,
+  return {source_kind:item.source.kind,id:item.source.id,sender_user_id:item.author.id??'system',sender_name:item.author.name,
     text:item.text,created_at:item.created_at,edited_at:item.edited_at,deleted:item.deleted,
     phase_type:item.phase_type,round_number:item.round_number,actions:item.actions,history:item.history,reactions:item.reactions??[],request:item.request,read_receipt:item.read_receipt}
 }

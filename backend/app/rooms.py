@@ -34,6 +34,8 @@ class RoomSettingsInput(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     seat_limit: int = Field(ge=2, le=30)
     registration_open: bool
+    expected_settings_version: UUID | None = None
+    client_request_id: UUID | None = None
 
 
 class AdvancePhaseInput(BaseModel):
@@ -92,6 +94,7 @@ class RoomOutput(RoomSummary):
     host_name: str
     version: int
     members: list[MemberOutput]
+    settings_version: UUID | None = None
 
 
 def room_code() -> str:
@@ -136,6 +139,9 @@ async def room_output(db: AsyncSession, room: Room, user_id: UUID) -> RoomOutput
         is_host=room.owner_user_id == user_id,
         host_id=host.id, host_name=host.display_name,
         version=room.version if room.owner_user_id == user_id else room.public_version,
+        settings_version=await db.scalar(select(GameEvent.id).where(
+            GameEvent.room_id == room.id, GameEvent.kind == "room.settings_updated"
+        ).order_by(GameEvent.sequence.desc()).limit(1)) if room.owner_user_id == user_id else None,
         members=[MemberOutput(user_id=member.user_id, display_name=person.display_name,
                               seat_number=member.seat_number, joined_at=member.joined_at,
                               public_is_alive=state.public_is_alive if state else True,
@@ -253,8 +259,24 @@ async def update_settings(
         raise HTTPException(status_code=404, detail="Không tìm thấy phòng")
     if room.owner_user_id != user.id:
         raise HTTPException(status_code=403, detail="Chỉ quản trò được thay đổi phòng")
+    request = body.model_dump(mode="json", exclude={"client_request_id"})
+    if "expected_settings_version" not in body.model_fields_set:
+        request.pop("expected_settings_version", None)
+    if body.client_request_id is not None:
+        prior = await db.scalar(select(GameEvent).where(
+            GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
+        if prior is not None:
+            if prior.kind != "room.settings_updated" or prior.actor_user_id != user.id or prior.payload.get("request") != request:
+                raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
+            return await room_output(db, room, user.id)
     if room.status not in {"open", "closed"}:
         raise HTTPException(status_code=409, detail="Trận đã bắt đầu")
+    if "expected_settings_version" in body.model_fields_set:
+        version = await db.scalar(select(GameEvent.id).where(
+            GameEvent.room_id == room_id, GameEvent.kind == "room.settings_updated"
+        ).order_by(GameEvent.sequence.desc()).limit(1))
+        if version != body.expected_settings_version:
+            raise HTTPException(status_code=409, detail="Cài đặt phòng đã thay đổi ở cửa sổ khác. Tải cài đặt mới trước khi lưu.")
     name = body.name.strip()
     if not name:
         raise HTTPException(status_code=422, detail="Tên phòng không được để trống")
@@ -268,7 +290,9 @@ async def update_settings(
     room.status = "open" if body.registration_open else "closed"
     await append_event(db, room.id, user.id, "room.settings_updated", "room",
                        {"name": name, "seat_limit": body.seat_limit,
-                        "registration_open": body.registration_open})
+                        "registration_open": body.registration_open,
+                        **({"request": request} if body.client_request_id is not None else {})},
+                       client_request_id=body.client_request_id)
     await db.commit()
     return await room_output(db, room, user.id)
 

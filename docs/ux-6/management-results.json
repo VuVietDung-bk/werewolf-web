@@ -1,0 +1,54 @@
+{
+  "scope": "UX6.1/6.4 Chromium desktop/320/390; two host windows, players; actual PostgreSQL14 HTTP/WebSocket",
+  "checks": [
+    {
+      "case": "lobby-room-members-and-settings-separated-player-host-deep-links-normalized",
+      "result": "pass"
+    },
+    {
+      "case": "room-dialog-stale-window-cannot-overwrite-explicit-reload-rebases-draft",
+      "result": "pass"
+    },
+    {
+      "case": "room-settings-lost-ack-retries-same-command-without-new-revision",
+      "result": "pass"
+    },
+    {
+      "case": "shared-chat-dialog-confirm-cancel-one-layer-and-policy-version-conflict-preserves-draft",
+      "result": "pass"
+    },
+    {
+      "case": "policy-lost-ack-replay-keeps-one-revision-and-version-token-is-host-only",
+      "result": "pass"
+    },
+    {
+      "case": "mute-pane-confirms-correct-target-and-unmute-restores-server-role-policy",
+      "result": "pass"
+    },
+    {
+      "case": "settings-hub-and-modal-320-390-footer-focus-trap-and-escape",
+      "result": "pass"
+    },
+    {
+      "case": "playing-navigation-switches-to-host-tasks-closes-old-room-popup-and-player-cannot-open-settings",
+      "result": "pass"
+    },
+    {
+      "case": "schedule-popup-from-management-shares-versioned-editor-and-keeps-stale-draft-on-conflict",
+      "result": "pass"
+    },
+    {
+      "case": "compact-controls-pause-requires-reason-confirm-cancel-preserves-draft-resume-does-not-release-schedule",
+      "result": "pass"
+    },
+    {
+      "case": "vote-preflight-blocks-advance-and-transition-confirm-previews-and-releases-scheduled-content-once",
+      "result": "pass"
+    },
+    {
+      "case": "finish-popup-fits-320-390-confirms-result-and-finished-navigation-exposes-history-replay-only",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

@@ -104,6 +104,8 @@ class AnnouncementOutput(BaseModel):
 
 
 class ScheduledAnnouncementOutput(BaseModel):
+    version: int
+    message: str
     id: UUID
     kind: Literal["status", "custom"]
     player_id: UUID | None
@@ -114,7 +116,17 @@ class ScheduledAnnouncementOutput(BaseModel):
 
 
 class CancelScheduledInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     client_request_id: UUID
+    expected_version: int | None = Field(default=None, ge=1)
+
+
+class EditScheduledInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    client_request_id: UUID
+    expected_version: int = Field(ge=1)
+    text: str = Field(max_length=2000)
+
 
 
 async def public_person(db: AsyncSession, room_id: UUID, user_id: UUID | None) -> dict | None:
@@ -166,7 +178,9 @@ async def pending_announcements(room_id: UUID, user: User = Depends(current_user
         ScheduledAnnouncement.room_id == room_id
     ).order_by(ScheduledAnnouncement.created_at, ScheduledAnnouncement.id))).all()
     return [ScheduledAnnouncementOutput(
-        id=item.id, kind=item.kind, player_id=item.player_id,
+        id=item.id, kind=item.kind, player_id=item.player_id, version=item.version,
+        message=(item.payload.get("public_cause") or "") if item.kind=="status" and item.payload.get("publish_notice",True)
+          else (item.payload.get("public_message") or "") if item.kind=="status" else item.payload["text"],
         text=(f"{item.payload['display_name']}: "
               f"{'hồi sinh' if item.payload['is_alive'] else 'đã chết'}"
               if item.kind == "status" else item.payload["text"]),
@@ -185,7 +199,9 @@ async def cancel_pending_announcement(room_id: UUID, scheduled_id: UUID,
         GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
         if (prior.kind != "event.scheduled_announcement_cancelled"
-                or prior.payload.get("scheduled_event_id") != str(scheduled_id)):
+                or prior.actor_user_id != user.id
+                or prior.payload.get("scheduled_event_id") != str(scheduled_id)
+                or prior.payload.get("expected_version") != body.expected_version):
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return AnnouncementOutput(event_id=prior.id, repeated=True)
     if room.status != "playing":
@@ -193,10 +209,46 @@ async def cancel_pending_announcement(room_id: UUID, scheduled_id: UUID,
     item = await db.get(ScheduledAnnouncement, scheduled_id)
     if item is None or item.room_id != room_id:
         raise HTTPException(status_code=404, detail="Không còn thông báo hẹn giờ")
+    if body.expected_version is not None and item.version != body.expected_version:
+        raise HTTPException(status_code=409, detail="Lịch đã thay đổi; hãy tải lại trước khi hủy")
     event = await cancel_scheduled(db, item, user.id, "Quản trò hủy lịch",
                                    client_request_id=body.client_request_id)
+    if body.expected_version is not None:
+        event.payload = {**event.payload, "expected_version":body.expected_version}
     await db.commit()
     return AnnouncementOutput(event_id=event.id, repeated=False)
+
+
+@router.patch("/scheduled/{scheduled_id}", response_model=AnnouncementOutput)
+async def edit_pending_announcement(room_id: UUID, scheduled_id: UUID, body: EditScheduledInput,
+                                    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+    room = await locked_host_room(db,room_id,user.id)
+    request = {"scheduled_id":str(scheduled_id), "expected_version":body.expected_version, "text":body.text.strip()}
+    prior = await db.scalar(select(GameEvent).where(GameEvent.room_id==room_id,GameEvent.client_request_id==body.client_request_id))
+    if prior is not None:
+        if prior.kind != "event.scheduled_announcement_edited" or prior.actor_user_id!=user.id or prior.payload.get("request")!=request:
+            raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
+        return AnnouncementOutput(event_id=prior.id,repeated=True)
+    if room.status!="playing":
+        raise HTTPException(status_code=409,detail="Trận không ở trạng thái đang chơi")
+    item = await db.get(ScheduledAnnouncement,scheduled_id)
+    if item is None or item.room_id!=room_id:
+        raise HTTPException(status_code=404,detail="Không còn thông báo hẹn giờ")
+    if item.version!=body.expected_version:
+        raise HTTPException(status_code=409,detail="Lịch đã thay đổi; hãy tải lại trước khi sửa")
+    key = "text" if item.kind=="custom" else "public_cause" if item.payload.get("publish_notice",True) else "public_message"
+    text = request["text"]
+    if (key=="text" and not text) or (key=="public_cause" and len(text)>500):
+        raise HTTPException(status_code=422,detail="Nội dung không hợp lệ")
+    if text==(item.payload.get(key) or ""):
+        raise HTTPException(status_code=409,detail="Nội dung chưa thay đổi")
+    previous = item.payload.get(key)
+    item.payload = {**item.payload,key:text or None}
+    item.version += 1
+    event = await append_event(db,room_id,user.id,"event.scheduled_announcement_edited","host",
+        {"request":request,"previous_text":previous,"version":item.version},client_request_id=body.client_request_id)
+    await db.commit()
+    return AnnouncementOutput(event_id=event.id,repeated=False)
 
 
 @router.get("/announcements", response_model=list[PublicAnnouncement])

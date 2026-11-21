@@ -24,6 +24,7 @@ class VoteCommand(BaseModel):
 
 
 class VoteOpenInput(VoteCommand):
+    visibility: Literal["public", "secret"] = "secret"
     countdown_seconds: int | None = Field(default=None, ge=10, le=3600)
 
 
@@ -39,6 +40,7 @@ class BallotInput(VoteCommand):
 
 
 class VoteRoundOutput(BaseModel):
+    visibility: Literal["public", "secret"]
     id: UUID
     day_number: int
     status: Literal["open", "closed"]
@@ -148,8 +150,8 @@ async def close_expired_vote(db: AsyncSession, room_id: UUID) -> bool:
         VoteRound.closes_at.is_not(None), VoteRound.closes_at <= now_utc()).limit(1))
     if expired_id is None:
         return False
-    await db.scalar(select(Room).where(Room.id == room_id).with_for_update())
-    vote = await db.get(VoteRound, expired_id)
+    await db.scalar(select(Room).where(Room.id == room_id).with_for_update().execution_options(populate_existing=True))
+    vote = await db.get(VoteRound, expired_id, populate_existing=True)
     if vote is None or vote.status != "open" or vote.closes_at is None or vote.closes_at > now_utc():
         return False
     vote.status = "closed"
@@ -215,7 +217,7 @@ async def current_round_output(db: AsyncSession, room: Room, vote: VoteRound,
         VoteBallot.vote_round_id == vote.id,
         VoteBallot.choice.in_(("target", "skip")))) if is_host else None
     return VoteRoundOutput(
-        id=vote.id, day_number=vote.day_number, status=vote.status,
+        id=vote.id, visibility=vote.visibility, day_number=vote.day_number, status=vote.status,
         opened_at=vote.opened_at, closed_at=vote.closed_at, closes_at=vote.closes_at,
         server_now=now_utc(),
         eligible=bool(not is_host and state and state.public_is_alive
@@ -236,6 +238,10 @@ async def latest_vote(room_id: UUID, user: User = Depends(current_user),
     room = await db.get(Room, room_id)
     vote = await db.scalar(select(VoteRound).where(VoteRound.room_id == room_id)
                            .order_by(VoteRound.opened_at.desc(), VoteRound.id.desc()).limit(1))
+    await db.get(RoomMember,(room_id,user.id),populate_existing=True)
+    await require_room_access(db,room_id,user.id)
+    if vote is not None and vote.visibility=="public" and room.owner_user_id!=user.id:
+        raise HTTPException(status_code=426,detail="Vòng vote công khai cần giao diện mới")
     return await current_round_output(db, room, vote, user.id) if vote else None
 
 
@@ -254,7 +260,7 @@ async def host_vote_rounds(room_id: UUID, user: User = Depends(current_user),
                VoteBallot.choice.in_(("target", "skip")))
         .group_by(VoteBallot.vote_round_id))).all())
     return [VoteHostRoundOutput(
-        id=row.id, day_number=row.day_number, status=row.status,
+        id=row.id, visibility=row.visibility, day_number=row.day_number, status=row.status,
         opened_at=row.opened_at, closed_at=row.closed_at, closes_at=row.closes_at,
         server_now=now_utc(),
         eligible=False, my_choice=None, my_target_user_id=None,
@@ -305,7 +311,9 @@ async def open_vote(room_id: UUID, body: VoteOpenInput, user: User = Depends(cur
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
-        if prior.kind != "vote.opened" or prior.payload.get("countdown_seconds") != body.countdown_seconds:
+        if (prior.kind != "vote.opened" or prior.actor_user_id != user.id
+                or prior.payload.get("countdown_seconds") != body.countdown_seconds
+                or prior.payload.get("visibility", "secret") != body.visibility):
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return VoteMutationOutput(event_id=prior.id,
                                   vote_round_id=UUID(prior.payload["vote_round_id"]), repeated=True)
@@ -317,7 +325,7 @@ async def open_vote(room_id: UUID, body: VoteOpenInput, user: User = Depends(cur
         VoteRound.room_id == room_id, VoteRound.status == "open")) is not None:
         raise HTTPException(status_code=409, detail="Vòng vote khác vẫn đang mở")
     opened_at = now_utc()
-    vote = VoteRound(room_id=room_id, day_number=room.round_number, status="open",
+    vote = VoteRound(room_id=room_id, visibility=body.visibility, day_number=room.round_number, status="open",
                      opened_at=opened_at,
                      closes_at=opened_at + timedelta(seconds=body.countdown_seconds)
                      if body.countdown_seconds is not None else None)
@@ -325,7 +333,7 @@ async def open_vote(room_id: UUID, body: VoteOpenInput, user: User = Depends(cur
     await db.flush()
     event = await append_event(db, room_id, user.id, "vote.opened", "room",
                                {"vote_round_id": str(vote.id), "day_number": vote.day_number,
-                                "countdown_seconds": body.countdown_seconds,
+                                "visibility": vote.visibility, "countdown_seconds": body.countdown_seconds,
                                 "closes_at": vote.closes_at.isoformat() if vote.closes_at else None},
                                client_request_id=body.client_request_id)
     await db.commit()
@@ -340,7 +348,7 @@ async def close_vote(room_id: UUID, vote_id: UUID, body: VoteCommand,
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
-        if prior.kind != "vote.closed" or prior.payload.get("vote_round_id") != str(vote_id):
+        if prior.kind != "vote.closed" or prior.actor_user_id != user.id or prior.payload.get("vote_round_id") != str(vote_id):
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return VoteMutationOutput(event_id=prior.id, vote_round_id=vote_id, repeated=True)
     if await close_expired_vote(db, room_id):
@@ -363,15 +371,24 @@ async def close_vote(room_id: UUID, vote_id: UUID, body: VoteCommand,
 async def submit_ballot(room_id: UUID, vote_id: UUID, body: BallotInput,
                         user: User = Depends(current_user),
                         db: AsyncSession = Depends(get_db)) -> VoteMutationOutput:
+    return await submit_ballot_command(room_id,vote_id,body,user,db)
+
+
+async def submit_ballot_command(room_id,vote_id,body,user,db,*,expected_visibility=None):
     if await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Quản trò không bỏ phiếu")
-    room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
+    room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update()
+        .execution_options(populate_existing=True))).one()
+    await db.get(RoomMember,(room_id,user.id),populate_existing=True)
+    await require_room_access(db,room_id,user.id)
     request = {"vote_round_id": str(vote_id), "choice": body.choice,
                "target_user_id": str(body.target_user_id) if body.target_user_id else None}
+    if expected_visibility is not None:
+        request["expected_visibility"] = expected_visibility
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
-        if prior.kind != "vote.ballot_submitted" or prior.payload.get("request") != request:
+        if prior.kind != "vote.ballot_submitted" or prior.actor_user_id != user.id or prior.payload.get("request") != request:
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return VoteMutationOutput(event_id=prior.id, vote_round_id=vote_id, repeated=True)
     if await close_expired_vote(db, room_id):
@@ -379,6 +396,10 @@ async def submit_ballot(room_id: UUID, vote_id: UUID, body: BallotInput,
     vote = await db.get(VoteRound, vote_id)
     if vote is None or vote.room_id != room_id:
         raise HTTPException(status_code=404, detail="Không tìm thấy vòng vote")
+    if vote.visibility=="public" and expected_visibility is None:
+        raise HTTPException(status_code=426,detail="Vòng vote công khai cần giao diện mới")
+    if expected_visibility is not None and vote.visibility!=expected_visibility:
+        raise HTTPException(status_code=409,detail="Chế độ vòng vote không khớp; hãy tải lại")
     if (room.status != "playing" or room.is_paused or room.phase_type != "day"
             or room.round_number != vote.day_number or vote.status != "open"
             or (vote.closes_at is not None and vote.closes_at <= now_utc())):
@@ -410,10 +431,29 @@ async def submit_ballot(room_id: UUID, vote_id: UUID, body: BallotInput,
         ballot.target_user_id = body.target_user_id
         ballot.updated_at = now_utc()
     event = await append_event(db, room_id, user.id, "vote.ballot_submitted", "host",
-                               {"request": request, "previous": previous,
+                               {"request": request, "visibility":vote.visibility, "previous": previous,
                                 "current": {"choice": new_choice,
                                             "target_user_id": request["target_user_id"]}},
                                client_request_id=body.client_request_id)
+    if vote.visibility=="public":
+        def label(choice):
+            if choice is None:return "chưa gửi"
+            if choice["choice"]=="skip":return "bỏ qua"
+            if choice["choice"]=="withdrawn":return "đã rút"
+            return names.get(choice["target_user_id"],"người chơi")
+        target_ids={UUID(value["target_user_id"]) for value in (previous,event.payload["current"])
+                    if value and value.get("target_user_id")}
+        names={str(uid):name for uid,name in (await db.execute(select(User.id,User.display_name).where(User.id.in_(target_ids)))).all()}
+        current=event.payload["current"]
+        text=("rút phiếu" if new_choice=="withdrawn" else "bỏ qua" if new_choice=="skip"
+              else f"vote {label(current)}")
+        if previous and previous["choice"]!="withdrawn":
+            text+=f" (trước đó: {label(previous)})"
+        public=await append_event(db,room_id,user.id,"vote.ballot_published","room",
+            {"vote_round_id":str(vote_id),"visibility":"public","day_number":vote.day_number,
+             "voter_user_id":str(user.id),"text":text,
+             "current":current,"previous":previous,"source_ballot_event_id":str(event.id)})
+        event.payload={**event.payload,"public_event_id":str(public.id)}
     await db.commit()
     return VoteMutationOutput(event_id=event.id, vote_round_id=vote_id, repeated=False)
 
@@ -429,7 +469,7 @@ async def decide_vote(room_id: UUID, vote_id: UUID, body: VoteDecisionInput,
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
-        if prior.kind != "vote.decided" or prior.payload.get("request") != request:
+        if prior.kind != "vote.decided" or prior.actor_user_id != user.id or prior.payload.get("request") != request:
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return VoteMutationOutput(event_id=prior.id, vote_round_id=vote_id, repeated=True)
     if await close_expired_vote(db, room_id):
@@ -446,7 +486,7 @@ async def decide_vote(room_id: UUID, vote_id: UUID, body: VoteDecisionInput,
         raise HTTPException(status_code=422, detail="Người liên quan không thuộc phòng")
     review = await review_for_host(db, room_id, vote)
     event = await append_event(db, room_id, user.id, "vote.decided", "host",
-                               {"request": request, "day_number": vote.day_number,
+                               {"request": request, "visibility":vote.visibility, "day_number": vote.day_number,
                                 "tally": [item.model_dump(mode="json") for item in review.tally],
                                 "skip_count": review.skip_count,
                                 "withdrawn_count": review.withdrawn_count,
@@ -472,7 +512,7 @@ async def publish_vote_result(room_id: UUID, vote_id: UUID, body: VotePublicatio
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
-        if prior.kind != "vote.publication_decided" or prior.payload.get("request") != request:
+        if prior.kind != "vote.publication_decided" or prior.actor_user_id != user.id or prior.payload.get("request") != request:
             raise HTTPException(status_code=409, detail="Mã yêu cầu đã dùng cho thao tác khác")
         return VotePublicationOutput(event_id=prior.id,
                                      public_event_id=UUID(prior.payload["public_event_id"]),
@@ -498,7 +538,7 @@ async def publish_vote_result(room_id: UUID, vote_id: UUID, body: VotePublicatio
     decision = await append_event(db, room_id, user.id, "vote.publication_decided", "host",
                                   {"request": request}, client_request_id=body.client_request_id)
     published = await append_event(db, room_id, user.id, "vote.result_announced", "room",
-                                   {"vote_round_id": str(vote_id), "day_number": vote.day_number,
+                                   {"vote_round_id": str(vote_id), "visibility":vote.visibility, "day_number": vote.day_number,
                                     "text": public_text})
     decision.payload = {**decision.payload, "public_event_id": str(published.id)}
     vote.publication_event_id = published.id

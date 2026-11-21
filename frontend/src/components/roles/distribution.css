@@ -1,0 +1,54 @@
+.room-view .distribution-workspace { margin: 0; padding: 0; background: transparent; border: 0; }
+.distribution-workspace h4 { margin: 0; }
+.distribution-workspace .distribution-modes { gap: 12px; }
+.distribution-workspace .distribution-mode { min-height: 88px; padding: 14px; }
+.distribution-workspace .distribution-mode.selected { background: #40446d; border: 1px solid #9aa5ff; box-shadow: inset 0 0 0 1px #9aa5ff; }
+.distribution-summary { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 14px 0; margin: 12px 0; border-block: 1px solid #41434a; color: #c7cbd1; }
+.distribution-summary strong { color: #fff; font-size: 1.15rem; }
+.distribution-preview-heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 18px 0 8px; }
+.distribution-role-preview { margin: 0; padding: 0; list-style: none; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.distribution-role-preview li { display: flex; gap: 10px; align-items: center; min-width: 0; padding: 9px 4px; border-bottom: 1px solid #41434a; }
+.distribution-role-preview li > span:not(.faction-badge):not(.role-icon) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.distribution-role-preview .faction-badge { max-width: 130px; overflow-wrap: anywhere; }
+.distribution-start-actions { position: sticky; bottom: -18px; padding: 12px 0; margin-top: 14px; background: #313338; border-top: 1px solid #41434a; }
+.distribution-start-actions p { margin: 0 0 10px; color: #e9c182; }
+.distribution-start-actions a, .distribution-workspace > p a { color: #b2c9ff; }
+.distribution-current-turn { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 16px; margin: 14px 0; border-left: 3px solid #9aa5ff; background: #2b2d31; }
+.distribution-current-turn > div { display: grid; gap: 6px; min-width: 0; }
+.distribution-current-turn strong { overflow-wrap: anywhere; font-size: 1.15rem; }
+.distribution-current-turn small, .distribution-current-turn span { color: #b5bac1; }
+.distribution-progress-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.distribution-progress-tabs button[aria-pressed="true"] { background: #5865f2; }
+.distribution-turns { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; overscroll-behavior: contain; }
+.distribution-turns li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 12px 8px; border-bottom: 1px solid #41434a; overflow-wrap: anywhere; }
+.distribution-turns li > span:last-child { color: #b5bac1; }
+.distribution-turns li[data-current="true"] { background: #40446d; }
+.distribution-dialog { width: min(650px, calc(100vw - 24px)); max-width: none; max-height: 90dvh; margin: auto; padding: 0; overflow: hidden; background: #2b2d31; color: #f2f3f5; border: 1px solid #59637a; border-radius: 8px; }
+.distribution-dialog[open] { display: flex; flex-direction: column; }
+.distribution-dialog::backdrop { background: #0009; }
+.distribution-dialog header, .distribution-dialog footer { display: flex; flex: none; align-items: center; gap: 12px; padding: 14px 16px; background: #232428; }
+.distribution-dialog header { justify-content: space-between; }
+.distribution-dialog h2 { margin: 0; font-size: 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+.distribution-dialog header button { flex: none; }
+.distribution-dialog footer { justify-content: flex-end; flex-wrap: wrap; }
+.distribution-dialog-body { min-height: 0; padding: 16px; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.distribution-dialog-body > p:first-child { margin-top: 0; }
+.distribution-dialog-body textarea { display: block; width: 100%; height: 100px; resize: none; padding: 10px; margin-top: 8px; color: #f2f3f5; background: #232428; border: 1px solid #59637a; border-radius: 5px; }
+.distribution-pool-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.distribution-pool-filters label { display: grid; gap: 6px; flex: 1 1 140px; }
+.distribution-pool-filters input, .distribution-pool-filters select { width: 100%; min-width: 0; color: #f2f3f5; background: #232428; padding: 9px; border: 1px solid #59637a; border-radius: 5px; }
+.distribution-pool-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.distribution-pool-tools span { margin-right: auto; }
+.distribution-pool-tools button { font-size: .8rem; }
+.distribution-pool-picker { list-style: none; padding: 0; margin: 12px 0 0; }
+.distribution-pool-picker label { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #41434a; cursor: pointer; }
+.distribution-pool-picker label > span:not(.faction-badge):not(.role-icon) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.distribution-pool-picker .faction-badge { max-width: 100px; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .distribution-workspace .distribution-modes { grid-template-columns: 1fr; }
+  .distribution-workspace .distribution-mode { min-height: 70px; }
+  .distribution-start-actions { bottom: -12px; }
+  .distribution-turns li { grid-template-columns: 20px minmax(0, 1fr); }
+  .distribution-turns li > span:last-child { grid-column: 2; }
+  .distribution-role-preview .faction-badge { max-width: 84px; font-size: .75rem; }
+}

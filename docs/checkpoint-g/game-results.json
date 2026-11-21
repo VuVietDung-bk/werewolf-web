@@ -1,0 +1,115 @@
+{
+  "scope": "G.1 UI-only game mutations; G.2 viewport measurements and G.3 network-loss subset; Chromium and real PostgreSQL14/HTTP/WebSocket",
+  "setup": "Only guest sign-in sessions seeded by HTTP. Every room/game/role/chat/vote/action mutation used browser UI. Read-only API assertions and fixture cleanup are separate.",
+  "checks": [
+    {
+      "case": "G1-create-join-consent-and-lobby-general-chat-use-real-UI",
+      "result": "pass"
+    },
+    {
+      "case": "G1-custom-role-description-faction-seer-team-phases-and-inline-quantities-all-saved-via-UI",
+      "result": "pass"
+    },
+    {
+      "case": "G1-close-registration-random-confirm-start-day-zero-and-private-role-without-extra-horizontal-tab",
+      "result": "pass"
+    },
+    {
+      "case": "G2-automated-shell-1440-1024-390-320-measures-three-tabs-header-fixed-composer-and-no-body-overflow",
+      "result": "pass"
+    },
+    {
+      "case": "G3-partial-offline-send-keeps-draft-and-reconnect-recovers-committed-message-without-duplicate",
+      "result": "pass"
+    },
+    {
+      "case": "G1-public-vote-skip-missing-ballot-and-confirmed-host-decision-do-not-auto-kill-or-advance",
+      "result": "pass"
+    },
+    {
+      "case": "G1-night-team-chat-and-canonical-DM-request-apply-link-reply-through-shared-drawer-stay-private",
+      "result": "pass"
+    },
+    {
+      "case": "G1-private-night-death-does-not-change-observer-metadata-and-two-announcements-wait-for-phase-boundary",
+      "result": "pass"
+    },
+    {
+      "case": "G1-pause-resume-do-not-release-schedules-next-day-publishes-once-and-updates-public-roster",
+      "result": "pass"
+    },
+    {
+      "case": "G1-secret-vote-hides-choice-count-and-unread-during-game-and-host-decides-without-auto-gameplay",
+      "result": "pass"
+    },
+    {
+      "case": "G1-finish-locks-chat-opens-consenting-private-history-and-downloads-complete-unique-transcript-outsider-denied",
+      "result": "pass"
+    },
+    {
+      "case": "G1-next-round-preserves-audit-and-reuses-lobby-code-roster-roles-with-one-home-card-and-empty-new-chat",
+      "result": "pass"
+    }
+  ],
+  "page_errors": [],
+  "viewport_metrics": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bodyOverflow": "hidden",
+      "topbar": 52,
+      "composerBottom": 880
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "bodyOverflow": "hidden",
+      "topbar": 52,
+      "composerBottom": 748
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyOverflow": "hidden",
+      "topbar": 52,
+      "composerBottom": 824
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "bodyOverflow": "hidden",
+      "topbar": 52,
+      "composerBottom": 720
+    }
+  ],
+  "ui_mutation_counts": {
+    "POST": 66,
+    "PATCH": 3,
+    "PUT": 0,
+    "DELETE": 0
+  },
+  "ui_mutation_paths": [
+    "PATCH /api/rooms/:id/roles/:id/quantity",
+    "PATCH /api/rooms/:id/settings",
+    "POST /api/rooms",
+    "POST /api/rooms/:id/game/advance",
+    "POST /api/rooms/:id/game/finish",
+    "POST /api/rooms/:id/game/next",
+    "POST /api/rooms/:id/game/pause",
+    "POST /api/rooms/:id/game/players/:id/actions",
+    "POST /api/rooms/:id/game/players/:id/announce",
+    "POST /api/rooms/:id/game/resume",
+    "POST /api/rooms/:id/game/start",
+    "POST /api/rooms/:id/role-requests",
+    "POST /api/rooms/:id/role-requests/:id/review",
+    "POST /api/rooms/:id/roles",
+    "POST /api/rooms/:id/roles/distribute-random",
+    "POST /api/rooms/:id/votes",
+    "POST /api/rooms/:id/votes/:id/close",
+    "POST /api/rooms/:id/votes/:id/decision",
+    "POST /api/rooms/join",
+    "POST /api/v2/rooms/:id/channels/:id/messages",
+    "POST /api/v2/rooms/:id/channels/:id/read",
+    "POST /api/v2/rooms/:id/votes/:id/ballots"
+  ]
+}

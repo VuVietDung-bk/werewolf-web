@@ -1,0 +1,58 @@
+{
+  "scope": "UX4 Vote: Chromium, HTTP/WebSocket, PostgreSQL14, 30 players",
+  "checks": [
+    {
+      "case": "host-mode-and-timer-confirm-30-candidates-public-label-and-legacy-upgrade-gate",
+      "result": "pass"
+    },
+    {
+      "case": "selection-is-local-draft-until-explicit-commit-and-public-vote-is-live-safe-text",
+      "result": "pass"
+    },
+    {
+      "case": "public-change-skip-and-withdraw-append-separate-lines-with-server-owned-authors",
+      "result": "pass"
+    },
+    {
+      "case": "lost-ack-reload-retries-same-ballot-id-even-when-server-already-shows-that-choice",
+      "result": "pass"
+    },
+    {
+      "case": "returning-to-a-previous-choice-is-a-new-intent-not-a-stale-command-replay",
+      "result": "pass"
+    },
+    {
+      "case": "host-review-30-ballots-close-without-quorum-and-confirmed-manual-decision-does-not-kill-or-advance",
+      "result": "pass"
+    },
+    {
+      "case": "publication-is-a-separate-confirmed-announcement-without-private-reason",
+      "result": "pass"
+    },
+    {
+      "case": "secret-ballot-only-updates-sender-and-host-no-other-frame-cursor-badge-count-or-public-version",
+      "result": "pass"
+    },
+    {
+      "case": "secret-host-review-stays-private-and-30-seat-modal-scrolls-with-contained-focus-at-320px",
+      "result": "pass"
+    },
+    {
+      "case": "round-history-selector-preserves-each-mode-and-does-not-mix-public-activity-into-secret-round",
+      "result": "pass"
+    },
+    {
+      "case": "fixed-ballot-controls-and-independent-timeline-fit-320-390-and-desktop-without-chat-composer-or-reaction",
+      "result": "pass"
+    },
+    {
+      "case": "server-countdown-survives-client-clock-skew-and-pause-closes-only-the-vote-with-system-author",
+      "result": "pass"
+    },
+    {
+      "case": "postgame-locks-voting-and-full-consenting-transcript-keeps-secret-public-and-private-decisions",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

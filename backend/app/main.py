@@ -34,6 +34,7 @@ from app.demo import router as demo_router
 from app.event_corrections import router as event_corrections_router
 from app.content_revisions import router as content_revisions_router
 from app.votes import router as votes_router
+from app.vote_channel import router as vote_channel_router
 from app.chat import router as chat_router
 from app.live import router as live_router
 from app.role_requests import router as role_requests_router
@@ -77,6 +78,7 @@ app.include_router(demo_router)
 app.include_router(event_corrections_router)
 app.include_router(content_revisions_router)
 app.include_router(votes_router)
+app.include_router(vote_channel_router)
 app.include_router(chat_router)
 app.include_router(channels_router)
 app.include_router(chat_timeline_router)

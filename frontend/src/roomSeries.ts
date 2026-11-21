@@ -2,6 +2,13 @@ import type { RoomSummary } from './api'
 
 export type RoomSeries = { latest: RoomSummary; history: RoomSummary[] }
 
+export const canLeaveRoom=(status:string):boolean=>['open','closed','finished'].includes(status)
+
+export function accessibleSeries(room:RoomSummary,rooms:RoomSummary[]):RoomSummary[]{
+  const group=groupRoomSeries(rooms).find(item=>item.latest.id===room.id||item.history.some(old=>old.id===room.id))
+  return group?[...group.history,group.latest]:[room]
+}
+
 export function latestAccessibleSuccessor(room: RoomSummary, rooms: RoomSummary[]): RoomSummary | null {
   const byId = new Map(rooms.map((item) => [item.id, item]))
   const visited = new Set([room.id])

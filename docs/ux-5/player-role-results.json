@@ -1,0 +1,42 @@
+{
+  "scope": "UX5.4–5 real draft and game in Chromium desktop/320/390, HTTP/WebSocket/PostgreSQL14, three player contexts",
+  "checks": [
+    {
+      "case": "draft-status-error-hides-stale-turn-badge-recovery-preserves-chat-route-and-draft",
+      "result": "pass"
+    },
+    {
+      "case": "turn-arrives-in-chat-without-auto-navigation-and-own-role-appears-after-choice",
+      "result": "pass"
+    },
+    {
+      "case": "own-role-and-public-catalog-are-separate-chat-draft-survives-tabs-no-assignment-leak",
+      "result": "pass"
+    },
+    {
+      "case": "day-and-passive-gates-use-server-context-and-direct-api-stays-forbidden",
+      "result": "pass"
+    },
+    {
+      "case": "request-popup-shares-draft-between-role-dm-reload-and-fits-320-390-with-focus-trap",
+      "result": "pass"
+    },
+    {
+      "case": "role-form-sends-one-canonical-request-to-own-dm-reply-updates-it-without-gameplay-or-observer-signal",
+      "result": "pass"
+    },
+    {
+      "case": "lost-ack-from-role-entry-reuses-request-id-after-reload-without-an-extra-source",
+      "result": "pass"
+    },
+    {
+      "case": "host-role-change-updates-card-and-stale-allowed-form-is-rejected-by-server-with-draft-intact",
+      "result": "pass"
+    },
+    {
+      "case": "postgame-request-disabled-and-player-never-fetches-all-assignments",
+      "result": "pass"
+    }
+  ],
+  "page_errors": []
+}

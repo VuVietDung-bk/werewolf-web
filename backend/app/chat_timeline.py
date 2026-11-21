@@ -14,20 +14,20 @@ from app.auth import current_user, require_room_host
 from app.chat import ChatMessageOutput, read_chat_page, role_for
 from app.chat_cursors import cursor_codec, resync_required
 from app.channels import ChannelRef, resolve_channel
-from app.content_revisions import ContentChangeInput, change_content
-from app.db.models import ChatMessage, GameEvent, MessageReaction, PrivateMessage, RoleRequest, Room, RoomDelivery, RoomMember, User
+from app.content_revisions import ContentChangeInput, change_content, revise_content
+from app.db.models import ChatMessage, GameEvent, MessageReaction, NoticeMessage, PrivateMessage, RoleRequest, Room, RoomDelivery, RoomMember, User, VoteRound
 from app.db.session import get_db
 
 router=APIRouter(prefix='/api/v2/rooms/{room_id}/channels/{channel_id}',tags=['chat timeline'])
 
 
 class SourceRef(BaseModel):
-    kind: Literal['chat','private_message','role_request']
+    kind: Literal['chat','private_message','role_request','announcement','vote_activity']
     id: UUID
 
 
 class Author(BaseModel):
-    id: UUID
+    id: UUID | None
     name: str
     is_host: bool
 
@@ -91,11 +91,11 @@ def utc(value: datetime) -> datetime:
 
 
 def item_output(message: ChatMessageOutput, room: Room, actor_id: UUID) -> TimelineItem:
-    editable=(actor_id==room.owner_user_id and room.status=='playing'
+    editable=(actor_id==room.owner_user_id and (room.status=='playing' or message.source_kind=='announcement' and room.status!='finished')
               and message.sender_user_id==actor_id and not message.deleted)
     return TimelineItem(id=f'{message.source_kind}:{message.id}',
         source=SourceRef(kind=message.source_kind,id=message.id),
-        author=Author(id=message.sender_user_id,name=message.sender_name,is_host=message.sender_user_id==room.owner_user_id),
+        author=Author(id=None if message.system else message.sender_user_id,name=message.sender_name,is_host=not message.system and message.sender_user_id==room.owner_user_id),
         text=message.text,created_at=utc(message.created_at),edited_at=utc(message.edited_at) if message.edited_at else None,
         deleted=message.deleted,phase_type=message.phase_type,round_number=message.round_number,
         actions=Actions(edit=editable,delete=editable),history=[Revision(action=entry['action'],text=entry['text'],
@@ -124,6 +124,9 @@ async def output_items(db, messages, room, user, ref):
         item = item_output(message, room, user.id)
         item.actions.react = ref.capabilities.react and not item.deleted
         item.reactions = reactions.get(message.event_id, [])
+        if message.source_kind == 'vote_activity':
+            item.actions=Actions(edit=False,delete=False,react=False)
+            item.reactions=[]
         if message.source_kind == 'role_request':
             request,receipt=requests[message.id]
             pending=room.status=='playing' and request.status in {'pending','in_review'}
@@ -137,11 +140,15 @@ async def output_items(db, messages, room, user, ref):
     return result
 
 
-async def read_scope(db: AsyncSession, room_id: UUID, channel_id: UUID, user: User):
+async def read_scope(db: AsyncSession, room_id: UUID, channel_id: UUID, user: User, round_id: UUID | None=None):
     ref=await resolve_channel(db,room_id,channel_id,user)
-    if ref.kind not in {'common','team','moderator_dm'}:
+    if ref.kind not in {'common','team','moderator_dm','announcement','vote'}:
         raise HTTPException(status_code=409,detail='Kênh này dùng công cụ riêng')
     room=await db.get(Room,room_id)
+    if round_id is not None:
+        if ref.kind!='vote':raise HTTPException(status_code=422,detail='Chỉ kênh Vote nhận bộ lọc vòng')
+        vote=await db.get(VoteRound,round_id)
+        if vote is None or vote.room_id!=room_id:raise HTTPException(status_code=404,detail='Không tìm thấy vòng vote')
     host=room.owner_user_id==user.id
     member=None if host else await db.get(RoomMember,(room_id,user.id))
     epoch_data={'finished':room.status=='finished','joined':utc(member.joined_at).isoformat() if member else None,
@@ -149,10 +156,17 @@ async def read_scope(db: AsyncSession, room_id: UUID, channel_id: UUID, user: Us
     if ref.kind=='team' and not host and room.status!='finished':
         role=await role_for(db,room_id,user.id)
         epoch_data['team']=role[0].get('team_chat_label') if role else None
+    if ref.kind=='vote':epoch_data['round_id']=str(round_id) if round_id else None
     epoch=hashlib.sha256(json.dumps(epoch_data,sort_keys=True).encode()).digest()[:16]
     participant=ref.participant_user_id if host or room.status=='finished' else None
     kind='host' if ref.kind=='moderator_dm' else ref.kind
     async def read(*,before=None,after=None,updates=None,limit=30,tombstones=False,anchor=None):
+        if ref.kind=='vote':
+            from app.vote_timeline import read_vote_page
+            return await read_vote_page(db,room,round_id,before=before,after=after,updates=updates,limit=limit,anchor=anchor)
+        if ref.kind=='announcement':
+            from app.notice_timeline import read_notice_page
+            return await read_notice_page(db,room,before=before,after=after,updates=updates,limit=limit,tombstones=tombstones,anchor=anchor)
         return await read_chat_page(db,user,room_id,kind,before,after,updates,limit,ref.team_label,participant,
                                     include_private=True,include_tombstones=tombstones,anchor_item=anchor,include_requests=True)
     return room,ref,epoch,read
@@ -165,20 +179,20 @@ def only_queries(request: Request, allowed: set[str]):
 
 @router.get('/timeline',response_model=TimelinePage)
 async def timeline(room_id: UUID,channel_id: UUID,request: Request,before: str | None=None,
-                   after: str | None=None, around_item: str | None=Query(default=None,max_length=64),
+                   after: str | None=None, round_id: UUID | None=None, around_item: str | None=Query(default=None,max_length=64),
                    limit: int=Query(default=30,ge=1,le=50),user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
-    only_queries(request,{'before','after','around_item','limit'})
+    only_queries(request,{'before','after','around_item','limit','round_id'})
     if sum(value is not None for value in (before,after,around_item)) > 1:
         raise HTTPException(status_code=422,detail='Chỉ dùng một hướng phân trang')
     anchor=None
     if around_item is not None:
         try:
             kind,source_id=around_item.split(':')
-            if kind not in {'chat','private_message','role_request'}: raise ValueError()
+            if kind not in {'chat','private_message','role_request','announcement','vote_activity'}: raise ValueError()
             anchor=(kind,UUID(source_id))
         except ValueError:
             raise HTTPException(status_code=422,detail='Mốc đọc không hợp lệ') from None
-    room,ref,epoch,read=await read_scope(db,room_id,channel_id,user)
+    room,ref,epoch,read=await read_scope(db,room_id,channel_id,user,round_id)
     codec=cursor_codec()
     token=codec.decode(before if before is not None else after,room_id,user.id,channel_id,
         'before' if before is not None else 'after',epoch) if before is not None or after is not None else None
@@ -197,10 +211,10 @@ async def timeline(room_id: UUID,channel_id: UUID,request: Request,before: str |
 
 
 @router.get('/changes',response_model=ChangesPage)
-async def changes(room_id: UUID,channel_id: UUID,request: Request,cursor: str | None=None,
+async def changes(room_id: UUID,channel_id: UUID,request: Request,cursor: str | None=None,round_id: UUID | None=None,
                   limit: int=Query(default=30,ge=1,le=50),user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
-    only_queries(request,{'cursor','limit'})
-    room,ref,epoch,read=await read_scope(db,room_id,channel_id,user)
+    only_queries(request,{'cursor','limit','round_id'})
+    room,ref,epoch,read=await read_scope(db,room_id,channel_id,user,round_id)
     if cursor is None:
         raise resync_required()
     codec=cursor_codec()
@@ -225,22 +239,27 @@ async def changes(room_id: UUID,channel_id: UUID,request: Request,cursor: str | 
 
 
 @router.post('/items/{source_kind}/{source_id}/revisions',response_model=SourceRef)
-async def revise_item(room_id: UUID,channel_id: UUID,source_kind: Literal['chat','private_message'],source_id: UUID,
+async def revise_item(room_id: UUID,channel_id: UUID,source_kind: Literal['chat','private_message','announcement'],source_id: UUID,
                       body: ContentChangeInput,user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
     await require_room_host(db,room_id,user.id)
     _locked_room=await db.scalar(select(Room).where(Room.id==room_id).with_for_update()
                                  .execution_options(populate_existing=True))
     ref=await resolve_channel(db,room_id,channel_id,user)
-    model=ChatMessage if source_kind=='chat' else PrivateMessage
+    model={'chat':ChatMessage,'private_message':PrivateMessage,'announcement':NoticeMessage}[source_kind]
     source=await db.scalar(select(model).where(model.room_id==room_id,model.id==source_id))
     valid=False
     if source is not None and source_kind=='chat':
         expected='host' if ref.kind=='moderator_dm' else ref.kind
         valid=(source.channel==expected and source.team_label==ref.team_label
                and source.participant_user_id==ref.participant_user_id)
+    elif source is not None and source_kind=='announcement':
+        valid=ref.kind=='announcement'
     elif source is not None:
         valid=ref.kind=='moderator_dm' and source.user_id==ref.participant_user_id
     if not valid:
         raise HTTPException(status_code=404,detail='Không tìm thấy tin trong kênh')
-    await change_content(room_id,source.event_id,body,user,db)
+    if source_kind=='announcement':
+        await revise_content(room_id,source.event_id,body,user,db,full_notice=True)
+    else:
+        await change_content(room_id,source.event_id,body,user,db)
     return SourceRef(kind=source_kind,id=source_id)

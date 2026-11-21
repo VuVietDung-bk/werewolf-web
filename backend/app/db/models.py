@@ -4,6 +4,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    Text,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -331,7 +332,25 @@ class PlayerState(Base):
     team_chat_label_override: Mapped[str | None] = mapped_column(String(80))
 
 
+class NoticeMessage(Base):
+    __tablename__ = "notice_messages"
+    __table_args__ = (
+        Index("ix_notice_messages_room_sequence", "room_id", "sequence", unique=True),
+        Index("ix_notice_messages_room_updated", "room_id", "updated_sequence"),
+    )
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    event_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("game_events.id", ondelete="CASCADE"), nullable=False, unique=True)
+    room_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("rooms.id", ondelete="CASCADE"), nullable=False)
+    sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    updated_sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    sender_user_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    current_text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
 class ScheduledAnnouncement(Base):
+    version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
     __tablename__ = "scheduled_announcements"
     __table_args__ = (
         Index("ix_scheduled_announcements_room", "room_id", "created_at"),
@@ -524,6 +543,8 @@ class ContentRevision(Base):
 class VoteRound(Base):
     __tablename__ = "vote_rounds"
     __table_args__ = (
+        CheckConstraint("visibility IN ('secret', 'public')", name="ck_vote_rounds_visibility"),
+        Index("ix_vote_rounds_room_opened", "room_id", "opened_at", "id"),
         CheckConstraint("day_number >= 0", name="ck_vote_rounds_day_number"),
         UniqueConstraint("decision_event_id", name="uq_vote_rounds_decision_event"),
         UniqueConstraint("publication_event_id", name="uq_vote_rounds_publication_event"),
@@ -535,6 +556,7 @@ class VoteRound(Base):
     room_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("rooms.id", ondelete="CASCADE"), nullable=False
     )
+    visibility: Mapped[str] = mapped_column(String(8), nullable=False, server_default="secret")
     day_number: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="open")
     opened_at: Mapped[datetime] = mapped_column(
@@ -558,6 +580,24 @@ class VoteRound(Base):
                                          ondelete="SET NULL")
     )
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class VoteActivity(Base):
+    __tablename__ = "vote_activity"
+    __table_args__ = (
+        Index("ix_vote_activity_room_sequence", "room_id", "sequence", unique=True),
+        Index("ix_vote_activity_round_sequence", "room_id", "vote_round_id", "sequence"),
+    )
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    event_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("game_events.id", ondelete="CASCADE"), nullable=False, unique=True)
+    ballot_event_id: Mapped[UUID | None] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("game_events.id", ondelete="CASCADE"), unique=True)
+    room_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("rooms.id", ondelete="CASCADE"), nullable=False)
+    vote_round_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("vote_rounds.id", ondelete="CASCADE"), nullable=False)
+    sender_user_id: Mapped[UUID | None] = mapped_column(PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"))
+    sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    updated_sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
 class VoteBallot(Base):

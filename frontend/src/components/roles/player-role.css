@@ -1,0 +1,18 @@
+.player-role-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.player-role-heading h2 { margin: 0; font-size: 1.25rem; }
+.player-role-heading a, .player-role-actions a { color: #b2c9ff; font-size: .9rem; }
+.player-role-card { max-width: 900px; padding: 18px; border-left: 3px solid var(--faction-color, #9aa5ff); background: #2b2d31; overflow-wrap: anywhere; }
+.player-role-identity { display: flex; align-items: center; gap: 16px; }
+.player-role-identity > div { min-width: 0; }
+.player-role-identity h3 { margin: 0 0 8px; font-size: 1.35rem; }
+.player-role-card dl { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 20px 0; }
+.player-role-card dt { color: #b5bac1; font-size: .85rem; margin-bottom: 6px; }
+.player-role-card dd { margin: 0; }
+.player-role-card h4 { margin: 20px 0 8px; }
+.player-role-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.player-role-request-state { font-size: .9rem; color: #b5bac1; }
+.player-role-description { white-space: pre-wrap; line-height: 1.6; }
+.player-role-permissions { border-top: 1px solid #41434a; padding-top: 12px; }
+.player-role-permissions summary { cursor: pointer; color: #b5bac1; }
+.player-role-workspace > .distribution-workspace { margin-top: 20px; }
+@media (max-width: 540px) { .player-role-card { padding: 14px; } }

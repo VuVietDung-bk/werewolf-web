@@ -45,7 +45,7 @@ def test_channel_catalog_ids_permissions_and_idempotency():
             assert own['participant_user_id'] == ids[1] and not own['capabilities']['send']
             assert all(item['participant_user_id'] in (None, ids[1]) for item in await catalog(a, base))
             for item in host_catalog:
-                assert item['capabilities']['react'] == (item['capabilities']['send'] and item['kind'] in {'common','team','moderator_dm'})
+                assert item['capabilities']['react'] == (item['capabilities']['send'] and item['kind'] in {'common','team','moderator_dm','announcement'})
                 assert not any(key in item for key in ('sequence', 'version', 'recipient_ids', 'event_id'))
             assert (await outside.get(v2(base))).status_code == 403
             peer = find(host_catalog, 'moderator_dm', participant_user_id=ids[1])

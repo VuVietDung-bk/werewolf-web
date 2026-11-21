@@ -28,7 +28,7 @@ def command(**kw):
 
 
 @asynccontextmanager
-async def match(*,active=False):
+async def match(*,active=False,start=True):
     ids = []
     room_id = None
     async with AsyncExitStack() as stack:
@@ -48,11 +48,12 @@ async def match(*,active=False):
                     'seer_result': name, 'team_chat_label': team, 'role_kind': 'active' if active else 'passive', 'quantity': qty,
                     'request_phases':['day','night'] if active else [],
                     'host_contact': {'reply_allowed': True}})
-            response = await host.patch(base + '/settings', json={
-                'name': 'Timeline fixture', 'seat_limit': 3, 'registration_open': False}, headers={'Origin': ORIGIN})
-            assert response.status_code == 200
-            await post(host, base + '/roles/distribute-random')
-            await post(host, base + '/game/start')
+            if start:
+                response = await host.patch(base + '/settings', json={
+                    'name': 'Timeline fixture', 'seat_limit': 3, 'registration_open': False}, headers={'Origin': ORIGIN})
+                assert response.status_code == 200
+                await post(host, base + '/roles/distribute-random')
+                await post(host, base + '/game/start')
             yield clients, ids, base, UUID(room_id)
         finally:
             async with session_factory()() as db:

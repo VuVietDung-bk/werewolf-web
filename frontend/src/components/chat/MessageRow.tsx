@@ -14,6 +14,7 @@ export default function MessageRow({ item, grouped, canEdit, canReact, busy, onR
   const editorId = useId()
   const menuRef = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(()=>{if(!canReact)setPicker(false);if(!canEdit)setMenu(false)},[canReact,canEdit])
   useEffect(() => {
     if (!menu) return
     menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()

@@ -93,12 +93,20 @@ class AnnouncementInput(BaseModel):
     moderator_reason: str | None = Field(default=None, max_length=1000)
     public_cause: str | None = Field(default=None, max_length=500)
     reveal_role: bool = False
+    publish_notice: bool = True
+    public_message: str | None = Field(default=None, max_length=2000)
+    expected_is_alive: bool | None = None
     publish_timing: Literal["immediate", "next_phase"] = "immediate"
 
     @model_validator(mode="after")
     def valid_text(self):
         self.moderator_reason = (self.moderator_reason or "").strip() or None
         self.public_cause = (self.public_cause or "").strip() or None
+        self.public_message = (self.public_message or "").strip() or None
+        if self.publish_notice and self.public_message is not None:
+            raise ValueError("Chọn một cách đăng thông báo")
+        if not self.publish_notice and self.public_cause is not None:
+            raise ValueError("Nội dung tùy chọn dùng public_message")
         return self
 
 
@@ -338,6 +346,10 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
                "public_cause": body.public_cause, "reveal_role": body.reveal_role}
     if body.publish_timing == "next_phase":
         request["publish_timing"] = "next_phase"
+    if not body.publish_notice:
+        request.update(publish_notice=False, public_message=body.public_message)
+    if body.expected_is_alive is not None:
+        request["expected_is_alive"] = body.expected_is_alive
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
@@ -354,6 +366,8 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
     member = await db.get(RoomMember, (room_id, player_id))
     if member is None or member.left_at is not None:
         raise HTTPException(status_code=409, detail="Người chơi đã rời phòng")
+    if body.expected_is_alive is not None and body.expected_is_alive != state.is_alive:
+        raise HTTPException(status_code=409, detail="Trạng thái đã thay đổi; hãy xem lại trước khi công bố")
     if state.public_is_alive == state.is_alive:
         raise HTTPException(status_code=409, detail="Không có thay đổi sống/chết chờ công bố")
     member = await db.get(RoomMember, (room_id, player_id))
@@ -388,7 +402,9 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
                                                               "display_name": player.display_name,
                                                               "seat_number": member.seat_number,
                                                               "public_cause": body.public_cause,
-                                                              "revealed_role_name": revealed_role_name}))
+                                                              "revealed_role_name": revealed_role_name,
+                                                              "publish_notice": body.publish_notice,
+                                                              "public_message": body.public_message}))
         await db.commit()
         return ActionOutput(event_id=decision.id, repeated=False)
     await cancel_status_schedule(db, room_id, player_id, user.id,
@@ -405,7 +421,7 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
                                    "new_disposition": state.publication_disposition},
                                   client_request_id=body.client_request_id)
     await append_event(db, room_id, user.id,
-                       "player.revival_announced" if state.is_alive else "player.death_announced",
+                       ("player.revival_announced" if state.is_alive else "player.death_announced") if body.publish_notice else "player.public_status_changed",
                        "room", {"user_id": str(player_id), "display_name": player.display_name,
                                 "seat_number": member.seat_number,
                                 "status": "alive" if state.is_alive else "dead",
@@ -413,6 +429,10 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
                                 "revealed_role_name": revealed_role_name,
                                 "phase_type": room.phase_type,
                                 "round_number": room.round_number})
+    if not body.publish_notice and body.public_message:
+        await append_event(db,room_id,user.id,"event.custom_announcement","room",
+            {"text":body.public_message,"kind":"general","related_player":None,"source_player":None,
+             "phase_type":room.phase_type,"round_number":room.round_number})
     await db.commit()
     return ActionOutput(event_id=decision.id, repeated=False)
 

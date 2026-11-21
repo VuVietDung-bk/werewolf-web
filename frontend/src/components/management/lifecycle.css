@@ -1,0 +1,31 @@
+.room-help,.game-result-panel { max-width: 900px; margin: 0; color: #f2f3f5; }
+.room-help h2,.game-result-panel h2 { margin: 0 0 12px; font-size: 1.35rem; }
+.room-help article,.game-result-panel article { padding: 16px 0; border-top: 1px solid #41434a; }
+.room-help h3,.game-result-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+.room-help p,.game-result-panel p { line-height: 1.55; overflow-wrap: anywhere; }
+.game-result-panel > p { white-space: pre-wrap; }
+.game-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.round-history-picker { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; font-size: .85rem; }
+.round-history-picker select { min-width: 0; max-width: 100%; padding: 8px; color: #f2f3f5; background: #232428; border: 1px solid #59637a; border-radius: 5px; }
+.room-view-history { display: flex; flex-direction: column; overflow: hidden; }
+.room-view-history .transcript-screen { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; gap: 10px; }
+.room-view-history .transcript-header { flex: none; padding: 0; border: 0; border-radius: 0; background: none; }
+.room-view-history .transcript-header h2 { font-size: 1.15rem; margin: 4px 0; }
+.room-view-history .transcript-header .eyebrow { display: none; }
+.room-view-history .transcript-policy { flex: none; max-height: 160px; overflow-y: auto; font-size: .85rem; color: #b5bac1; }
+.room-view-history .transcript-policy summary { cursor: pointer; }
+.room-view-history .transcript-limitation { margin: 8px 0; padding: 8px; }
+.room-view-history .transcript-filters { flex: none; grid-template-columns: minmax(100px,1fr) minmax(120px,2fr) auto; }
+.room-view-history .transcript-tools { flex: none; margin: 0; font-size: .8rem; }
+.room-view-history .transcript-downloads a { padding: 6px 8px; }
+.room-view-history .transcript-list { flex: 1; display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.room-view-history .transcript-item { margin-bottom: 8px; padding: 10px; }
+.room-view-history .transcript-more { flex: none; align-self: start; }
+.room-view-history [role="alert"] { flex: none; max-height: 80px; overflow-y: auto; }
+@media(max-width:600px){
+  .room-view-history .transcript-filters { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .room-view-history .transcript-filters label:first-child { grid-column: 1 / -1; }
+  .room-view-history .transcript-filters label { font-size: .8rem; }
+  .room-view-history .transcript-filters input,.room-view-history .transcript-filters select { padding: 7px; }
+  .room-view-history .transcript-header p { max-height: 44px; overflow-y: auto; font-size: .85rem; }
+}

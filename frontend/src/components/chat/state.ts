@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { PENDING_CHAT_PREFIX } from './pending'
 import { clearPositions } from './positions'
+import { clearChatDrafts } from './drafts'
 
 const PREFIX = 'ma-soi-chat-draft:v1:'
 export function clearChatSession() {
+  clearChatDrafts()
   clearPositions()
   try {
     for (let i=sessionStorage.length-1;i>=0;i--) {

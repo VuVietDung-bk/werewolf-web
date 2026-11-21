@@ -107,7 +107,7 @@ def test_read_scope_extra_fields_and_postgame_history():
             response = await a.post(v2(base) + f"/{dm['id']}/read", json={'visible_item_id': 'chat:' + item['id'], 'position': 999999}, headers={'Origin': ORIGIN})
             assert response.status_code == 422
             assert (await read(a, base, dm, 'not-a-source')).status_code == 422
-            assert (await read(a, base, find(await catalog(a, base), 'vote'), 'chat:' + item['id'])).status_code == 409
+            assert (await read(a, base, find(await catalog(a, base), 'vote'), 'chat:' + item['id'])).status_code == 404
             await post(host, base + '/game/finish', {'result_label': 'Done', 'result_reason': 'Expanded read'})
             assert not any(channel['unread'] for channel in await catalog(b, base))
             assert (await read(b, base, dm, 'chat:' + item['id'])).status_code == 204

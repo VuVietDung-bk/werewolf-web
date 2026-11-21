@@ -52,12 +52,12 @@ export default function PlayerIdentityControls({ room, player, roles, onChanged 
   }
 
   return <div className="identity-controls">
-    <p>Đang dùng: <strong>{player.role.name}</strong> · phe <strong>{player.role.faction_label}</strong> · đội chat <strong>{player.role.team_chat_label ?? 'Không có'}</strong>.</p>
-    <p>Đổi role sẽ lấy phe và đội chat mặc định của role mới. Có thể đổi riêng từng mục sau đó. Danh mục role của ván vẫn giữ nguyên.</p>
+    <p>Đội chat hiện tại: <strong>{player.role.team_chat_label ?? 'Không có'}</strong>.</p>
+    <details><summary>Cách đổi role, phe và đội</summary><p>Đổi role sẽ lấy phe và đội chat mặc định của role mới. Có thể đổi riêng từng mục sau đó. Danh mục role của ván vẫn giữ nguyên.</p></details>
     {room.status === 'playing' && <>
-      <label htmlFor="identity-reason">Lý do thay đổi (tùy chọn)</label>
+      <details className="player-optional-reason"><summary>Lý do thay đổi (tùy chọn)</summary><label htmlFor="identity-reason">Lý do thay đổi</label>
       <textarea id="identity-reason" value={reason} maxLength={1000}
-        onChange={(event) => setReason(event.target.value)} />
+        onChange={(event) => setReason(event.target.value)} /></details>
       <form className="stack-form player-action-block" onSubmit={changeRole}>
         <label htmlFor="new-role">Role mới</label>
         <select id="new-role" value={roleId} onChange={(event) => setRoleId(event.target.value)}>

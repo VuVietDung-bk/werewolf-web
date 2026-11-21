@@ -1,7 +1,7 @@
 import type { ChatChannel, Room } from './api'
 
 // Legacy screen keys stay internal while their components move into workspaces.
-export type View = 'home' | 'lobby' | 'catalog' | 'manage' | 'distribution' | 'assignment' | 'game' | 'chat' | 'requests' | 'vote' | 'control' | 'dead' | 'transcript'
+export type View = 'home' | 'lobby' | 'help' | 'members' | 'settings' | 'catalog' | 'manage' | 'distribution' | 'assignment' | 'game' | 'chat' | 'requests' | 'vote' | 'control' | 'dead' | 'transcript'
 export type Workspace = 'chat' | 'role' | 'management'
 export type ChatSelection = { channel: ChatChannel; team?: string; participant?: string }
 export type RoomRoute = { view: View; selection?: ChatSelection }
@@ -28,7 +28,7 @@ export function readRoomRoute(): RoomRoute {
     return { view: 'chat', selection: { channel: 'common' } }
   }
   if (tab === 'role') return { view: lookup({ catalog: 'catalog', edit: 'manage', distribution: 'distribution', mine: 'assignment' }, page, 'catalog') }
-  if (tab === 'management') return { view: lookup({ room: 'lobby', game: 'game', players: 'control', requests: 'requests', history: 'transcript' }, page, 'lobby') }
+  if (tab === 'management') return { view: lookup({ room: 'lobby', help:'help', members: 'members', settings: 'settings', game: 'game', players: 'control', requests: 'requests', history: 'transcript' }, page, 'lobby') }
   return { view: 'home' }
 }
 
@@ -37,7 +37,7 @@ export function routeHash(route: RoomRoute): string {
   const encode = (value?: string) => value ? `/${encodeURIComponent(value)}` : ''
   if (view === 'chat') return selection?.channel === 'team' ? `#chat/team${encode(selection.team)}`
     : selection?.channel === 'host' ? `#chat/dm${encode(selection.participant)}` : '#chat/general'
-  return ({ home: '#home', lobby: '#management/room', game: '#management/game', catalog: '#role/catalog',
+  return ({ home: '#home', lobby: '#management/room', help:'#management/help', members: '#management/members', settings:'#management/settings', game: '#management/game', catalog: '#role/catalog',
     manage: '#role/edit', distribution: '#role/distribution', assignment: '#role/mine',
     requests: '#management/requests', vote: '#chat/vote', control: '#management/players', dead: '#chat/announcements',
     transcript: '#management/history' } as Record<View, string>)[view]
@@ -46,14 +46,18 @@ export function routeHash(route: RoomRoute): string {
 export function normalizeRoute(route: RoomRoute, room: Room): RoomRoute {
   const playing = ['playing', 'finished'].includes(room.status)
   if (route.view === 'home') return route
+  if (route.view === 'game' && room.status!=='finished' && (!room.is_host||room.status!=='playing')) return {view:'lobby'}
+  if (route.view === 'settings' && (!room.is_host || room.status === 'finished')) return { view: 'lobby' }
+  if (route.view === 'members' && (!room.is_host||room.status==='finished')) return { view: 'lobby' }
+  if (route.view === 'members' && room.is_host && room.status==='playing') return { view: 'control' }
   if (route.view === 'requests' && !room.is_host) return { view: 'chat', selection: { channel: 'host' } }
+  if (route.view === 'requests' && room.status!=='playing') return {view:room.status==='finished'?'transcript':'lobby'}
   if (route.view === 'control' && !room.is_host) return { view: 'lobby' }
   if (route.view === 'assignment' && room.is_host && playing) return { view: 'control' }
   if (route.view === 'distribution' && room.status === 'assigned') return { view: 'assignment' }
   if (['manage', 'distribution'].includes(route.view) && !['open', 'closed', 'drafting'].includes(room.status)) return { view: 'catalog' }
   if (route.view === 'manage' && (!room.is_host || room.status === 'drafting')) return { view: 'catalog' }
-  if (route.view === 'assignment' && !room.is_host && room.status === 'drafting') return { view: 'distribution' }
-  if (route.view === 'distribution' && !room.is_host && room.status !== 'drafting') return { view: 'assignment' }
+  if (route.view === 'distribution' && !room.is_host) return { view: 'assignment' }
   if (route.view === 'control' && !playing) return { view: 'lobby' }
   if (route.view === 'transcript' && room.status !== 'finished') return { view: 'game' }
   if (route.view === 'chat' && route.selection?.participant && !room.is_host && room.status !== 'finished') return { view: 'chat', selection: { channel: 'host' } }

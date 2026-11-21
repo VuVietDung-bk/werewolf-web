@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, now_utc, require_room_access
 from app.db.events import append_event
-from app.db.models import ChatMessage, ContentRevision, GameEvent, PlayerNote, PrivateMessage, Room, User
+from app.db.models import ChatMessage, ContentRevision, GameEvent, NoticeMessage, PlayerNote, PrivateMessage, Room, User
 from app.db.session import get_db
 from app.rooms import locked_host_room
 
@@ -90,9 +90,15 @@ async def content_history(room_id: UUID,
 async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChangeInput,
                          user: User = Depends(current_user),
                          db: AsyncSession = Depends(get_db)) -> ContentChangeOutput:
+    return await revise_content(room_id, source_event_id, body, user, db)
+
+
+async def revise_content(room_id, source_event_id, body, user, db, *, full_notice=False):
     room = await locked_host_room(db, room_id, user.id)
     request = {"source_event_id": str(source_event_id), "action": body.action,
                "text": body.text}
+    if full_notice:
+        request["full_notice"] = True
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
     if prior is not None:
@@ -101,8 +107,8 @@ async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChan
         return ContentChangeOutput(event_id=prior.id, repeated=True,
                                    public_event_id=UUID(prior.payload["public_event_id"])
                                    if prior.payload.get("public_event_id") else None)
-    if room.status != "playing":
-        raise HTTPException(status_code=409, detail="Chỉ sửa/xóa nội dung khi trận đang chơi")
+    if room.status == "finished" or (room.status != "playing" and not full_notice):
+        raise HTTPException(status_code=409, detail="Không thể sửa/xóa nội dung ở trạng thái hiện tại")
     source = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.id == source_event_id))
     if source is None:
@@ -112,6 +118,8 @@ async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChan
     is_chat = source.kind == "chat.sent" and source.actor_user_id == user.id
     chat = await db.scalar(select(ChatMessage).where(
         ChatMessage.room_id == room_id, ChatMessage.event_id == source_event_id)) if is_chat else None
+    if full_notice and not is_notice:
+        raise HTTPException(status_code=404, detail="Không tìm thấy thông báo")
     if not is_notice and not is_private and chat is None:
         raise HTTPException(status_code=409, detail="Sự kiện này không phải tin nhắn hoặc thông báo có thể sửa")
     private = await db.scalar(select(PrivateMessage).where(
@@ -119,11 +127,13 @@ async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChan
     if is_private and private is None:
         raise HTTPException(status_code=409, detail="Không tìm thấy tin nhắn gốc")
     if body.action == "edit":
+        if full_notice and not body.text:
+            raise HTTPException(status_code=422, detail="Thông báo không được để trống")
         if (is_private or is_chat) and not body.text:
             raise HTTPException(status_code=422, detail="Tin nhắn không được để trống")
         if source.kind in {"event.public_correction", "event.custom_announcement", "vote.result_announced"} and not body.text:
             raise HTTPException(status_code=422, detail="Nội dung đính chính không được để trống")
-        if source.kind in {"player.death_announced", "player.revival_announced"} and len(body.text) > 500:
+        if not full_notice and source.kind in {"player.death_announced", "player.revival_announced"} and len(body.text) > 500:
             raise HTTPException(status_code=422, detail="Nguyên nhân công khai tối đa 500 ký tự")
     revision = await db.get(ContentRevision, source_event_id)
     if revision is not None and revision.deleted_at is not None:
@@ -132,7 +142,8 @@ async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChan
                      if source.kind in {"player.death_announced", "player.revival_announced"}
                      else chat.text if chat is not None
                      else source.payload["text"])
-    previous_text = revision.current_text if revision and revision.edited_at else original_text
+    notice = await db.get(NoticeMessage, source_event_id) if full_notice else None
+    previous_text = notice.current_text if notice else revision.current_text if revision and revision.edited_at else original_text
     if body.action == "edit" and body.text == (previous_text or ""):
         raise HTTPException(status_code=409, detail="Nội dung chưa thay đổi")
     if revision is None:
@@ -154,7 +165,7 @@ async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChan
         public_event = await append_event(db, room_id, user.id,
                                           "content.notice_edited" if body.action == "edit"
                                           else "content.notice_deleted", "room",
-                                          {"source_event_id": str(source_event_id),
+                                          {"full_notice": full_notice, "source_event_id": str(source_event_id),
                                            "text": (body.text or None) if body.action == "edit"
                                            else None})
         public_event_id = public_event.id

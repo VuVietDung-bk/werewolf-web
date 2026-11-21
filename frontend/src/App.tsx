@@ -1,12 +1,15 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, jsonBody, type Identity, type Room, type RoomMember, type RoomSummary } from './api'
 import PixelAsset from './components/PixelAsset'
-import StatusGlyph from './components/StatusGlyph'
 import DemoSwitcher from './components/DemoSwitcher'
 import { useRequestIds } from './useRequestIds'
 import { useConfirmation } from './useConfirmation'
-import { groupRoomSeries, latestAccessibleSuccessor } from './roomSeries'
+import { canLeaveRoom, groupRoomSeries, latestAccessibleSuccessor } from './roomSeries'
+import GameResult from './components/management/GameResult'
+import RoundHistoryPicker from './components/management/RoundHistoryPicker'
+import RoomHelp from './components/management/RoomHelp'
 import RoomLayout from './components/RoomLayout'
+import SettingsHub, { RoomSettingsButton } from './components/management/SettingsHub'
 import { clearChatSession } from './components/chat/state'
 import { normalizeRoute, readRoomRoute, routeHash, type RoomRoute, type View } from './roomNavigation'
 
@@ -41,9 +44,6 @@ export default function App() {
   const [newRoomSeats, setNewRoomSeats] = useState(12)
   const [joinCode, setJoinCode] = useState('')
   const [consented, setConsented] = useState(false)
-  const [settingsName, setSettingsName] = useState('')
-  const [settingsSeats, setSettingsSeats] = useState(12)
-  const [registrationOpen, setRegistrationOpen] = useState(true)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [kickTarget, setKickTarget] = useState<RoomMember | null>(null)
@@ -67,7 +67,8 @@ export default function App() {
     const list = await api<RoomSummary[]>('/api/rooms/mine')
     setRooms(list)
     const remembered = preferredId ?? localStorage.getItem(ROOM_KEY)
-    const selected = list.find((item) => item.id === remembered) ?? list[0]
+    const selected = list.find((item) => item.id === remembered) ?? (preferredId ? undefined : list[0])
+    if(preferredId&&!selected)throw new Error('Bạn không còn quyền vào ván này. Hãy chọn một ván trong danh sách hiện tại.')
     if (!selected) {
       setRoom(null)
       localStorage.removeItem(ROOM_KEY)
@@ -125,18 +126,15 @@ export default function App() {
 
   useEffect(() => {
     if (!room) return
-    setSettingsName(room.name)
-    setSettingsSeats(room.seat_limit)
-    setRegistrationOpen(room.status === 'open')
-  }, [room?.id])
-
-  useEffect(() => {
-    if (!room) return
     const roomId = room.id
     let active = true
     const refresh = () => {
       void api<Room>(`/api/rooms/${roomId}`).then((latest) => {
         if (!active) return
+        if(latest.status==='cancelled'){
+          clearChatSession();setRoom(null);setRooms(current=>current.filter(item=>item.id!==roomId))
+          localStorage.removeItem(ROOM_KEY);setMessage('Quản trò đã đóng sảnh này. Bạn có thể vào phòng khác.');navigate('home');return
+        }
         setRoom((current) => current?.id === roomId && latest.version > current.version ? latest : current)
         setRooms((current) => current.map((item) => item.id === roomId && latest.version > (room?.version ?? 0)
           ? { ...item, name: latest.name, status: latest.status, phase_type: latest.phase_type,
@@ -171,13 +169,14 @@ export default function App() {
   }, [room?.id, room?.version])
 
   useEffect(() => {
-    if (!room?.next_room_id) return
-    let active = true
-    void api<RoomSummary[]>('/api/rooms/mine').then((list) => {
-      if (active) setRooms(list)
-    }).catch(() => {})
-    return () => { active = false }
-  }, [room?.next_room_id])
+    if (room?.status!=='finished') return
+    let active=true
+    const refresh=()=>void api<RoomSummary[]>('/api/rooms/mine').then(list=>{if(active)setRooms(list)}).catch(()=>{})
+    const visible=()=>{if(!document.hidden)refresh()}
+    refresh();const timer=window.setInterval(visible,6000)
+    window.addEventListener('focus',visible)
+    return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',visible)}
+  }, [room?.id,room?.status,room?.next_room_id])
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -244,19 +243,6 @@ export default function App() {
       setConsented(false)
       await loadRooms(joined.id)
       navigate('chat')
-    })
-  }
-
-  function saveSettings(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!room) return
-    void run(async () => {
-      const updated = await api<Room>(`/api/rooms/${room.id}/settings`, {
-        method: 'PATCH', body: jsonBody({ name: settingsName.trim(), seat_limit: settingsSeats,
-          registration_open: registrationOpen }),
-      })
-      setRoom(updated)
-      await loadRooms(updated.id)
     })
   }
 
@@ -335,6 +321,7 @@ export default function App() {
     const source = room
     void run(async () => {
       const list = await api<RoomSummary[]>('/api/rooms/mine')
+      setRooms(list)
       const latest = latestAccessibleSuccessor(source, list)
       if (!latest) throw new Error('Bạn không còn quyền vào ván mới.')
       await loadRooms(latest.id)
@@ -344,11 +331,14 @@ export default function App() {
 
   function leaveNextRoom() {
     if (!room) return
-    const latest = latestAccessibleSuccessor(room, rooms)
-    if (!latest || ['playing', 'finished'].includes(latest.status)) return
+    const source=room
     void run(async () => {
+      const list=await api<RoomSummary[]>('/api/rooms/mine')
+      setRooms(list)
+      const latest=latestAccessibleSuccessor(source,list)
+      if(!latest||latest.status==='finished'||!canLeaveRoom(latest.status))throw new Error('Ván hiện tại không còn là sảnh có thể tự rời. Hãy kiểm tra lại hoặc liên hệ quản trò.')
       await api<void>(`/api/rooms/${latest.id}/leave`, { method: 'POST' })
-      await loadRooms(room.id)
+      await loadRooms(source.id)
       navigate('home')
     })
   }
@@ -480,11 +470,15 @@ export default function App() {
       onNavigate={(next, selection) => navigate(next, false, selection)} onRefresh={refreshRoom} onKick={openKick} onAccessLost={accessLost} onRealtimeRefresh={()=>refreshRoomRef.current()}>
       <Suspense fallback={<div className="room-skeleton" role="status" aria-label="Đang tải màn hình"><span /><span /><span /></div>}>
       {view === 'lobby' && room.status === 'finished' && <p><button type="button" onClick={() => navigate('game')}>Kết quả, rời phòng hoặc mở ván mới</button></p>}
-      {view === 'lobby' && <section className="lobby" aria-labelledby="lobby-title">
-        <h2 id="lobby-title">Sảnh chờ</h2>
-        <div className="invite-line"><span>Mã mời</span><strong>{room.code}</strong>
-          <span>Chia sẻ mã này cho người chơi. Quản trò không chiếm ghế.</span></div>
-        <ol className="seat-grid" aria-label="Danh sách ghế">
+      {view === 'settings' && room.is_host && <SettingsHub room={room}/>}
+      {view === 'help' && <RoomHelp room={room} onNavigate={navigate}/>}
+      {['game','transcript'].includes(view)&&room.status==='finished'&&<RoundHistoryPicker room={room} rooms={rooms} busy={busy} onSelect={selectRoom}/>}
+      {(view === 'lobby'||view==='members') && <section className="lobby" aria-labelledby="lobby-title">
+        <h2 id="lobby-title">{view==='members'?'Thành viên':'Thông tin phòng'}</h2>
+        <div className="invite-line"><span>{room.status==='finished'?'Mã ván':'Mã mời'}</span><strong>{room.code}</strong>
+          <span>{room.status==='finished'?'Ván đã kết thúc. Dùng mã mời của ván hiện tại để vào sảnh mới.':'Chia sẻ mã này cho người chơi. Quản trò không chiếm ghế.'}</span></div>
+        {view==='lobby'&&<><p>{room.members.length}/{room.seat_limit} ghế có người · {room.status==='open'?'Đang nhận người chơi':room.status==='closed'?'Đã đóng đăng ký':room.status==='playing'?'Ván đang diễn ra':room.status==='finished'?'Ván đã kết thúc':'Đang chuẩn bị role'}</p><div className="room-tool-buttons"><button type="button" onClick={()=>navigate(room.is_host&&room.status==='playing'?'control':room.is_host&&room.status!=='finished'?'members':'chat')}>{room.is_host&&room.status!=='finished'?'Danh sách thành viên':'Mở Chat và danh sách người chơi'}</button>{room.is_host&&['open','closed'].includes(room.status)&&<RoomSettingsButton/>}</div></>}
+        {view==='members'&&<ol className="seat-grid" aria-label="Danh sách ghế">
           {seats.map(({ number, member }) => <li key={number} className={member ? 'seat occupied' : 'seat empty'}>
             <span className="seat-avatar" aria-hidden="true">{member ? '◆' : '·'}</span>
             <span className="seat-text"><small>GHẾ {number.toString().padStart(2, '0')}</small>
@@ -493,70 +487,38 @@ export default function App() {
               <button type="button" className="button-secondary seat-kick" disabled={busy}
                 onClick={() => openKick(member)}>Kick</button>}
           </li>)}
-        </ol>
+        </ol>}
         {room.is_host && room.status === 'assigned' && <div className="start-game-box">
           <p>Mọi người đã có role.</p>
           <button type="button" onClick={() => navigate('assignment')}>Xem phân role và bắt đầu</button>
         </div>}
-        {room.is_host && ['open', 'closed'].includes(room.status) ? <form className="host-settings stack-form" onSubmit={saveSettings}>
-          <div><span className="eyebrow">CÀI ĐẶT QUẢN TRÒ</span><h3>Điều chỉnh sảnh</h3></div>
-          <label htmlFor="settings-name">Tên phòng</label>
-          <input id="settings-name" value={settingsName} maxLength={120} required
-            onChange={(event) => setSettingsName(event.target.value)} />
-          <label htmlFor="settings-seats">Số ghế</label>
-          <input id="settings-seats" type="number" min={2} max={30} value={settingsSeats}
-            onChange={(event) => setSettingsSeats(Number(event.target.value))} />
-          <label className="consent"><input type="checkbox" checked={registrationOpen}
-            onChange={(event) => setRegistrationOpen(event.target.checked)} />
-            <span>Tiếp tục nhận người chơi</span></label>
-          <button disabled={busy}>Lưu cài đặt</button>
-          <button type="button" className="button-secondary" onClick={() => void cancelLobby()} disabled={busy}>Đóng sảnh</button>
-        </form> : room.is_host && ['drafting', 'assigned'].includes(room.status) ?
+        {room.is_host && ['open', 'closed'].includes(room.status) ? <button type="button" className="button-secondary" onClick={() => void cancelLobby()} disabled={busy}>Đóng sảnh</button> : room.is_host && ['drafting', 'assigned'].includes(room.status) ?
           <button type="button" className="button-secondary leave-room" onClick={() => void cancelLobby()} disabled={busy}>Đóng sảnh</button>
           : !room.is_host && ['open', 'closed'].includes(room.status) ? <button type="button" className="button-secondary leave-room" onClick={leaveRoom} disabled={busy}>Rời phòng</button> : null}
+        {!room.is_host&&!['open','closed','finished'].includes(room.status)&&<p>Không thể tự rời khi đã bắt đầu chuẩn bị role hoặc đang chơi. Liên hệ quản trò nếu cần rời phòng.</p>}
       </section>}
       {view === 'assignment' && room.is_host && room.status === 'assigned' && <div className="start-game-box">
         <p>Mọi người đã có role. Kiểm tra phân role rồi bắt đầu ngày 0.</p>
         <button type="button" disabled={busy} onClick={() => void startGame()}>Bắt đầu ngày 0</button>
       </div>}
       {(['catalog', 'manage', 'distribution', 'assignment'] as View[]).includes(view) &&
-        <RolePanel key={room.id} view={view as 'catalog' | 'manage' | 'distribution' | 'assignment'} room={room}
+        <RolePanel key={room.id} view={view as 'catalog' | 'manage' | 'distribution' | 'assignment'} room={room} userId={identity.id}
+          onNavigate={(next, selection) => navigate(next, false, selection)}
           onRoomChanged={async () => { await loadRooms(room.id) }} />}
-      {view === 'game' && <section className="game-screen" aria-labelledby="game-title">
-        <div className={`phase-banner phase-${room.phase_type}`}>
-          <span className="eyebrow">{room.status === 'finished' ? 'KẾT QUẢ TRẬN' : 'TRẬN ĐẤU'}</span>
-          <h2 id="game-title">{room.phase_type === 'night' ? 'Đêm' : 'Ngày'} {room.round_number}</h2>
-        </div>
-        {room.status === 'finished' ? <div className="game-result"><strong>{room.result_label}</strong><p>{room.result_reason}</p>
-          <button type="button" onClick={() => navigate('transcript')}>Xem nhật ký sau trận</button>
-          {room.is_host && !room.next_room_id && <button type="button" disabled={busy || Boolean(activeRoom)} onClick={() => void openNextGame()}>Bắt đầu trận mới trong sảnh</button>}
-          {latestNextRoom && <button type="button" onClick={enterNextRoom} disabled={busy}>
-            {latestNextRoom.status === 'finished' ? 'Xem ván mới nhất' : 'Vào ván hiện tại'}</button>}
-          {!room.is_host && identity && latestNextRoom && !['playing', 'finished'].includes(latestNextRoom.status) &&
-            <button type="button" className="button-secondary" onClick={leaveNextRoom} disabled={busy}>Rời sảnh ván mới</button>}
-          {!room.is_host && identity && !room.next_room_id && room.members.some((member) => member.user_id === identity.id) && <button type="button" className="button-secondary" onClick={leaveRoom} disabled={busy}>Rời trận</button>}
-          {room.is_host && <button type="button" className="button-secondary" onClick={() => navigate('home')}>Về trang chủ</button>}
-        </div> :
-          room.is_paused ? <p className="game-paused" role="status">Trận đang tạm dừng. Vui lòng chờ quản trò tiếp tục.</p> :
-            <p>Ván đang diễn ra. Dùng thanh điều hướng để xem role của bạn và danh mục role.</p>}
-        <GameControls room={room} onRoomChanged={async () => { await loadRooms(room.id) }} />
-        <h3>Người trong trận</h3>
-        <ol className="seat-grid" aria-label="Người trong trận">{room.members.map((member) => <li key={member.user_id} className={member.public_is_alive ? 'seat occupied' : 'seat occupied public-dead'}>
-          <span className="seat-avatar" aria-hidden="true">{member.public_is_alive ? '◆' : <StatusGlyph kind="dead" size={24} />}</span><span className="seat-text"><small>GHẾ {member.seat_number.toString().padStart(2, '0')}</small>
-            <strong>{member.display_name}</strong><small>{member.public_is_alive ? 'Đang sống' : 'Đã công bố chết'}{member.public_role_name ? ` · ${member.public_role_name}` : ''}</small></span>
-          {room.is_host && (room.status === 'playing' || room.status === 'finished' && !room.next_room_id) &&
-            <button type="button" className="button-secondary seat-kick" disabled={busy}
-              onClick={() => openKick(member)}>Kick</button>}
-        </li>)}</ol>
-      </section>}
-      {view === 'vote' && (['playing', 'finished'].includes(room.status) ? <VotePanel room={room} onRoomChanged={async () => { await loadRooms(room.id) }} /> : <p className="room-empty">Chưa có vòng vote. Quản trò có thể mở vote khi bắt đầu Ngày 0.</p>)}
+      {view === 'game' && (room.status==='finished'?<GameResult room={room} userId={identity.id} successor={latestNextRoom} activeRoom={activeRoom} busy={busy}
+        onNavigate={navigate} onNext={()=>void openNextGame()} onEnter={enterNextRoom} onLeave={leaveRoom} onLeaveNext={leaveNextRoom} onRefresh={refreshRoom}/>
+        :room.is_host&&room.status==='playing'&&<section className="game-screen" aria-labelledby="game-title"><h2 id="game-title">Điều hành trận</h2>
+          <p>{room.phase_type==='night'?'Đêm':'Ngày'} {room.round_number}{room.is_paused?' · Trận đang tạm dừng.':''}</p>
+          <GameControls room={room} onRoomChanged={async()=>{await loadRooms(room.id)}}/>
+          <button type="button" onClick={()=>navigate('control')}>Mở bảng người chơi</button>
+        </section>)}
+      {view === 'vote' && (['playing', 'finished'].includes(room.status) && identity ? <VotePanel key={`${room.id}:${identity.id}`} room={room} userId={identity.id} onRoomChanged={async () => { await loadRooms(room.id) }} /> : <p className="room-empty">Chưa có vòng vote. Quản trò có thể mở vote khi bắt đầu Ngày 0.</p>)}
       {view === 'chat' && identity && <ChatPanel key={`${room.id}:${identity.id}`} room={room} userId={identity.id} selection={route.selection ?? { channel: 'common' }} embedded />}
       {view === 'requests' && <RoleRequestsPanel key={room.id} room={room} />}
-      {view === 'dead' && (['playing', 'finished'].includes(room.status) ? <DeathNotices room={room} onRoomChanged={async () => { await loadRooms(room.id) }}
-        onOpenBoard={() => navigate('control')} /> : <p className="room-empty">Chưa có thông báo. Kênh sẽ lưu những nội dung quản trò công bố trong ván.</p>)}
-      {view === 'control' && room.is_host && <HostPlayerBoard key={room.id} room={room}
-        onRoomChanged={async () => { await loadRooms(room.id) }} />}
-      {view === 'transcript' && room.status === 'finished' && <TranscriptPanel room={room} />}
+      {view === 'dead' && identity && <DeathNotices key={`${room.id}:${identity.id}`} room={room} userId={identity.id} onRoomChanged={async () => { await loadRooms(room.id) }}
+        onOpenBoard={() => navigate('control')} />}
+      {view === 'control' && room.is_host && <HostPlayerBoard key={room.id} room={room} />}
+      {view === 'transcript' && room.status === 'finished' && <TranscriptPanel key={room.id} room={room} />}
       </Suspense>
 
     </RoomLayout>}

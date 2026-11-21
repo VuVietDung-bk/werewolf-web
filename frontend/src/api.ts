@@ -27,6 +27,7 @@ export type Room = RoomSummary & {
   host_name: string
   version: number
   members: RoomMember[]
+  settings_version: string | null
 }
 
 export type TranscriptInfo = {
@@ -130,6 +131,8 @@ export type PlayerBoardItem = {
 }
 export type PlayerNote = { id: string; text: string; created_at: string; edited_at: string | null }
 export type ScheduledAnnouncement = {
+  version: number
+  message: string
   id: string
   kind: 'status' | 'custom'
   player_id: string | null
@@ -139,6 +142,7 @@ export type ScheduledAnnouncement = {
   created_at: string
 }
 export type VoteRound = {
+  visibility: 'public' | 'secret'
   id: string
   day_number: number
   status: 'open' | 'closed'
@@ -151,6 +155,8 @@ export type VoteRound = {
   my_target_user_id: string | null
   submitted_count: number | null
 }
+export type VoteRoundRef = Pick<VoteRound,'id'|'day_number'|'visibility'|'status'|'opened_at'>
+export type VoteRoundPage = {items:VoteRoundRef[];next_before:string|null}
 export type VoteHostRound = VoteRound & {
   decided_at: string | null
   published_at: string | null
@@ -212,7 +218,7 @@ export type PrivateMessage = {
 export type ChatChannel = 'common' | 'team' | 'host'
 export type ReactionSummary = { emoji:string;count:number;mine:boolean }
 export type ChatMessage = {
-  source_kind: 'chat' | 'private_message' | 'role_request'
+  source_kind: 'chat' | 'private_message' | 'role_request' | 'announcement' | 'vote_activity'
   id: string
   sender_user_id: string
   sender_name: string
@@ -230,8 +236,8 @@ export type ChatMessage = {
 }
 export type TimelineItem = Omit<ChatMessage,'source_kind'|'sender_user_id'|'sender_name'|'id'> & {
   id: string
-  source: { kind: 'chat'|'private_message'|'role_request'; id:string }
-  author: { id:string;name:string;is_host:boolean }
+  source: { kind: 'chat'|'private_message'|'role_request'|'announcement'|'vote_activity'; id:string }
+  author: { id:string|null;name:string;is_host:boolean }
   type: 'message'|'role_request'
 }
 export type TimelinePage = { items: TimelineItem[]; next_before:string|null; next_changes:string;next_after:string|null }
@@ -262,6 +268,7 @@ export type ChatContext = {
   writable_team_labels: string[]
   current_team_label: string | null
   policy: ChatPolicy
+  policy_version: string | null
   next_chat_at: string | null
   can_send_common: boolean
   can_send_team: boolean
