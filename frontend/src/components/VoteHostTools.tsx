@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, jsonBody, type Room, type VoteRound, type VoteReview } from '../api'
 import { useRequestIds } from '../useRequestIds'
-import { useConfirmation } from '../useConfirmation'
 import { useRoomSignal } from './RoomRealtime'
 import { keepDialogFocus } from './chat/dialogFocus'
 
@@ -9,15 +8,10 @@ export function OpenVoteDialog({room,latestId,onClose,onOpened}:{room:Room;lates
   const dialog=useRef<HTMLDialogElement>(null)
   const [visibility,setVisibility]=useState<'secret'|'public'>('secret')
   const [seconds,setSeconds]=useState(60),[busy,setBusy]=useState(false),[error,setError]=useState('')
-  const requestIdFor=useRequestIds(),{ask,confirmationDialog}=useConfirmation()
+  const requestIdFor=useRequestIds()
   useEffect(()=>{dialog.current?.showModal();return()=>dialog.current?.close()},[])
   async function submit(event:FormEvent){
     event.preventDefault();if(busy)return
-    const mode=visibility==='public'?'công khai':'bí mật'
-    const confirmed=await ask({title:'Mở vòng vote',phase:`Ngày ${room.round_number}`,subject:room.name,audience:'Toàn phòng',
-      publicText:`Vote ${mode}. ${visibility==='public'?'Mọi lần chốt/đổi/bỏ qua/rút phiếu sẽ hiện ngay cho cả phòng.':'Chỉ người gửi và quản trò thấy phiếu trong trận.'} ${seconds?`Tự đóng sau ${seconds} giây.`:'Quản trò đóng thủ công.'}`,
-      note:'Không đổi chế độ của vòng sau khi mở. Vote không tự giết người hoặc đổi pha.',confirmLabel:'Mở vòng vote'})
-    if(!confirmed)return
     const payload={visibility,countdown_seconds:seconds||null}
     const request=requestIdFor({room_id:room.id,latest_id:latestId,open_vote:payload})
     setBusy(true);setError('')
@@ -27,7 +21,7 @@ export function OpenVoteDialog({room,latestId,onClose,onOpened}:{room:Room;lates
     }catch(cause){setError(cause instanceof Error?cause.message:'Không mở được vòng vote.')}
     finally{setBusy(false)}
   }
-  return <><dialog ref={dialog} className="settings-dialog vote-tool-dialog" aria-labelledby="vote-open-title" onKeyDown={keepDialogFocus}
+  return <dialog ref={dialog} className="settings-dialog vote-tool-dialog" aria-labelledby="vote-open-title" onKeyDown={keepDialogFocus}
     onCancel={event=>{event.preventDefault();if(!busy)onClose()}}>
     <header className="settings-dialog-header"><h2 id="vote-open-title">Mở vòng vote</h2><button type="button" disabled={busy} onClick={onClose} aria-label="Đóng cài đặt vote">✕</button></header>
     {error&&<p className="form-message" role="alert">{error}</p>}
@@ -42,9 +36,9 @@ export function OpenVoteDialog({room,latestId,onClose,onOpened}:{room:Room;lates
         <option value={0}>Không đếm ngược</option>{[10,30,60,120,300,600,900,1800,3600].map(value=><option key={value} value={value}>{value<60?`${value} giây`:`${value/60} phút`}</option>)}
       </select>
       <p>Đồng hồ theo server và vẫn chạy khi tạm dừng. Không bắt buộc mọi người gửi phiếu.</p>
-      <button type="submit" disabled={busy}>Mở vòng vote…</button>
+<p>Chế độ phiếu giữ nguyên trong vòng. Vote không tự giết người hoặc đổi pha.</p><footer><button type="button" disabled={busy} onClick={onClose}>Hủy</button><button type="submit" disabled={busy}>Mở vòng vote</button></footer>
     </form>
-  </dialog>{confirmationDialog}</>
+  </dialog>
 }
 
 export function VoteReviewDialog({room,vote,onClose,onChanged}:{room:Room;vote:VoteRound;onClose:()=>void;onChanged:()=>Promise<void>}){
@@ -53,7 +47,7 @@ export function VoteReviewDialog({room,vote,onClose,onChanged}:{room:Room;vote:V
   const [review,setReview]=useState<VoteReview|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('')
   const [text,setText]=useState(''),[reason,setReason]=useState(''),[target,setTarget]=useState('')
   const [includeResult,setIncludeResult]=useState(true),[includeNames,setIncludeNames]=useState(false),[includeReason,setIncludeReason]=useState(false)
-  const requestIdFor=useRequestIds(),{ask,confirmationDialog}=useConfirmation()
+  const requestIdFor=useRequestIds()
   const base=`/api/rooms/${room.id}/votes/${vote.id}`
   useEffect(()=>{dialog.current?.showModal();return()=>dialog.current?.close()},[])
   async function load(){
@@ -79,8 +73,6 @@ export function VoteReviewDialog({room,vote,onClose,onChanged}:{room:Room;vote:V
   const seat=(id:string|null)=>{const person=room.members.find(item=>item.user_id===id);return person?`Ghế ${person.seat_number} · ${person.display_name}`:'Người đã rời phòng'}
   async function decide(event:FormEvent){
     event.preventDefault();if(busy||!text.trim()||!reason.trim())return
-    if(!await ask({title:'Chốt kết quả vote',phase:`Ngày ${vote.day_number}`,subject:target?seat(target):'Không gắn người chơi',
-      audience:'Chỉ quản trò trong trận',note:`Quyết định: ${text.trim()}\nLý do: ${reason.trim()}\nKhông tự giết người hoặc đổi pha.`,confirmLabel:'Lưu quyết định'}))return
     await run(base+'/decision',{decision_text:text.trim(),reason:reason.trim(),target_user_id:target||null})
   }
   const preview=review?.decision?[`Vote Ngày ${vote.day_number}`,
@@ -89,11 +81,9 @@ export function VoteReviewDialog({room,vote,onClose,onChanged}:{room:Room;vote:V
     ...(includeReason?[`Lý do: ${review.decision.reason}`]:[])]:[]
   async function publish(event:FormEvent){
     event.preventDefault();if(busy||!review?.decision||(!includeResult&&!includeNames&&!includeReason))return
-    if(!await ask({title:'Công bố kết quả vote',phase:`Ngày ${vote.day_number}`,subject:'Kết quả vòng vote',audience:'Toàn phòng',
-      publicText:preview.join('\n'),note:'Chỉ những phần đã chọn được đăng; không mở quyền xem review quản trò.',confirmLabel:'Công bố vào Thông báo'}))return
     await run(base+'/publication',{include_result:includeResult,include_voter_names:includeNames,include_reason:includeReason})
   }
-  return <><dialog ref={dialog} className="settings-dialog vote-tool-dialog" aria-labelledby="vote-review-title" onKeyDown={keepDialogFocus}
+  return <dialog ref={dialog} className="settings-dialog vote-tool-dialog" aria-labelledby="vote-review-title" onKeyDown={keepDialogFocus}
     onCancel={event=>{event.preventDefault();if(!busy)onClose()}}>
     <header className="settings-dialog-header"><h2 id="vote-review-title">Tổng hợp phiếu · Ngày {vote.day_number}</h2>
       <button type="button" onClick={onClose} disabled={busy} aria-label="Đóng tổng hợp phiếu">✕</button></header>
@@ -124,5 +114,5 @@ export function VoteReviewDialog({room,vote,onClose,onChanged}:{room:Room;vote:V
           <button type="submit" disabled={busy||(!includeResult&&!includeNames&&!includeReason)}>Công bố vào Thông báo</button>
         </form>)}
     </>}
-  </dialog>{confirmationDialog}</>
+  </dialog>
 }

@@ -20,7 +20,7 @@ export function RoleRequestRow({item,busy,onReview,onWithdraw}:{item:DisplayMess
       {request.reply_text&&<p className="u3-request-reply"><strong>Quản trò:</strong> {request.reply_text}</p>}
       {request.can_review&&<button type="button" className="u3-request-action" disabled={busy} onClick={onReview}>Xử lý yêu cầu</button>}
       {request.can_withdraw&&<button type="button" className="u3-request-action" disabled={busy} onClick={onWithdraw}>Rút yêu cầu</button>}
-      {item.original?.history&&<a className="u3-request-action" href="#management/history">Lịch sử yêu cầu sau trận</a>}
+      {item.original?.history&&<a className="u3-request-action" href={`#management/history?request=${encodeURIComponent(request.id)}`}>Lịch sử yêu cầu sau trận</a>}
     </div>
   </li>
 }

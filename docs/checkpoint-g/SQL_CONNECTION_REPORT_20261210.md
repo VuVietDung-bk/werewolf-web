@@ -1,5 +1,7 @@
 # Báo cáo kết thúc đợt tối ưu SQL/connection
 
+Ghi chú dọn docs 11/12: riêng raw profiled100 người 114 MiB đã chuyển sang [kho local có hash](../QA_ARCHIVE.md#raw-sql-lon) để repository có thể push; khôi phục file trước khi chạy lại assessor cho lượt đó. Contract/assessment và các kết luận bên dưới giữ nguyên.
+
 Đợt tự động đã kết thúc theo giới hạn **29 giờ tổng thời gian đã chạy** do người dùng chốt. Đã nghiệm thu đến **100 người** trên cấu hình đo hiện hành. **Toàn bộ SQL.7/B4-C/G.5 và mục tiêu500 người chưa hoàn thành.**
 
 Controller dừng trước lượt250: còn162 giây, trong khi riêng lượt đó cần300 giây đo và180 giây dự phòng cleanup/báo cáo. Các cửa sổ bắt buộc còn lại cho250,500 và lặp500 cần tối thiểu2400 giây, chưa tính setup/kiểm toán. Không mở lượt đo dở hoặc đánh dấu500 đạt để kết thúc goal.

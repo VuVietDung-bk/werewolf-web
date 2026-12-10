@@ -1,4 +1,5 @@
 import { useEffect, useRef, type FormEvent } from 'react'
+import { keepDialogFocus } from './chat/dialogFocus'
 
 export type ConfirmationDetails = {
   title: string
@@ -6,6 +7,7 @@ export type ConfirmationDetails = {
   subject: string
   audience: string
   publicText?: string
+  previewLabel?: string
   note?: string
   confirmLabel: string
 }
@@ -43,6 +45,7 @@ export default function ConfirmationDialog({ details, settle }: {
   return <dialog ref={dialogRef} className="confirmation-dialog"
     aria-labelledby="confirmation-title" aria-describedby="confirmation-summary"
     onKeyDown={(event) => {
+      keepDialogFocus(event)
       if (event.key === 'Escape') { event.preventDefault(); cancel() }
     }}
     onCancel={(event) => { event.preventDefault(); cancel() }}
@@ -60,7 +63,7 @@ export default function ConfirmationDialog({ details, settle }: {
           <div><dt>Phạm vi</dt><dd>{details.audience}</dd></div>
         </dl>
         <div id="confirmation-summary" className="confirmation-preview">
-          <strong>Nội dung người chơi sẽ thấy ngay</strong>
+          <strong>{details.previewLabel ?? 'Nội dung hiển thị'}</strong>
           <p>{details.publicText ?? 'Không có thông báo công khai từ thao tác này.'}</p>
         </div>
         {details.note && <p className="confirmation-note">{details.note}</p>}

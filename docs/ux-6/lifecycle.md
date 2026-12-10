@@ -30,7 +30,7 @@ Không thay API, schema hoặc thêm migration; head vẫn là `0034_vote_visibi
 
 ## Kiểm chứng
 
-[16 nhóm browser mới](lifecycle-results.json) dùng PostgreSQL14 và HTTP/WebSocket thật: host, hai người chơi, người đã rời, người ngoài; ba ván liên tiếp và một phòng khác để kiểm tra giới hạn tài khoản.
+[16 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/lifecycle-results.json") dùng PostgreSQL14 và HTTP/WebSocket thật: host, hai người chơi, người đã rời, người ngoài; ba ván liên tiếp và một phòng khác để kiểm tra giới hạn tài khoản.
 
 | Phạm vi | Kết quả |
 | --- | --- |
@@ -44,9 +44,9 @@ Không thay API, schema hoặc thêm migration; head vẫn là `0034_vote_visibi
 | Bộ chọn ba ván và một thẻ sảnh; reload; 320/390 px và cuộn riêng | Đạt |
 | Rời/kick ván kế tiếp giữ quyền lịch sử; chỉ một phòng hoạt động; đóng sảnh trở về home | Đạt |
 
-Các dòng gộp các ca gần nhau; JSON có đủ 16 nhóm. Hồi quy mới gồm **12 queue + 12 cài đặt/điều hành + 13 drawer người chơi + 14 shell + 9 Role của tôi + 11 request/DM + 12 Thông báo + 13 Vote + 17 Chat**. Tổng **129 nhóm browser**, không có page error. **6 test backend** tập trung, **9 file test frontend** và TypeScript/Vite build đạt. [Báo cáo tổng hợp](lifecycle-verification-results.json) giữ nguyên dữ liệu của lần chạy này; các bằng chứng lịch sử được khôi phục sau khi lưu.
+Các dòng gộp các ca gần nhau; JSON có đủ 16 nhóm. Hồi quy mới gồm **12 queue + 12 cài đặt/điều hành + 13 drawer người chơi + 14 shell + 9 Role của tôi + 11 request/DM + 12 Thông báo + 13 Vote + 17 Chat**. Tổng **129 nhóm browser**, không có page error. **6 test backend** tập trung, **9 file test frontend** và TypeScript/Vite build đạt. [Báo cáo tổng hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/lifecycle-verification-results.json") giữ nguyên dữ liệu của lần chạy này; các bằng chứng lịch sử được khôi phục sau khi lưu.
 
-Ảnh: [Nhật ký desktop](screenshots/history-desktop.png), [320 px](screenshots/history-320.png), [390 px](screenshots/history-390.png), [Kết quả 320 px](screenshots/result-320.png), [Kết quả 390 px](screenshots/result-390.png).
+Ảnh: [Nhật ký desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/history-desktop.png"), [320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/history-320.png"), [390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/history-390.png"), [Kết quả 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/result-320.png"), [Kết quả 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/result-390.png").
 
 Các kiểm tra dùng Chromium desktop và viewport giả lập, chưa thay kiểm tra G, thiết bị thật, đo 500 người của UX mới hoặc chủ dự án chơi thử/pilot.
 

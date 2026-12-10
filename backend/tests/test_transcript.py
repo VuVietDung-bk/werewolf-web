@@ -192,10 +192,29 @@ def test_postgame_transcript_permissions_timeline_filters_and_exports() -> None:
                 assert effect["reason"] == "Theo yêu cầu" and effect["subject_user_id"] == passive_id
                 assert effect["client_request_id"]
                 assert next(item for item in events if item["kind"] == "content.note_revision_decided")["before"] == "Ghi chú kín ban đầu"
-                reviewed = next(item for item in events if item["kind"] == "role.request_reviewed")
+                reviewed = next(item for item in events if item["kind"] == "role.request_reviewed" and item["payload"]["request"]["status"] == "accepted")
                 assert action.json()["event_id"] in reviewed["related_event_ids"]
                 assert next(item for item in events if item["kind"] == "game.finished")["reason"] == "Quản trò chốt thủ công"
                 assert all(item["created_at"].endswith("Z") for item in events)
+
+                request_id = request.json()['id']
+                scoped_url = f"{transcript}?request_id={request_id}"
+                scoped = await passive.get(scoped_url)
+                assert scoped.status_code == 200
+                scoped_ids = {item['id'] for item in scoped.json()['events']}
+                assert scoped_ids == {request.json()['event_id'], action.json()['event_id'], reviewed['id']}
+                assert (await passive.get(scoped_url+'&limit=1')).json()['total'] == 3
+                first_scoped = (await passive.get(scoped_url+'&limit=1')).json()
+                later_scoped = (await passive.get(scoped_url+f"&after_sequence={first_scoped['next_after_sequence']}")).json()
+                assert len(later_scoped['events']) == 2
+                scoped_json = await passive.get(f"{transcript}/export?format=json&request_id={request_id}")
+                assert {item['id'] for item in scoped_json.json()['events']} == scoped_ids
+                scoped_csv = await passive.get(f"{transcript}/export?format=csv&request_id={request_id}")
+                assert {item['id'] for item in csv.DictReader(StringIO(scoped_csv.text))} == scoped_ids
+                assert (await outsider.get(scoped_url)).status_code == 403
+                assert (await outsider.get(f"{transcript}/export?format=json&request_id={request_id}")).status_code == 403
+                assert (await passive.get(f"{transcript}?request_id={uuid4()}")).status_code == 404
+                assert (await former.get(scoped_url)).json()['total'] == 3
 
                 chats = (await passive.get(f"{transcript}?category=chat&q=Tin")).json()
                 assert chats["total"] >= 2 and all(item["kind"].startswith("chat.") for item in chats["events"])

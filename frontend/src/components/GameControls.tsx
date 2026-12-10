@@ -83,9 +83,6 @@ export default function GameControls({ room, onRoomChanged }: Props) {
     event.preventDefault()
     if (busy || !pauseReason.trim()) return
     const reason = pauseReason.trim()
-    if (!await confirmControls({ title: 'Tạm dừng trận', phase, subject: room.name,
-      audience: 'Toàn bộ thành viên phòng', publicText: `Trận tạm dừng ở ${phase}.`,
-      note: `Lý do quản trò lưu: ${reason}`, confirmLabel: 'Tạm dừng' })) return
     const ok = await command('pause', { reason })
     if (ok) {setPauseReason('');setForm(null)}
   }
@@ -96,10 +93,6 @@ export default function GameControls({ room, onRoomChanged }: Props) {
     if (!await voteClosedForTransition()) return
     const label = resultLabel.trim()
     const reason = resultReason.trim()
-    if (!await confirmControls({ title: 'Kết thúc trận', phase, subject: room.name,
-      audience: 'Toàn bộ thành viên phòng', publicText: `${label}\n${reason}`,
-      note: 'Sau khi kết thúc, quản trò không thể tiếp tục xử lý trận. Thông báo còn hẹn đến lần chuyển pha sau sẽ bị hủy.',
-      confirmLabel: 'Kết thúc và công bố' })) return
     if(await command('finish', { result_label: label, result_reason: reason }))setForm(null)
   }
 
@@ -146,8 +139,8 @@ export default function GameControls({ room, onRoomChanged }: Props) {
     {form&&<ManagementDialog title={form==='pause'?'Tạm dừng trận':'Kết thúc trận'} id="game-command-title" busy={busy} dialogRef={formDialog} onClose={()=>setForm(null)}>
       <form onSubmit={event=>void (form==='pause'?pause(event):finish(event))}><div className="management-dialog-body stack-form">
         <p>{phase} · {room.name}</p>
-        {form==='pause'?<><label htmlFor="pause-reason">Lý do tạm dừng</label><input id="pause-reason" value={pauseReason} maxLength={1000} required disabled={busy} onChange={event=>setPauseReason(event.target.value)}/></>:<>
-          <label htmlFor="result-label">Bên thắng hoặc kết quả</label><input id="result-label" value={resultLabel} maxLength={120} required disabled={busy} onChange={event=>setResultLabel(event.target.value)} placeholder="Ví dụ: Phe Làng thắng"/>
+        {form==='pause'?<><p>Trận sẽ tạm dừng ở {phase}. Lý do được lưu trong nhật ký; người chơi thấy trạng thái tạm dừng.</p><label htmlFor="pause-reason">Lý do tạm dừng</label><input id="pause-reason" value={pauseReason} maxLength={1000} required disabled={busy} onChange={event=>setPauseReason(event.target.value)}/></>:<>
+          <p>Sau khi kết thúc, toàn bộ chat và nhật ký mở cho người đã tham gia. Không thể tiếp tục xử lý ván; các lịch chưa đăng sẽ bị hủy.</p><label htmlFor="result-label">Bên thắng hoặc kết quả</label><input id="result-label" value={resultLabel} maxLength={120} required disabled={busy} onChange={event=>setResultLabel(event.target.value)} placeholder="Ví dụ: Phe Làng thắng"/>
           <label htmlFor="result-reason">Giải thích kết quả</label><textarea id="result-reason" value={resultReason} maxLength={2000} required disabled={busy} onChange={event=>setResultReason(event.target.value)}/>
         </>}
         {openVoteDay!==null&&<p role="status">Vòng vote Ngày {openVoteDay} còn mở. <a href="#chat/vote">Đến Vote để đóng vòng</a>.</p>}{voteWarning&&<p role="alert">{voteWarning}</p>}{error&&<p role="alert">{error}</p>}

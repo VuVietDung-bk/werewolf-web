@@ -70,7 +70,7 @@ npm test --prefix frontend
 DATABASE_URL=postgresql+psycopg://nobody@127.0.0.1:55432/ma_soi_ux2 .venv/bin/python scripts/run_ux3_browser.py
 ```
 
-Runner tự build/mở/dừng API và preview. Bộ browser gồm requests, lịch sử 10.000 tin, reaction, read ACK, realtime, registry/cursor, chat và khung UX2. Artifact request: [JSON](request-browser-results.json), [sau trận](screenshots/requests-postgame.png), [mobile](screenshots/requests-mobile.png).
+Runner tự build/mở/dừng API và preview. Bộ browser gồm requests, lịch sử 10.000 tin, reaction, read ACK, realtime, registry/cursor, chat và khung UX2. Artifact request: [JSON](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/request-browser-results.json"), [sau trận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/requests-postgame.png"), [mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/requests-mobile.png").
 
 ## Phần tiếp theo
 

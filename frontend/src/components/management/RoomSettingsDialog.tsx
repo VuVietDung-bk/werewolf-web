@@ -26,8 +26,8 @@ export default function RoomSettingsDialog({room,onClose,onChanged}:{room:Room;o
   }
   return <ManagementDialog title="Cài đặt phòng" id="room-settings-title" busy={busy} onClose={onClose}>
     <form onSubmit={event=>void save(event)}><div className="management-dialog-body stack-form">
-      <label htmlFor="settings-name">Tên phòng</label><input id="settings-name" value={name} maxLength={120} required disabled={busy} onChange={event=>setName(event.target.value)}/>
-      <label htmlFor="settings-seats">Số ghế</label><input id="settings-seats" type="number" min={2} max={30} required value={seats} disabled={busy} onChange={event=>setSeats(event.target.value)}/>
+      <div className="settings-name-heading"><label htmlFor="settings-name">Tên phòng</label><small aria-hidden="true">{name.length}/120</small></div><input id="settings-name" aria-describedby="settings-name-limit" value={name} maxLength={120} required disabled={busy} onChange={event=>setName(event.target.value)}/>
+      <small id="settings-name-limit">Tối đa 120 ký tự.</small><label htmlFor="settings-seats">Số ghế</label><input id="settings-seats" type="number" min={2} max={30} required value={seats} disabled={busy} onChange={event=>setSeats(event.target.value)}/>
       <label className="consent"><input type="checkbox" checked={registration} disabled={busy} onChange={event=>setRegistration(event.target.checked)}/>Tiếp tục nhận người chơi</label>
       {error&&<p className="form-message" role="alert">{error}</p>}
       <button type="button" disabled={busy} onClick={()=>void reload()}>Tải cài đặt mới</button>

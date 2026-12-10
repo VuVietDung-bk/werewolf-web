@@ -1,5 +1,7 @@
 # Đánh giá UX bằng trải nghiệm ứng dụng · 10/12/2026
 
+Đây là biên bản trước sửa, giữ nguyên quan sát và ảnh ban đầu. Hiện trạng khắc phục và các lượt kiểm tra mới nằm trong [báo cáo UXR/UXH ngày 11/12](../ux-remediation/README.md).
+
 Đã chơi thử bằng Chromium thật qua **ba ván liên tiếp trong cùng sảnh**, với quản trò, bốn người chơi và một tài khoản ngoài phòng. Tài khoản ngoài phòng được dùng thêm để tạo/đóng phòng phụ, thử tạo/sửa/xóa role. Các phát hiện dưới đây đến từ thao tác trên giao diện, không phải suy luận từ unit test hoặc gọi hàm xử lý của ứng dụng.
 
 Có **12 phát hiện cần xử lý: 3 P1, 8 P2 và 1 P3**. Ưu tiên trước tiên là bảo vệ danh tính phiên khách, cập nhật trạng thái trước trận và tránh chọn nhầm người khi xử lý yêu cầu. Kế hoạch sửa và các đợt kiểm tra lại nằm trong `CHECKLIST.md` tại workspace; các mục sửa chưa được đánh dấu hoàn thành.
@@ -32,7 +34,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** người chơi và quản trò trong ván đều hiểu hậu quả trước khi xác nhận; hủy không thu hồi phiên. Người dùng có đường quay lại danh tính đã được sản phẩm cam kết, hoặc được cảnh báo rõ giới hạn hiện tại.
 
-Ảnh: [trước đăng xuất](screenshots/155-guest-before-logout-active.png), [sau đăng xuất](screenshots/156-guest-after-logout.png), [nhập lại cùng tên](screenshots/157-same-name-new-guest.png).
+Ảnh: [trước đăng xuất](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/155-guest-before-logout-active.png"), [sau đăng xuất](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/156-guest-after-logout.png"), [nhập lại cùng tên](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/157-same-name-new-guest.png").
 
 ### UXR-02 · Trạng thái trước trận chưa cập nhật nhất quán
 
@@ -44,7 +46,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** đặt người chơi ở Chat, Role và Quản lý trước khi phát; thử cả random/draft, Redis/worker hoạt động và chế độ PostgreSQL được hỗ trợ. Tất cả thấy đúng trạng thái/lượt mà không reload; header khớp nội dung. Không suy từ lần draft Redis đạt rằng lỗi đã được sửa.
 
-Ảnh: [host đã draft](screenshots/29-draft-running-host.png), [player còn sảnh](screenshots/31-draft-stale-player.png), [sau reload](screenshots/32-draft-after-reload.png), [random với Redis còn nhãn sảnh](screenshots/133-random-role-header-after-10s.png). Đối chứng đạt: [draft Redis sau 12 giây](screenshots/136-draft-redis-player-updated.png), [ghi nhận](draft-realtime.json).
+Ảnh: [host đã draft](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/29-draft-running-host.png"), [player còn sảnh](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/31-draft-stale-player.png"), [sau reload](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/32-draft-after-reload.png"), [random với Redis còn nhãn sảnh](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/133-random-role-header-after-10s.png"). Đối chứng đạt: [draft Redis sau 12 giây](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/136-draft-redis-player-updated.png"), [ghi nhận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/draft-realtime.json").
 
 ### UXR-03 · Yêu cầu nhắm Nam nhưng nút thao tác mặc định mở Mai
 
@@ -56,7 +58,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** yêu cầu A nhắm B không tự chọn A; đổi yêu cầu không mang mục tiêu cũ sang. Tên/ghế đúng phải hiện rõ ở drawer và xác nhận cuối.
 
-Ảnh: [yêu cầu và lựa chọn mặc định](screenshots/78-request-review.png), [drawer thực tế mở Mai](screenshots/80-request-default-target.png).
+Ảnh: [yêu cầu và lựa chọn mặc định](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/78-request-review.png"), [drawer thực tế mở Mai](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/80-request-default-target.png").
 
 ## P2 · Tìm tác vụ và giảm công sức điều hành
 
@@ -80,7 +82,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** ngày → đêm, đêm → ngày, đăng ngay, hẹn, giữ kín và bỏ qua đều có câu chữ đúng; không thay logic giữ kín đang hoạt động.
 
-Ảnh: [xác nhận đang mâu thuẫn](screenshots/86-scheduled-death-confirm.png), [đã đăng đúng vào sáng](screenshots/88-morning-death-player.png).
+Ảnh: [xác nhận đang mâu thuẫn](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/86-scheduled-death-confirm.png"), [đã đăng đúng vào sáng](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/88-morning-death-player.png").
 
 ### UXR-06 · Một thao tác có nhiều lớp xác nhận, cách trình bày chưa thống nhất
 
@@ -90,7 +92,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** một lần xác nhận có chủ đích cho mỗi tác vụ, không hai popup lặp cùng quyết định; Hủy/Escape không ghi thao tác; tên đối tượng và phạm vi luôn rõ.
 
-Ảnh: [kick bước một](screenshots/17-kick-confirm-desktop.png), [kick bước hai](screenshots/19-kick-second-confirm.png), [mở vote hai lớp](screenshots/55-open-vote-second-confirm.png).
+Ảnh: [kick bước một](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/17-kick-confirm-desktop.png"), [kick bước hai](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/19-kick-second-confirm.png"), [mở vote hai lớp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/55-open-vote-second-confirm.png").
 
 ### UXR-07 · Thiết lập role chưa dẫn người mới qua công việc chính
 
@@ -100,7 +102,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** tạo role ban ngày, ban đêm, bị động và role có mô tả tự do trên mobile; phần luật dễ tìm trước phần ảnh, không thêm ràng buộc kỹ năng hoặc số mục tiêu.
 
-Ảnh: [thư viện trống](screenshots/06-role-library-host.png), [editor desktop](screenshots/09-role-editor-desktop.png), [editor mobile](screenshots/10-role-editor-mobile.png).
+Ảnh: [thư viện trống](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/06-role-library-host.png"), [editor desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/09-role-editor-desktop.png"), [editor mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/10-role-editor-mobile.png").
 
 ## P2 · Đọc lịch sử và hiểu trạng thái hệ thống
 
@@ -112,7 +114,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** đặt mục tiêu tương phản chữ ít nhất 4,5:1 trên nền thực tế; điều hướng được bằng bàn phím và nhìn rõ ở 320 px.
 
-Ảnh: [link trong DM sau trận](screenshots/124-postgame-request-links.png).
+Ảnh: [link trong DM sau trận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/124-postgame-request-links.png").
 
 ### UXR-09 · Link “Lịch sử yêu cầu” mở đầu nhật ký chung
 
@@ -122,7 +124,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** mở lần lượt hai yêu cầu khác nhau, gồm yêu cầu cũ ngoài trang đầu; mỗi lần tới đúng chuỗi gửi/xét/phản hồi/rút, Back quay lại đúng nơi xuất phát.
 
-Ảnh: [đích điều hướng thực tế](screenshots/126-request-history-link-destination.png).
+Ảnh: [đích điều hướng thực tế](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/126-request-history-link-destination.png").
 
 ### UXR-10 · Nhật ký còn giống log kỹ thuật ở những chỗ cần giúp người chơi đối chiếu
 
@@ -132,7 +134,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** người chơi xác định được đổi số bản, đổi role, ghi chú sửa/xóa và quyết định vote mà không phải đọc JSON; số sự kiện và nội dung JSON/CSV vẫn đầy đủ.
 
-Ảnh: [nhật ký chung](screenshots/123-transcript-host.png), [nhật ký đã lọc](screenshots/125-transcript-filtered.png). File tải thật: [JSON](transcript-filtered.json), [CSV](transcript-filtered.csv), cùng 2 sự kiện theo bộ lọc.
+Ảnh: [nhật ký chung](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/123-transcript-host.png"), [nhật ký đã lọc](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/125-transcript-filtered.png"). File tải thật: [JSON](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/transcript-filtered.json"), [CSV](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/transcript-filtered.csv"), cùng 2 sự kiện theo bộ lọc.
 
 ### UXR-11 · Khi offline, UI còn báo Trực tiếp và hiện lỗi “Failed to fetch”
 
@@ -142,7 +144,7 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** offline → online, gửi thất bại, tải quyền thất bại và nối lại đều có trạng thái dễ hiểu; không báo Trực tiếp như bình thường khi tác vụ đang lỗi, không gửi trùng, không mất nháp hoặc làm lộ dữ liệu chưa có quyền.
 
-Ảnh: [offline](screenshots/148-offline-live-status.png), [online sau 12 giây](screenshots/149-online-after-12s.png); [ghi nhận](offline-recovery.json).
+Ảnh: [offline](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/148-offline-live-status.png"), [online sau 12 giây](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/149-online-after-12s.png"); [ghi nhận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/offline-recovery.json").
 
 ## P3 · Phản hồi nhỏ nhưng gây mất tin cậy
 
@@ -154,11 +156,11 @@ Khung Chat / Role / Quản lý giúp tách đúng nhóm công việc. Chat có d
 
 **Kiểm tra lại:** cấu hình 2 và 10 giây không khởi đầu bằng 3 và 11; nháp còn nguyên, gửi được đúng lúc và quản trò vẫn được miễn slow mode.
 
-Ảnh: [10 giây và 11s trên cùng màn](screenshots/99-slow-mode-draft.png).
+Ảnh: [10 giây và 11s trên cùng màn](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/99-slow-mode-draft.png").
 
 ## Ghi nhận cần tái hiện thêm
 
-Ngay sau kết thúc ván 1 khi người chơi vẫn mở DM cũ, sidebar từng xuất hiện hai nhóm An/Nam/Mai và nhiều mục cùng sáng. Sau đổi tab/kênh, danh sách trở về một mục cho mỗi người. Chưa đo thời gian tồn tại hoặc tái hiện ổn định, nên không coi là lỗi trùng kênh thường trực. Cần kiểm tra quá trình chuyển trạng thái với response tới trễ trước khi chọn cách sửa. [Ảnh tức thời](screenshots/119-postgame-player-dm.png).
+Ngay sau kết thúc ván 1 khi người chơi vẫn mở DM cũ, sidebar từng xuất hiện hai nhóm An/Nam/Mai và nhiều mục cùng sáng. Sau đổi tab/kênh, danh sách trở về một mục cho mỗi người. Chưa đo thời gian tồn tại hoặc tái hiện ổn định, nên không coi là lỗi trùng kênh thường trực. Cần kiểm tra quá trình chuyển trạng thái với response tới trễ trước khi chọn cách sửa. [Ảnh tức thời](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/screenshots/119-postgame-player-dm.png").
 
 ## Đề nghị thứ tự làm
 
@@ -166,4 +168,4 @@ Ngay sau kết thúc ván 1 khi người chơi vẫn mở DM cũ, sidebar từng
 2. Điểm vào phòng, thời điểm công bố, xác nhận và thiết lập role; chạy lại một ván quản trò/người chơi.
 3. Link/lịch sử/nhật ký, mất mạng và slow mode; kiểm tra lại ván mới, quyền kín và xuất dữ liệu.
 
-Các kiểm tra định kỳ và điều kiện nghiệm thu cụ thể đã được thêm vào checklist. Ma trận [coverage.md](coverage.md) phân biệt phần đã thử với giới hạn chưa được nghiệm thu; [session-results.json](session-results.json) và [ui-actions.jsonl](ui-actions.jsonl) lưu chứng cứ của lượt thử có giữ phiên.
+Các kiểm tra định kỳ và điều kiện nghiệm thu cụ thể đã được thêm vào checklist. Ma trận [coverage.md](coverage.md) phân biệt phần đã thử với giới hạn chưa được nghiệm thu; [session-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-review-20261210/session-results.json") và [ui-actions.jsonl](ui-actions.jsonl) lưu chứng cứ của lượt thử có giữ phiên.

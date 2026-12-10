@@ -56,9 +56,9 @@ Backfill nối message source với delivery đã lưu, không suy team từ rol
 | --- | --- |
 | Toàn bộ backend | **78 test đạt**, gồm 8 test read state mới |
 | Frontend | **5 file test đạt**, gồm 5 ca viewport/ACK queue mới |
-| [Browser read state mới](read-browser-results.json) | **10 nhóm đạt**, không có page error |
+| [Browser read state mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/read-browser-results.json") | **10 nhóm đạt**, không có page error |
 | Hồi quy realtime / registry-cursor / chat / khung UX2 | **57 nhóm đạt** (11 + 15 + 17 + 14) |
-| [Migration](read-migration-results.json) | **8 kiểm tra đạt**, DB riêng được xóa sau kiểm thử |
+| [Migration](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/read-migration-results.json") | **8 kiểm tra đạt**, DB riêng được xóa sau kiểm thử |
 | Build/schema | TypeScript + Vite đạt; Alembic check không có thay đổi mới |
 
 Tổng cộng 67 nhóm browser đạt. Ca badge DM trong script registry đã được cập nhật để cuộn item vào viewport trước khi kỳ vọng ACK; việc item tồn tại trong DOM không còn đồng nghĩa đã đọc.
@@ -69,7 +69,7 @@ Các nhóm test mới:
 - Frontend: hình học viewport, hidden/dialog, gộp request, ACK đang chờ, retry, abort khi đổi identity.
 - Chromium: item đã tải nhưng ngoài màn, hai phiên đồng bộ, xóa sessionStorage/reload, dialog, mô phỏng visibilityState, đổi kênh nhanh không ACK sai scope, delayed ACK đua tin mới, retry lỗi mạng, hoạt động kín không ảnh hưởng, xóa tin chưa nhìn thấy.
 
-Artifact: [read-browser-results.json](read-browser-results.json), [read-migration-results.json](read-migration-results.json). Lệnh kiểm tra API/migration:
+Artifact: [read-browser-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/read-browser-results.json"), [read-migration-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/read-migration-results.json"). Lệnh kiểm tra API/migration:
 
 ```bash
 DATABASE_URL=postgresql+psycopg://nobody@127.0.0.1:55432/ma_soi_ux2 APP_ENV=local PYTHONPATH=backend .venv/bin/pytest backend/tests -q

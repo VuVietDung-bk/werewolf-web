@@ -27,9 +27,11 @@ export function useRoomRealtime(roomId:string,userId:string,onRefresh:()=>void,o
       },
     })
     client.start()
+    const network=()=>client.setOnline(navigator.onLine)
+    network();window.addEventListener('online',network);window.addEventListener('offline',network)
     const visible=()=>{if(!document.hidden)void client.poll()}
     window.addEventListener('focus',visible);document.addEventListener('visibilitychange',visible)
-    return()=>{client.stop();window.removeEventListener('focus',visible);document.removeEventListener('visibilitychange',visible)}
+    return()=>{client.stop();window.removeEventListener('online',network);window.removeEventListener('offline',network);window.removeEventListener('focus',visible);document.removeEventListener('visibilitychange',visible)}
   },[roomId,userId])
   return {state,subscribe}
 }

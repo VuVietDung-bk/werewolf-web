@@ -96,23 +96,6 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
           <label htmlFor="role-description">Mô tả đầy đủ điều kiện, giới hạn và cách dùng</label>
           <textarea id="role-description" name="description" aria-invalid={!!fields.description} aria-describedby={fields.description ? "role-description-error" : undefined} value={draft.description} maxLength={4000} required rows={5} onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
           {fields.description && <p className="role-field-error" id="role-description-error">{fields.description}</p>}
-          <div className="role-editor-preview"><RoleIcon role={draft} roomId={room.id} size={48} /><strong>{draft.name || 'Xem trước icon'}</strong></div>
-          <fieldset className="role-icon-picker"><legend>Icon role</legend>
-            <div className="role-icon-choices">{ICON_CHOICES.map((choice) => <label key={choice.key} className={draft.icon_key === choice.key ? 'role-icon-choice selected' : 'role-icon-choice'}>
-              <input type="radio" name="role-icon" checked={draft.icon_key === choice.key}
-                onChange={() => setDraft((current) => ({ ...current, icon_key: choice.key, icon_id: null }))} />
-              <img src={choice.key === 'auto' ? roleIconUrl({ ...draft, icon_key: 'auto' }, room.id) : builtinIconUrl(choice.key)} alt="" width={40} height={40} />
-              <span>{choice.label}</span>
-            </label>)}</div>
-            <label className="role-icon-upload">Tải icon từ máy (PNG/WebP/JPEG tĩnh, tối đa 1 MiB và 512 × 512 px)
-              <input type="file" accept="image/png,image/webp,image/jpeg" disabled={busy}
-                onChange={(event) => { void uploadIcon(event.target.files?.[0]); event.target.value = '' }} />
-            </label>
-            {draft.icon_key === 'upload' && draft.icon_id && <div className="role-icon-uploaded">
-              <img src={roleIconUrl(draft, room.id)} alt="Icon đã tải lên" width={48} height={48} />
-              <span>Đang dùng icon đã tải lên</span></div>}
-            {iconError && <p className="role-field-error" role="alert">{iconError}</p>}
-          </fieldset>
         <div className="role-form-grid"><label>Phe<input name="faction_label" aria-label="Phe" aria-invalid={!!fields.faction_label} aria-describedby={fields.faction_label ? "role-faction-error" : undefined} value={draft.faction_label} maxLength={80} required onChange={(event) => setDraft({ ...draft, faction_label: event.target.value })} />{fields.faction_label && <span className="role-field-error" id="role-faction-error">{fields.faction_label}</span>}</label>
           <label>Tiên tri soi ra<input name="seer_result" aria-label="Tiên tri soi ra" aria-invalid={!!fields.seer_result} aria-describedby={fields.seer_result ? "role-seer-error" : undefined} value={draft.seer_result} list="seer-result-options" maxLength={80} required placeholder="Thiện, Ác, Không rõ…" onChange={(event) => setDraft({ ...draft, seer_result: event.target.value })} />{fields.seer_result && <span className="role-field-error" id="role-seer-error">{fields.seer_result}</span>}</label>
           <datalist id="seer-result-options"><option value="Thiện" /><option value="Ác" /><option value="Không rõ" /></datalist>
@@ -133,6 +116,24 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
         </>}
         <label className="consent"><input type="checkbox" checked={draft.host_contact.reply_allowed} onChange={(event) => setDraft({ ...draft, host_contact: { ...draft.host_contact, reply_allowed: event.target.checked } })} />Được trả lời khi quản trò mở chat trước</label>
         <label className="consent"><input type="checkbox" checked={draft.host_contact.when_dead} onChange={(event) => setDraft({ ...draft, host_contact: { ...draft.host_contact, when_dead: event.target.checked } })} />Được liên hệ quản trò khi đã chết</label>
+<details className="role-icon-section"><summary><RoleIcon role={draft} roomId={room.id} size={32}/><span>Icon role · chọn hoặc tải ảnh</span></summary>
+          <fieldset className="role-icon-picker"><legend>Icon role</legend>
+            <div className="role-icon-choices">{ICON_CHOICES.map((choice) => <label key={choice.key} className={draft.icon_key === choice.key ? 'role-icon-choice selected' : 'role-icon-choice'}>
+              <input type="radio" name="role-icon" checked={draft.icon_key === choice.key}
+                onChange={() => setDraft((current) => ({ ...current, icon_key: choice.key, icon_id: null }))} />
+              <img src={choice.key === 'auto' ? roleIconUrl({ ...draft, icon_key: 'auto' }, room.id) : builtinIconUrl(choice.key)} alt="" width={40} height={40} />
+              <span>{choice.label}</span>
+            </label>)}</div>
+            <label className="role-icon-upload">Tải icon từ máy (PNG/WebP/JPEG tĩnh, tối đa 1 MiB và 512 × 512 px)
+              <input type="file" accept="image/png,image/webp,image/jpeg" disabled={busy}
+                onChange={(event) => { void uploadIcon(event.target.files?.[0]); event.target.value = '' }} />
+            </label>
+            {draft.icon_key === 'upload' && draft.icon_id && <div className="role-icon-uploaded">
+              <img src={roleIconUrl(draft, room.id)} alt="Icon đã tải lên" width={48} height={48} />
+              <span>Đang dùng icon đã tải lên</span></div>}
+            {iconError && <p className="role-field-error" role="alert">{iconError}</p>}
+          </fieldset>
+        </details>
           {error && <p className="form-message" role="alert">{error}</p>}
         </fieldset>
         <div className="role-modal-footer"><small className="role-draft-hint">Đóng × hoặc Esc để giữ nháp trong trình duyệt này.</small><button type="button" className="button-secondary" disabled={busy} onClick={() => dismiss(true)}>Hủy nháp</button>

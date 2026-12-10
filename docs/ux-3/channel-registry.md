@@ -40,10 +40,10 @@ Chromium, frontend production build, API 8026/preview 4176 và PostgreSQL **14**
 | TypeScript + Vite | Build đạt |
 | `npm test --prefix frontend` | Hai file navigation/presentation/emoji/pending ID đạt; có retry legacy → UUID |
 | API/WS/role/kick/transcript, gồm `test_channels.py` | 23 test đạt |
-| [Browser registry](channel-browser-results.json) | 11 nhóm đạt, không page error |
-| [UX3 lượt 1 chạy lại](browser-results.json) | 17 nhóm đạt |
-| [UX2 chạy lại](../ux-2/browser-results.json) | 14 nhóm đạt |
-| [Migration registry](channel-migration-results.json) | 5 nhóm đạt: backfill đủ nguồn, dedup, giữ nguồn, downgrade/re-upgrade |
+| [Browser registry](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/channel-browser-results.json") | 11 nhóm đạt, không page error |
+| [UX3 lượt 1 chạy lại](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/browser-results.json") | 17 nhóm đạt |
+| [UX2 chạy lại](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json") | 14 nhóm đạt |
+| [Migration registry](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/channel-migration-results.json") | 5 nhóm đạt: backfill đủ nguồn, dedup, giữ nguồn, downgrade/re-upgrade |
 | `alembic -c backend/alembic.ini check` trên DB thử | Không có chênh lệch schema/models |
 | `git diff --check` | Đạt |
 

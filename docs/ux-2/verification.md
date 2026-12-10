@@ -21,7 +21,7 @@ Môi trường: frontend production build, Chromium, FastAPI local port 8026, pr
 - `npm run build --prefix frontend`: TypeScript và Vite build đạt.
 - `npm test --prefix frontend`: bộ kiểm tra navigation đạt; bao gồm round-trip team/DM, legacy hash, malformed encoding, quyền màn host, draft player, assignment/history và hội tụ route qua sáu trạng thái.
 - `pytest backend/tests/test_chat.py backend/tests/test_role_requests.py backend/tests/test_room_replay.py -q`: **4 passed**. Regression mới kiểm tra lọc team chỉ thu hẹp recipient scope, không cho người Làng đọc tin Sói hoặc tên đội không tồn tại.
-- `scripts/check_ux2.py`: **14 nhóm kiểm tra trình duyệt đạt**, không có page error. [Kết quả JSON](browser-results.json).
+- `scripts/check_ux2.py`: **14 nhóm kiểm tra trình duyệt đạt**, không có page error. [Kết quả JSON](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json").
 - `git diff --check`: đạt.
 
 | Cổng E | Chứng cứ |
@@ -31,7 +31,7 @@ Môi trường: frontend production build, Chromium, FastAPI local port 8026, pr
 | E.3 — Viewport/focus/cuộn | 1440×900, 1024×768, 390×844, 320×740: body không tràn ngang/dọc, composer trong viewport. Drawer Tab nhiều vòng không thoát, Escape trả focus; giảm viewport 390×480 mô phỏng bàn phím, xoay 844×390 vẫn giữ composer. |
 | E.4 — Thông tin kín | Giết kín không đổi roster công khai. Đổi role kín và ghi chú của một người không đổi roster/tên kênh của người chơi khác; không có ghi chú kín trong shell người đó. Member sidebar chỉ lấy `public_is_alive/public_role_name`. |
 
-Ảnh: [1440px](screenshots/host-chat-1440.png), [1024px](screenshots/host-chat-1024.png), [390px](screenshots/host-chat-390.png), [320px](screenshots/host-chat-320.png), [chat Sói](screenshots/wolf-team.png), [góc nhìn Làng](screenshots/villager-general.png), [chọn role](screenshots/player-draft.png), [sau trận](screenshots/finished.png).
+Ảnh: [1440px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/host-chat-1440.png"), [1024px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/host-chat-1024.png"), [390px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/host-chat-390.png"), [320px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/host-chat-320.png"), [chat Sói](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/wolf-team.png"), [góc nhìn Làng](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/villager-general.png"), [chọn role](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/player-draft.png"), [sau trận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/screenshots/finished.png").
 
 ## Phần tiếp theo
 

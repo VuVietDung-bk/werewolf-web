@@ -65,7 +65,7 @@ Số đo của lượt cuối, Chromium headless trên máy local, một tab ch�
 
 Heap là heap JavaScript qua CDP, không phải tổng RAM tiến trình. Phép đo hai frame gồm thời gian chờ lịch trình browser, không phải latency chat hoặc cam kết FPS trên điện thoại thật. Các assertion anchor cho phép sai lệch dưới 3px.
 
-Artifact: [JSON kiểm tra/số đo](virtual-browser-results.json); ảnh [desktop 10.000 tin](screenshots/virtual-10000-desktop.png), [390px](screenshots/virtual-10000-390.png), [320px](screenshots/virtual-10000-320.png).
+Artifact: [JSON kiểm tra/số đo](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/virtual-browser-results.json"); ảnh [desktop 10.000 tin](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/virtual-10000-desktop.png"), [390px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/virtual-10000-390.png"), [320px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/virtual-10000-320.png").
 
  Script [check_ux3_virtual.py](../../scripts/check_ux3_virtual.py) chỉ dùng DB disposable localhost:55432/ma_soi_ux2; bulk seed 10.000 nguồn lịch sử cùng event/outbox/delivery trước khi browser kết nối, rồi tải từng trang bằng đường UI/API thật. Tin mới, sửa/xóa, reaction và ACK dùng HTTP thật. Giới hạn ứng dụng và thống kê DB được giữ mặc định.
 

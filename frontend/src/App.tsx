@@ -1,15 +1,16 @@
-import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
-import { api, jsonBody, type Identity, type Room, type RoomMember, type RoomSummary } from './api'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { api, ApiError, jsonBody, type Identity, type Room, type RoomMember, type RoomSummary } from './api'
 import PixelAsset from './components/PixelAsset'
-import DemoSwitcher from './components/DemoSwitcher'
+import HomeLayout, { type HomeJoin, type HomeCreate } from './components/home/HomeLayout'
 import { useRequestIds } from './useRequestIds'
 import { useConfirmation } from './useConfirmation'
-import { canLeaveRoom, groupRoomSeries, latestAccessibleSuccessor } from './roomSeries'
+import { canLeaveRoom, latestAccessibleSuccessor } from './roomSeries'
 import GameResult from './components/management/GameResult'
 import RoundHistoryPicker from './components/management/RoundHistoryPicker'
 import RoomHelp from './components/management/RoomHelp'
 import RoomLayout from './components/RoomLayout'
 import SettingsHub, { RoomSettingsButton } from './components/management/SettingsHub'
+import { keepDialogFocus } from './components/chat/dialogFocus'
 import { clearChatSession } from './components/chat/state'
 import { normalizeRoute, readRoomRoute, routeHash, type RoomRoute, type View } from './roomNavigation'
 
@@ -22,28 +23,20 @@ const ChatPanel = lazy(() => import('./components/ChatPanel'))
 const RoleRequestsPanel = lazy(() => import('./components/RoleRequestsPanel'))
 const TranscriptPanel = lazy(() => import('./components/TranscriptPanel'))
 
-type ApiStatus = 'loading' | 'online' | 'offline'
 const ROOM_KEY = 'ma-soi-active-room'
 const showAssetDemo = new URLSearchParams(window.location.search).has('asset-demo')
 const roomDefaultView = (_room: RoomSummary): View => 'chat'
-const roomStageLabels: Record<string, string> = {
-  open: 'Sảnh chờ', closed: 'Đã đóng đăng ký', drafting: 'Đang chọn role',
-  assigned: 'Đã phát role', playing: 'Đang chơi', finished: 'Đã kết thúc',
-}
-const roomStageLabel = (status: string): string => roomStageLabels[status] ?? status
 
 export default function App() {
   const requestIdFor = useRequestIds()
   const { ask, confirmationDialog } = useConfirmation()
-  const [apiStatus, setApiStatus] = useState<ApiStatus>('loading')
   const [identity, setIdentity] = useState<Identity | null>(null)
+  const homeScrollPositions = useMemo(() => new Map<string, number>(), [identity?.id])
   const [rooms, setRooms] = useState<RoomSummary[]>([])
   const [room, setRoom] = useState<Room | null>(null)
-  const [guestName, setGuestName] = useState('')
-  const [newRoomName, setNewRoomName] = useState('')
-  const [newRoomSeats, setNewRoomSeats] = useState(12)
-  const [joinCode, setJoinCode] = useState('')
-  const [consented, setConsented] = useState(false)
+  const [homeError, setHomeError] = useState('')
+  const [sessionExpired, setSessionExpired] = useState(false)
+  const [restoreEpoch, setRestoreEpoch] = useState(0)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [kickTarget, setKickTarget] = useState<RoomMember | null>(null)
@@ -54,9 +47,10 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const kickDialogRef = useRef<HTMLDialogElement>(null)
   const refreshRoomRef = useRef<() => void>(() => {})
+  const roomReadEpoch = useRef(0)
 
-  function navigate(next: View, replace = false, selection?: RoomRoute['selection']) {
-    const value = room ? normalizeRoute({ view: next, selection }, room) : { view: next, selection }
+  function navigate(next: View, replace = false, selection?: RoomRoute['selection'], targetRoom = room) {
+    const value = targetRoom ? normalizeRoute({ view: next, selection }, targetRoom) : { view: next, selection }
     const hash = routeHash(value)
     if (replace) window.history.replaceState(null, '', hash)
     else if (window.location.hash !== hash) window.location.hash = hash
@@ -64,7 +58,9 @@ export default function App() {
   }
 
   async function loadRooms(preferredId?: string): Promise<Room | null> {
+    const epoch = ++roomReadEpoch.current
     const list = await api<RoomSummary[]>('/api/rooms/mine')
+    if(epoch!==roomReadEpoch.current)return null
     setRooms(list)
     const remembered = preferredId ?? localStorage.getItem(ROOM_KEY)
     const selected = list.find((item) => item.id === remembered) ?? (preferredId ? undefined : list[0])
@@ -75,6 +71,7 @@ export default function App() {
       return null
     }
     const detail = await api<Room>(`/api/rooms/${selected.id}`)
+    if(epoch!==roomReadEpoch.current)return null
     setRoom(detail)
     localStorage.setItem(ROOM_KEY, selected.id)
     return detail
@@ -89,26 +86,26 @@ export default function App() {
   useEffect(() => {
     let alive = true
     async function restore() {
-      try {
-        const response = await fetch('/api/health/live')
-        if (alive) setApiStatus(response.ok ? 'online' : 'offline')
-      } catch {
-        if (alive) setApiStatus('offline')
-      }
+      setReady(false);setHomeError('')
       let user: Identity
       try { user = await api<Identity>('/api/auth/me') }
-      catch { if (alive) setReady(true); return } // A missing or expired cookie is normal before guest login.
+      catch (cause) {
+        if (!alive) return
+        if(cause instanceof ApiError && cause.status===401){
+          setSessionExpired(Boolean(localStorage.getItem(ROOM_KEY)));setIdentity(null);setRooms([]);setRoom(null)
+          clearChatSession();localStorage.removeItem(ROOM_KEY)
+        } else setHomeError(cause instanceof Error ? cause.message : 'Không xác minh được phiên. Hãy thử lại.')
+        setReady(true);return
+      }
       if (!alive) return
       setIdentity(user)
       try { await loadRooms() }
-      catch (error) {
-        if (alive) setMessage(error instanceof Error ? error.message : 'Không tải được danh sách phòng.')
-      }
+      catch (cause) { if (alive) setHomeError(cause instanceof Error ? cause.message : 'Không tải được danh sách phòng.') }
       if (alive) setReady(true)
     }
     void restore()
-    return () => { alive = false }
-  }, [])
+    return () => { alive = false;roomReadEpoch.current++ }
+  }, [restoreEpoch])
 
   useEffect(() => {
     if (!ready || view === 'home') return
@@ -128,23 +125,31 @@ export default function App() {
     if (!room) return
     const roomId = room.id
     let active = true
+    let fetching = false
+    let again = false
     const refresh = () => {
+      if(fetching){again=true;return}
+      fetching=true
+      const epoch=roomReadEpoch.current
       void api<Room>(`/api/rooms/${roomId}`).then((latest) => {
-        if (!active) return
+        if (!active || epoch!==roomReadEpoch.current) return
         if(latest.status==='cancelled'){
           clearChatSession();setRoom(null);setRooms(current=>current.filter(item=>item.id!==roomId))
           localStorage.removeItem(ROOM_KEY);setMessage('Quản trò đã đóng sảnh này. Bạn có thể vào phòng khác.');navigate('home');return
         }
-        setRoom((current) => current?.id === roomId && latest.version > current.version ? latest : current)
-        setRooms((current) => current.map((item) => item.id === roomId && latest.version > (room?.version ?? 0)
+        // A player's version counts public journal events only. Draft/random
+        // transitions are visible in this authorized snapshot without changing
+        // that counter; accepting equal versions must not reveal private events.
+        setRoom((current) => current?.id === roomId && latest.version >= current.version && JSON.stringify(latest)!==JSON.stringify(current) ? latest : current)
+        setRooms((current) => current.map((item) => item.id === roomId
           ? { ...item, name: latest.name, status: latest.status, phase_type: latest.phase_type,
             round_number: latest.round_number, is_paused: latest.is_paused,
             result_label: latest.result_label, result_reason: latest.result_reason,
             ended_at: latest.ended_at, next_room_id: latest.next_room_id } : item))
       }).catch(() => {
-        if (!active) return
+        if (!active || epoch!==roomReadEpoch.current) return
         void api<RoomSummary[]>('/api/rooms/mine').then((list) => {
-          if (!active || list.some((item) => item.id === roomId)) return
+          if (!active || epoch!==roomReadEpoch.current || list.some((item) => item.id === roomId)) return
           clearChatSession()
           setRooms(list)
           setRoom(null)
@@ -152,7 +157,7 @@ export default function App() {
           setMessage('Bạn không còn ở phòng này. Quản trò có thể đã loại bạn khỏi phòng.')
           navigate('home')
         }).catch(() => {})
-      })
+      }).finally(()=>{fetching=false;if(active&&again){again=false;refresh()}})
     }
     const refreshWhenVisible = () => { if (!document.hidden) refresh() }
     refreshRoomRef.current = refresh
@@ -166,7 +171,7 @@ export default function App() {
       document.removeEventListener('visibilitychange', refreshWhenVisible)
       refreshRoomRef.current = () => {}
     }
-  }, [room?.id, room?.version])
+  }, [room?.id])
 
   useEffect(() => {
     if (room?.status!=='finished') return
@@ -186,34 +191,54 @@ export default function App() {
     finally { setBusy(false) }
   }
 
-  function enter(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    void run(async () => {
-      const user = await api<Identity>('/api/auth/guest', {
-        method: 'POST', body: jsonBody({ display_name: guestName.trim() }),
-      })
-      setIdentity(user)
-      await loadRooms()
-    })
+  async function ensureGuest(name: string) {
+    if (identity) return identity
+    let user: Identity
+    try { user=await api<Identity>('/api/auth/me') }
+    catch(cause){
+      if(!(cause instanceof ApiError&&cause.status===401))throw cause
+      try { user=await api<Identity>('/api/auth/guest', {method:'POST', body:jsonBody({display_name:name})}) }
+      catch(writeError){
+        // A lost reply may still have installed the cookie. Reconcile before
+        // proposing another guest creation and never create one automatically.
+        try { user=await api<Identity>('/api/auth/me') } catch { throw writeError }
+      }
+    }
+    setIdentity(user);setSessionExpired(false);setHomeError('')
+    return user
   }
 
-  function leaveAccount() {
-    void run(async () => {
-      await api<void>('/api/auth/logout', { method: 'POST' })
-      clearChatSession()
-      setIdentity(null)
-      setRooms([])
-      setRoom(null)
-      localStorage.removeItem(ROOM_KEY)
-      navigate('home')
-    })
+  async function enterRoom(path:string,payload:object):Promise<Room> {
+    try { return await api<Room>(path,{method:'POST',body:jsonBody(payload)}) }
+    catch(cause){
+      if(!(cause instanceof ApiError)||cause.status>=500||cause.status===409){
+        // Read authoritative membership after an ambiguous write. Never replay
+        // the POST: account locking on the server remains the final guard.
+        try {
+          const list=await api<RoomSummary[]>('/api/rooms/mine');setRooms(list)
+          const current=list.find(item=>!['finished','cancelled'].includes(item.status))
+          if(current){
+            const verified=await api<Room>(`/api/rooms/${current.id}`)
+            setMessage('Đã xác minh và mở lại phòng hiện tại của bạn.')
+            return verified
+          }
+        } catch { /* Keep the original error and drafts if reconciliation fails. */ }
+      }
+      throw cause
+    }
+  }
+
+  async function leaveAccount() {
+    await api<void>('/api/auth/logout', {method:'POST'})
+    roomReadEpoch.current++;clearChatSession();setIdentity(null);setRooms([]);setRoom(null)
+    setHomeError('');setMessage('');localStorage.removeItem(ROOM_KEY);navigate('home')
   }
 
   function accessLost(code:number) {
     clearChatSession()
     setRoom(null)
     localStorage.removeItem(ROOM_KEY)
-    if(code===4401){setIdentity(null);setRooms([]);setMessage('Phiên đăng nhập đã hết hạn. Vui lòng vào lại.')}
+    if(code===4401){setIdentity(null);setRooms([]);setSessionExpired(true);setMessage('Phiên khách đã hết hạn. Tạo phiên mới không khôi phục ghế hoặc lịch sử cũ.')}
     else {
       setMessage('Bạn không còn quyền vào phòng này.')
       void api<RoomSummary[]>('/api/rooms/mine').then(setRooms).catch(()=>{})
@@ -221,29 +246,18 @@ export default function App() {
     navigate('home')
   }
 
-  function createRoom(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    void run(async () => {
-      const created = await api<Room>('/api/rooms', {
-        method: 'POST', body: jsonBody({ name: newRoomName.trim(), seat_limit: newRoomSeats }),
-      })
-      setNewRoomName('')
-      await loadRooms(created.id)
-      navigate('chat')
-    })
+  async function createRoom(input: HomeCreate) {
+    setMessage('');await ensureGuest(input.guestName)
+    const created = await enterRoom('/api/rooms',{name:input.name,seat_limit:input.seats})
+    const selected=await loadRooms(created.id)
+    if(selected)navigate('chat',false,undefined,selected)
   }
 
-  function joinRoom(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    void run(async () => {
-      const joined = await api<Room>('/api/rooms/join', {
-        method: 'POST', body: jsonBody({ code: joinCode.trim(), accept_postgame_transcript: consented }),
-      })
-      setJoinCode('')
-      setConsented(false)
-      await loadRooms(joined.id)
-      navigate('chat')
-    })
+  async function joinRoom(input: HomeJoin) {
+    setMessage('');await ensureGuest(input.guestName)
+    const joined = await enterRoom('/api/rooms/join',{code:input.code,accept_postgame_transcript:input.consent})
+    const selected=await loadRooms(joined.id)
+    if(selected)navigate('chat',false,undefined,selected)
   }
 
   function leaveRoom() {
@@ -256,7 +270,7 @@ export default function App() {
   }
 
   function openKick(member: RoomMember) {
-    setKickReason('')
+    setMessage('');setKickReason('')
     setKickTarget(member)
     kickDialogRef.current?.showModal()
   }
@@ -267,25 +281,12 @@ export default function App() {
     const target = kickTarget
     const source = room
     const reason = kickReason.trim()
-    kickDialogRef.current?.close()
-    setKickTarget(null)
-    void (async () => {
-      if (!await ask({ title: 'Kick người chơi khỏi phòng',
-        phase: source.status === 'playing' ? `${source.phase_type === 'night' ? 'Đêm' : 'Ngày'} ${source.round_number}` : 'Sảnh chờ',
-        subject: `Ghế ${target.seat_number} · ${target.display_name}`,
-        audience: 'Ghế trống ngay; toàn bộ sự kiện được ghi vào nhật ký',
-        note: `Lý do: ${reason}. Người bị kick mất quyền vào phòng hiện tại ngay. Nếu trận đã kết thúc, họ vẫn có quyền xem nhật ký cũ.${source.status === 'open' ? ' Đăng ký đang mở nên họ có thể vào lại bằng mã mời.' : ''}`,
-        confirmLabel: 'Xác nhận kick' })) return
-      void run(async () => {
-        const request = requestIdFor({ room_id: source.id, action: 'kick',
-          player_id: target.user_id, reason })
-        await api<Room>(`/api/rooms/${source.id}/players/${target.user_id}/kick`, {
-          method: 'POST', body: jsonBody({ reason, client_request_id: request.id }),
-        })
-        request.acknowledge()
-        await loadRooms(source.id)
-      })
-    })()
+    void run(async () => {
+      const request = requestIdFor({room_id:source.id, action:'kick', player_id:target.user_id, reason})
+      await api<Room>(`/api/rooms/${source.id}/players/${target.user_id}/kick`, {method:'POST', body:jsonBody({reason,client_request_id:request.id})})
+      request.acknowledge();kickDialogRef.current?.close();setKickTarget(null)
+      await loadRooms(source.id)
+    })
   }
 
   async function openNextGame() {
@@ -370,7 +371,7 @@ export default function App() {
   function selectRoom(id: string, preferredView?: View) {
     void run(async () => {
       const selected = await loadRooms(id)
-      if (selected) navigate(preferredView ?? roomDefaultView(selected))
+      if (selected) navigate(preferredView ?? roomDefaultView(selected),false,undefined,selected)
     })
   }
 
@@ -379,92 +380,14 @@ export default function App() {
     return { number, member: room.members.find((item) => item.seat_number === number) }
   }) : []
   const activeRoom = rooms.find((item) => !['finished', 'cancelled'].includes(item.status))
-  const roomGroups = groupRoomSeries(rooms)
   const latestNextRoom = room ? latestAccessibleSuccessor(room, rooms) : null
-  return <main className={inRoom ? 'shell shell-room' : 'shell'}>
-    {!inRoom && <header className="masthead">
-      <span className="brand">MA SÓI · HỒ SƠ LÀNG</span>
-      <span className="edition">Bản thử nghiệm · Ma Sói do quản trò điều hành</span>
-    </header>}
-    {!inRoom && <DemoSwitcher identity={identity} />}
-
-    {view === 'home' && <>
-    <section className="hero" aria-labelledby="page-title">
-      <div className="hero-copy">
-        <span className="eyebrow">MỘT VÁN CHƠI DO QUẢN TRÒ DẪN DẮT</span>
-        <h1 id="page-title">Câu chuyện của ngôi làng bắt đầu ở đây.</h1>
-        <p>Tạo sảnh, mời người chơi và chuẩn bị cho đêm đầu tiên.</p>
-        <div className="status" role="status">
-          <span className={`status-dot ${apiStatus}`} aria-hidden="true" />
-          API: {apiStatus === 'loading' ? 'đang kiểm tra' : apiStatus === 'online' ? 'đang hoạt động' : 'chưa kết nối'}
-        </div>
-      </div>
-    </section>
-
-    <section className="identity-panel" aria-labelledby="identity-title">
-      <div>
-        <span className="eyebrow">DANH TÍNH</span>
-        <h2 id="identity-title">{identity ? `Chào ${identity.display_name}` : 'Vào làng bằng phiên khách'}</h2>
-        <p>{identity ? 'Phiên của bạn được khôi phục khi tải lại trang.' : 'Nhập tên hiển thị để tạo phòng hoặc nhận lời mời.'}</p>
-      </div>
-      {identity ? <button type="button" className="button-secondary" onClick={leaveAccount} disabled={busy}>Đăng xuất</button> :
-        <form onSubmit={enter} className="stack-form">
-          <label htmlFor="guest-name">Tên hiển thị</label>
-          <input id="guest-name" value={guestName} maxLength={80} required onChange={(event) => setGuestName(event.target.value)} />
-          <button disabled={busy || !guestName.trim()}>Tiếp tục</button>
-        </form>}
-    </section>
-
-    {identity && <>
-      {activeRoom && <p className="form-message">Bạn đang ở phòng “{activeRoom.name}”. Hãy rời phòng hoặc kết thúc trận trước khi tạo/vào phòng khác.</p>}
-      <section className="room-actions" aria-label="Tạo hoặc vào phòng">
-        <form className="panel stack-form" onSubmit={createRoom}>
-          <span className="eyebrow">QUẢN TRÒ</span><h2>Tạo phòng</h2>
-          <label htmlFor="room-name">Tên phòng</label>
-          <input id="room-name" value={newRoomName} maxLength={120} required
-            onChange={(event) => setNewRoomName(event.target.value)} placeholder="Ví dụ: Thôn Sương" />
-          <label htmlFor="room-seats">Số ghế người chơi</label>
-          <input id="room-seats" type="number" min={2} max={30} value={newRoomSeats}
-            onChange={(event) => setNewRoomSeats(Number(event.target.value))} />
-          <button disabled={busy || Boolean(activeRoom) || !newRoomName.trim()}>Tạo sảnh</button>
-        </form>
-        <form className="panel stack-form" onSubmit={joinRoom}>
-          <span className="eyebrow">NGƯỜI CHƠI</span><h2>Vào phòng</h2>
-          <label htmlFor="join-code">Mã mời</label>
-          <input id="join-code" value={joinCode} minLength={8} maxLength={16} required
-            onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="12 ký tự" />
-          <label className="consent"><input type="checkbox" checked={consented}
-            onChange={(event) => setConsented(event.target.checked)} />
-            <span>Tôi đồng ý rằng sau trận, người từng tham gia phòng được xem toàn bộ chat đội, chat với quản trò, yêu cầu role, ghi chú và quyết định của quản trò. Phòng và nhật ký trên web đủ hạn xóa sau 90 ngày; bản sao DB được giữ tối đa 7 ngày từ lúc sao lưu. Hãy xuất nhật ký trước hạn.</span>
-          </label>
-          <button disabled={busy || Boolean(activeRoom) || !consented || joinCode.trim().length < 8}>Vào sảnh</button>
-        </form>
-      </section>
-
-      {rooms.length > 0 && <nav className="room-switcher" aria-label="Phòng của tôi">
-        <span>Phòng của tôi</span>
-        {roomGroups.map((group) => <div className="room-series" key={group.latest.id}>
-          <button type="button" disabled={busy}
-            className={room?.id === group.latest.id ? 'room-tab active' : 'room-tab'}
-            onClick={() => selectRoom(group.latest.id)}>
-            <strong>{group.latest.name}</strong>
-            <small>{group.history.length ? `Ván ${group.history.length + 1} · ` : ''}{roomStageLabel(group.latest.status)}</small>
-          </button>
-          {group.history.length > 0 && <details className="room-history"
-            open={group.history.some((item) => item.id === room?.id) || undefined}>
-            <summary>Lịch sử ({group.history.length})</summary>
-            <div className="room-history-list">{group.history.map((item, index) =>
-              <button key={item.id} type="button" disabled={busy}
-                className={room?.id === item.id ? 'room-tab active' : 'room-tab'}
-                onClick={() => selectRoom(item.id, 'transcript')}>
-                <strong>Ván {index + 1}</strong><small>{roomStageLabel(item.status)} · Xem nhật ký</small>
-              </button>)}</div>
-          </details>}
-        </div>)}
-      </nav>}
-
-    </>}
-    </>}
+  return <div className={inRoom ? 'shell shell-room' : 'shell home-shell'}>
+    {view === 'home' && <HomeLayout identity={identity} rooms={rooms} loading={!ready} loadError={homeError} expired={sessionExpired} notice={message} busy={busy} scrollPositions={homeScrollPositions}
+      view={route.homeView??'rooms'} search={route.homeSearch??''} onHomeState={(homeView,homeSearch)=>{
+        const next:RoomRoute={view:'home',...(homeView==='history'?{homeView:'history'}:{}),...(homeSearch?{homeSearch}:{})}
+        window.history.replaceState(null,'',routeHash(next));setRoute(next)
+      }}
+      onReload={()=>setRestoreEpoch(value=>value+1)} onJoin={joinRoom} onCreate={createRoom} onOpen={selectRoom} onLogout={leaveAccount}/>}
 
     {room && identity && view !== 'home' && <RoomLayout key={`${room.id}:${identity.id}`} room={room} userId={identity.id} route={route}
       onNavigate={(next, selection) => navigate(next, false, selection)} onRefresh={refreshRoom} onKick={openKick} onAccessLost={accessLost} onRealtimeRefresh={()=>refreshRoomRef.current()}>
@@ -518,12 +441,12 @@ export default function App() {
       {view === 'dead' && identity && <DeathNotices key={`${room.id}:${identity.id}`} room={room} userId={identity.id} onRoomChanged={async () => { await loadRooms(room.id) }}
         onOpenBoard={() => navigate('control')} />}
       {view === 'control' && room.is_host && <HostPlayerBoard key={room.id} room={room} />}
-      {view === 'transcript' && room.status === 'finished' && <TranscriptPanel key={room.id} room={room} />}
+      {view === 'transcript' && room.status === 'finished' && <TranscriptPanel key={`${room.id}:${route.historyRequest??''}`} room={room} requestId={route.historyRequest} />}
       </Suspense>
 
     </RoomLayout>}
 
-    {message && <p className="form-message global-message" role="alert">{message}</p>}
+    {message && !kickTarget && view!=='home' && <p className="form-message global-message" role="alert">{message}</p>}
     {showAssetDemo && <details className="asset-demo" open><summary>Thử asset và ảnh dự phòng</summary>
       <div className="asset-grid">
         <article className="asset-card"><PixelAsset src="/assets/v1/seer-concept.webp" alt="Chân dung Tiên Tri" baseWidth={64} baseHeight={64} scale={3} />
@@ -532,8 +455,7 @@ export default function App() {
           <h3>Ảnh thiếu</h3><p>Nhãn vẫn hiện khi file lỗi hoặc vắng mặt.</p></article>
       </div>
     </details>}
-    {!inRoom && <p className="footnote">Ma Sói do quản trò điều hành.</p>}
-    <dialog ref={kickDialogRef} className="confirmation-dialog" aria-labelledby="kick-title"
+    <dialog ref={kickDialogRef} className="confirmation-dialog" onKeyDown={keepDialogFocus} onCancel={event=>{if(busy)event.preventDefault()}} aria-labelledby="kick-title"
       onClose={() => setKickTarget(null)}>
       {kickTarget && <form onSubmit={submitKick}>
         <div className="confirmation-body">
@@ -541,17 +463,18 @@ export default function App() {
           <h2 id="kick-title">Kick {kickTarget.display_name}</h2>
           <p>Ghế {kickTarget.seat_number} sẽ trống. Người này mất quyền vào phòng ngay; lý do được lưu trong nhật ký.</p>
           {room?.status === 'open' && <p>Đăng ký đang mở: người này vẫn có thể vào lại bằng mã mời. Đóng đăng ký nếu cần.</p>}
+          {message&&<p className="form-message" role="alert">{message}</p>}
           <label>Lý do kick
             <textarea value={kickReason} maxLength={1000} required
               onChange={(event) => setKickReason(event.target.value)} />
           </label>
         </div>
         <div className="confirmation-actions">
-          <button type="button" className="button-secondary" onClick={() => kickDialogRef.current?.close()}>Hủy</button>
-          <button disabled={busy || !kickReason.trim()}>Tiếp tục</button>
+          <button type="button" className="button-secondary" disabled={busy} onClick={() => kickDialogRef.current?.close()}>Hủy</button>
+          <button disabled={busy || !kickReason.trim()}>Xác nhận kick</button>
         </div>
       </form>}
     </dialog>
     {confirmationDialog}
-  </main>
+  </div>
 }

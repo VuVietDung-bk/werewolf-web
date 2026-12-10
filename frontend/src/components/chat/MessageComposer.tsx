@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import EmojiPicker from './EmojiPicker'
 
-export default function MessageComposer({ value, onChange, onSend, busy, slowRemaining, channelName, scope }: {
-  value: string; onChange: (text: string) => void; onSend: () => void; busy: boolean; slowRemaining: number; channelName: string; scope: string
+export default function MessageComposer({ value, onChange, onSend, busy, slowRemaining, channelName, scope, sendLabel = 'Gửi tin', timingHint }: {
+  value: string; onChange: (text: string) => void; onSend: () => void; busy: boolean; slowRemaining: number; channelName: string; scope: string; sendLabel?: string; timingHint?: string
 }) {
   const input = useRef<HTMLTextAreaElement>(null)
   const composing = useRef(false)
@@ -31,9 +31,10 @@ export default function MessageComposer({ value, onChange, onSend, busy, slowRem
             event.preventDefault(); send()
           }
         }} />
-      <button type="submit" className="u3-send" disabled={blocked} aria-label="Gửi tin">{busy ? '…' : '➤'}</button>
+      <button type="submit" className="u3-send" disabled={blocked} aria-label={sendLabel} title={sendLabel}>{busy ? '…' : '➤'}</button>
     </form>
     <div className="u3-composer-help"><span>{slowRemaining > 0 ? `Slow mode: gửi tiếp sau ${slowRemaining}s` : 'Enter gửi · Shift + Enter xuống dòng'}</span><span>{value.length}/2000</span></div>
+    {timingHint && <p className="u3-composer-timing" role="status">{timingHint}</p>}
     {emojiError && <small role="status">{emojiError}</small>}
     {emojiOpen && <EmojiPicker onClose={() => { setEmojiOpen(false); input.current?.focus() }} onPick={(emoji) => {
       const { start, end } = selection.current

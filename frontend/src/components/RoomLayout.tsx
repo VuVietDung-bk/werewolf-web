@@ -28,6 +28,7 @@ export default function RoomLayout({ room, userId, route, onNavigate, onRefresh,
   const draft = useDraftProgress(room,userId,realtime.subscribe,onRealtimeRefresh)
   const myDraftTurn = !room.is_host && room.status === 'drafting' && !!draft.status?.my_offers?.length
   const {catalog,context,error:contextError} = shared
+  const connectionState=contextError&&realtime.state==='live'?'degraded':realtime.state
   const [drawer, setDrawer] = useState<'channels' | 'members' | 'person' | 'menu' | null>(null)
   const [person, setPerson] = useState<RoomMember | null>(null)
   const [hostPlayerId,setHostPlayerId]=useState<string|null>(null)
@@ -67,6 +68,8 @@ export default function RoomLayout({ room, userId, route, onNavigate, onRefresh,
   const activeChat = route.selection?.channel ?? 'common'
   const defaultTeam = room.is_host ? context?.team_labels[0] : context?.current_team_label
   const active = (entry: Entry) => routeHash(entry.route) === currentHash || (
+    route.view==='chat'&&route.selection?.channel==='host'&&!route.selection.participant&&
+    entry.route.selection?.channel==='host'&&entry.route.selection.participant===(room.is_host?room.members[0]?.user_id:userId)) || (
     route.view === 'chat' && route.selection?.channel === 'team' && !route.selection.team &&
     entry.route.view === 'chat' && entry.route.selection?.channel === 'team' && entry.route.selection.team === defaultTeam)
   const readOnly = room.status === 'finished'
@@ -83,7 +86,7 @@ export default function RoomLayout({ room, userId, route, onNavigate, onRefresh,
       })),
       ...(catalog?.channels ?? []).filter((item)=>item.kind==='moderator_dm').map((item):Entry=>({
         label:item.name,glyph:'host',readonly:!item.capabilities.send,unread:hasUnread(item),
-        route:{view:'chat',selection:{channel:'host',participant:room.is_host||readOnly?item.participant_user_id??undefined:undefined}},
+        route:{view:'chat',selection:{channel:'host',participant:item.participant_user_id??undefined}},
       })),
     ] },
   ] : workspace === 'role' ? [{ title: 'Role', entries: [
@@ -106,21 +109,22 @@ export default function RoomLayout({ room, userId, route, onNavigate, onRefresh,
     return tab === 'chat' ? 'chat' : tab === 'role' ? room.is_host ? ['open', 'closed'].includes(room.status) ? 'manage' : 'catalog' : 'assignment'
       : room.status==='finished'?'game':room.is_host && room.status === 'playing' ? 'control' : 'lobby'
   }
-  const channelList=<ChannelList groups={groups} active={active} onSelect={select} error={isChat?contextError:undefined}/>
+  const channelList=<ChannelList groups={groups} active={active} onSelect={select}/>
   const memberList=<MemberList room={room} onSelect={member=>open('person',member)}/>
 
 
   return <RoomRealtimeContext.Provider value={realtime}><ChannelProvider value={shared}><DraftProgressContext.Provider value={draft}><ManagementToolsContext.Provider value={openTool}><HostPlayersProvider room={room} enabled={route.view==='control'||hostPlayerId!==null} openPlayer={openPlayer}><RequestReviewContext.Provider value={setReviewId}><div className={`room-layout room-layout-${workspace}`}>
     <header className="room-topbar">
-      <button className="room-name-menu" type="button" onClick={() => open('menu')} aria-label={`Menu phòng ${room.name}`}><span aria-hidden="true">☾</span><span>{room.name} ▾</span></button>
+      <button className="room-name-menu" type="button" onClick={() => open('menu')} aria-label={`Menu phòng ${room.name}`}><span aria-hidden="true">☾</span><span className="room-label" title={room.name}>{room.name}</span><span aria-hidden="true">▾</span></button>
       <nav aria-label="Điều hướng phòng">{(['chat', 'role', 'management'] as Workspace[]).map((tab) => <button key={tab} type="button" className={workspace === tab ? 'active' : ''}
         aria-current={workspace === tab ? 'page' : undefined} onClick={() => onNavigate(tabDefault(tab))}>{tab === 'chat' ? 'Chat' : tab === 'role' ? 'Role' : 'Quản lý'}{tab === 'role' && myDraftTurn && <span className="room-role-turn-dot" aria-hidden="true"> ●</span>}</button>)}</nav>
       <span className="room-phase">{phase}</span>
       {room.is_host&&room.status==='playing'&&<button type="button" className="room-quick-controls" onClick={()=>onNavigate('game')}>Điều khiển trận</button>}
-      <small className="room-live-state" data-state={realtime.state} role="status">
-        {realtime.state==='live'?'Trực tiếp':realtime.state==='connecting'?'Đang kết nối…':'Đang tự cập nhật'}
+      <small className="room-live-state" data-state={connectionState} role="status">
+        {connectionState==='live'?'Trực tiếp':connectionState==='offline'?'Mất mạng':connectionState==='degraded'?'Chưa tải được quyền':connectionState==='connecting'?'Đang kết nối…':'Đang tự cập nhật'}
       </small>
     </header>
+    {(connectionState==='offline'||contextError)&&<div className="room-connection-notice" role="status"><span>{connectionState==='offline'?'Mất mạng. Tin nháp được giữ; sẽ tự cập nhật khi có kết nối.':'Chưa cập nhật được quyền kênh. Chỉ đọc nội dung đã tải cho đến khi xác minh lại.'}</span><button type="button" disabled={connectionState==='offline'} onClick={()=>void shared.refresh()}>Thử lại</button></div>}
     <div className="room-workspace">
       <aside className="room-sidebar" aria-label={isChat ? 'Danh sách kênh' : 'Tác vụ'}>{channelList}</aside>
       <section className="room-main">

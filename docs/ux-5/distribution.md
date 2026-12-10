@@ -29,7 +29,7 @@ Không thêm bảng hay migration. Cập nhật cả backend/frontend để có 
 
 ## Kiểm chứng
 
-[9 nhóm browser](distribution-results.json) dùng Chromium, HTTP/WebSocket và PostgreSQL14 thật trên DB tạm:
+[9 nhóm browser](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/distribution-results.json") dùng Chromium, HTTP/WebSocket và PostgreSQL14 thật trên DB tạm:
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -43,9 +43,9 @@ Không thêm bảng hay migration. Cập nhật cả backend/frontend để có 
 | Hai lời mời; player Random làm popup host cũ bị khóa; API cũ lượt nhận 409 | Đạt |
 | Một lời mời; Random hộ mất ACK vẫn phân đúng một lần, đủ ba role khác nhau | Đạt |
 
-Hồi quy chạy mới: **14 nhóm thư viện/modal** trong [library-editor-results.json](library-editor-results.json), **14 nhóm điều hướng** trong [distribution-shell-results.json](distribution-shell-results.json), tổng **37 nhóm browser**, không có page error. **8 test backend** về role/icon/draft, gồm race/retry/lượt cũ mới bổ sung; **7 file test frontend**, TypeScript/Vite build đều đạt. Các báo cáo/screenshot UX2 gốc được giữ nguyên.
+Hồi quy chạy mới: **14 nhóm thư viện/modal** trong [library-editor-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/library-editor-results.json"), **14 nhóm điều hướng** trong [distribution-shell-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/distribution-shell-results.json"), tổng **37 nhóm browser**, không có page error. **8 test backend** về role/icon/draft, gồm race/retry/lượt cũ mới bổ sung; **7 file test frontend**, TypeScript/Vite build đều đạt. Các báo cáo/screenshot UX2 gốc được giữ nguyên.
 
-Ảnh: [tiến độ desktop](screenshots/distribution-progress-desktop.png), [cấu hình 390 px](screenshots/distribution-config-390.png), [chọn kho 320 px](screenshots/pool-picker-320.png), [Random hộ 390 px](screenshots/host-random-390.png).
+Ảnh: [tiến độ desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/distribution-progress-desktop.png"), [cấu hình 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/distribution-config-390.png"), [chọn kho 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/pool-picker-320.png"), [Random hộ 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/host-random-390.png").
 
 Chạy lại trên DB tạm `ma_soi_ux2` ở localhost:55432 đã migrate tới head:
 

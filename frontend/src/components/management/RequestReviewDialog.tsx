@@ -31,7 +31,7 @@ export default function RequestReviewDialog({requestId,onClose,onNavigate}:{requ
         const [next,choices]=await Promise.all([api<RoleRequest>(base),api<LinkableRoleAction[]>(base+'/linkable-actions')])
         if(!active)return
         setItem(next);setActions(choices);setVerified(true);setLoadError('')
-        if(!initialized.current){initialized.current=true;setStatus(next.status==='in_review'?'accepted':'in_review');setTarget(next.user_id)}
+        if(!initialized.current){initialized.current=true;setStatus(next.status==='in_review'?'accepted':'in_review')}
         else if(next.status==='in_review')setStatus(current=>current==='in_review'?'accepted':current)
       }catch(cause){if(active){setVerified(false);setActions([]);setLoadError(cause instanceof Error?cause.message:'Không tải được yêu cầu; hãy tải lại.')}}
       finally{fetching=false;if(active){setLoading(false);if(again){again=false;void refresh()}}}
@@ -78,7 +78,7 @@ export default function RequestReviewDialog({requestId,onClose,onNavigate}:{requ
           <label htmlFor="request-review-reply">Phản hồi cho người gửi</label><textarea id="request-review-reply" maxLength={2000} disabled={busy} value={reply} onChange={event=>setReply(event.target.value)}/>
           <small>Chấp nhận/từ chối cần phản hồi. Đóng popup giữ nháp riêng cho yêu cầu này.</small>
           <details className="request-review-context" open><summary>Thao tác với người chơi</summary><p>Tự chọn người cần tác động; không mặc định coi người gửi là mục tiêu của role. Đóng drawer để quay lại đây, liên kết thao tác rồi phản hồi.</p>
-            <label htmlFor="request-action-target">Người cần thao tác</label><select id="request-action-target" value={target} disabled={busy} onChange={event=>setTarget(event.target.value)}>{room.members.map(member=><option key={member.user_id} value={member.user_id}>Ghế {member.seat_number} · {member.display_name}</option>)}</select>
+            <label htmlFor="request-action-target">Người cần thao tác</label><select id="request-action-target" value={target} disabled={busy} onChange={event=>setTarget(event.target.value)}><option value="">Chọn người cần thao tác</option>{room.members.map(member=><option key={member.user_id} value={member.user_id}>Ghế {member.seat_number} · {member.display_name}</option>)}</select>
             <button type="button" disabled={busy||!room.members.some(member=>member.user_id===target)} onClick={player}>Mở người chơi</button>
           </details>
           {status==='accepted'&&<fieldset><legend>Thao tác đã thực hiện (nếu có)</legend><small>Chỉ tạo liên kết đối chiếu, không tự áp dụng tác động lần nữa. Có thể chấp nhận yêu cầu thông tin mà không chọn thao tác.</small>

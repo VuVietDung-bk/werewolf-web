@@ -73,9 +73,9 @@ Backfill thêm tối đa một row cho mỗi người nhận mỗi event; cần 
 | --- | --- |
 | Toàn bộ backend | 63 test đạt, gồm 6 test delivery mới |
 | Bộ API/cursor/chat/live/transcript liên quan | 35 test đạt trong bộ trên |
-| [Migration lịch sử](delivery-migration-results.json) | 8 kiểm tra đạt với 25 event, DB riêng được xóa sau kiểm thử |
+| [Migration lịch sử](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/delivery-migration-results.json") | 8 kiểm tra đạt với 25 event, DB riêng được xóa sau kiểm thử |
 | Schema | Alembic check không phát hiện chênh lệch ORM/migration |
-| [Browser hồi quy đường ghi](delivery-browser-results.json) | 15 nhóm đạt, không có page error; UI vẫn dùng WS cũ |
+| [Browser hồi quy đường ghi](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/delivery-browser-results.json") | 15 nhóm đạt, không có page error; UI vẫn dùng WS cũ |
 | Build frontend | TypeScript + Vite đạt |
 
 Test mới xác minh: B gửi DM/phiếu/request/note không đổi cursor A; unknown private event không tự đến A; GET không ghi DB; phân trang và replay không trùng; 4 retry đồng thời chỉ một source; sửa/xóa dùng đúng DM UUID; đổi đội không nhận tin mới đội cũ; kick/finish; rollback sau khi đã ghi projection; token trái scope/limit/restore/logout; commit sau high-water không bị bỏ sót. Migration kiểm tra thêm thành viên vào muộn/rời sớm, thiếu recipient snapshot, scopes/UUID khớp hợp đồng, constraint unique và cascade retention.

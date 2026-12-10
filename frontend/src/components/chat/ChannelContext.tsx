@@ -40,7 +40,14 @@ export function useChannelCatalog(room: Room, userId: string, realtime:Live): Sh
             capabilities:{...channel.capabilities,send:false,react:false,submit_request:false},
             readonly_reason:'Đang cập nhật quyền kênh…'}))}:null})
       },
-      failed:cause=>{if(active){metadata=null;setState({...blank,error:cause instanceof Error?cause.message:'Không tải được quyền kênh.'})}},
+      failed:cause=>{if(active){metadata=null;setState(current=>{
+        const error=cause instanceof Error?cause.message:'Không tải được quyền kênh.'
+        if(cause instanceof ApiError&&[401,403,404].includes(cause.status))return {...blank,error}
+        // Keep already-authorized identities/history during a transport failure;
+        // writes remain disabled until a fresh permission snapshot succeeds.
+        return {...current,context:null,error,catalog:current.catalog?{channels:current.catalog.channels.map(channel=>({...channel,
+          capabilities:{...channel.capabilities,send:false,react:false,submit_request:false},readonly_reason:'Chưa cập nhật được quyền kênh. Hãy thử lại.'}))}:null}
+      })}},
     })
     const reads=new ReadQueue<boolean>({
       send:async(channel,item,signal)=>{

@@ -1,6 +1,6 @@
 # G.3 · Restart dịch vụ và hai session cùng user
 
-**G.3 đạt** trong môi trường kiểm thử local riêng: Chromium, PostgreSQL14, API/worker thật và Redis thật trong container. [11 nhóm kiểm tra](runtime-results.json) qua, không có page error. Không thay mã sản phẩm hoặc schema.
+**G.3 đạt** trong môi trường kiểm thử local riêng: Chromium, PostgreSQL14, API/worker thật và Redis thật trong container. [11 nhóm kiểm tra](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-g/runtime-results.json") qua, không có page error. Không thay mã sản phẩm hoặc schema.
 
 ## Phạm vi và cách ly
 

@@ -6,7 +6,7 @@ import ts from 'typescript'
 
 const source = readFileSync(new URL('../src/roomNavigation.ts', import.meta.url), 'utf8')
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
-const sandbox = { exports: {}, window: { location: { hash: '' } } }
+const sandbox = { exports: {}, URLSearchParams, window: { location: { hash: '' } } }
 vm.runInNewContext(js, sandbox)
 const { readRoomRoute, normalizeRoute, routeHash, workspaceFor } = sandbox.exports
 const room = { is_host: true, status: 'playing' }
@@ -80,4 +80,23 @@ test('player management exposes help and results without host operation routes',
  assert.equal(normalizeRoute(read('#management/game'),{is_host:false,status:'finished'}).view,'game')
  assert.equal(normalizeRoute(read('#management/game'),{is_host:true,status:'open'}).view,'lobby')
  assert.equal(normalizeRoute(read('#management/requests'),{is_host:true,status:'finished'}).view,'transcript')
+})
+
+
+test('request history is encoded, survives normalization and does not authorize pregame history',()=>{
+ const id='12345678-1234-1234-1234-123456789abc'
+ const route=read('#management/history?request='+id)
+ assert.equal(route.historyRequest,id)
+ assert.equal(routeHash(normalizeRoute(route,{is_host:false,status:'finished'})),'#management/history?request='+id)
+ assert.equal(normalizeRoute(route,{is_host:false,status:'playing'}).view,'game')
+ assert.equal(read('#management/history?request=invalid').historyRequest,undefined)
+})
+
+
+test('home history search round-trips and survives normalization without changing room routes',()=>{
+ const route=read('#home?view=history&q=Ph%C3%B2ng+Linh')
+ assert.equal(route.view,'home');assert.equal(route.homeView,'history');assert.equal(route.homeSearch,'Phòng Linh')
+ assert.equal(routeHash(normalizeRoute(route,{is_host:true,status:'playing'})),'#home?view=history&q=Ph%C3%B2ng+Linh')
+ assert.equal(read('#home?q='+('x'.repeat(300))).homeSearch.length,120)
+ assert.equal(routeHash({view:'home'}),'#home')
 })

@@ -135,3 +135,19 @@ test('ready wildcard is preserved when coalesced with a different channel invali
  assert.ok(f.signals[0].scopes.includes('chat'))
  f.client.stop()
 })
+
+
+test('offline stops socket and polling; online resumes its checkpoint once and old frames stay inert',async()=>{
+ const f=fixture('saved');f.client.start();const old=f.sockets[0]
+ old.frame({type:'ready',cursor:'latest'});await f.clock.advance(40)
+ f.client.setOnline(false)
+ assert.equal(f.states.at(-1),'offline');assert.equal(old.closed,true)
+ const count=f.requests.length
+ old.frame({type:'invalidation',cursor:'stale',deliveries:[]})
+ await f.clock.advance(30000)
+ assert.equal(f.requests.length,count);assert.equal(f.sockets.length,1)
+ f.client.setOnline(true);await flush()
+ assert.equal(f.sockets.length,2);assert.equal(f.sockets[1].cursor,'latest')
+ f.client.stop();f.client.setOnline(false);f.client.setOnline(true)
+ await f.clock.advance(30000);assert.equal(f.sockets.length,2)
+})

@@ -4,7 +4,7 @@
 
 | Nội dung | Bằng chứng |
 | --- | --- |
-| Luồng chơi tích hợp, role, vote, nhật ký | [Kết quả UI](results.json), [game](game-results.json), [vote migration](vote-migration-results.json) |
+| Luồng chơi tích hợp, role, vote, nhật ký | [Kết quả UI](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-g/results.json"), [game](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-g/game-results.json"), [vote migration](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-g/vote-migration-results.json") |
 | Restart dịch vụ, mất ACK, nhiều phiên | [Biên bản G.3](runtime.md) |
 | Quyền truy cập và rollout/rollback | [Source review G.4](source-review.md) |
 | Chủ dự án tự trải nghiệm | [Hướng dẫn G.6](manual-playthrough.md) |

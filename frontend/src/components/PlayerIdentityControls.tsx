@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { api, jsonBody, type PlayerBoardItem, type Role, type Room } from '../api'
 import { useRequestIds } from '../useRequestIds'
+import type { ConfirmationDetails } from './ConfirmationDialog'
 
-export default function PlayerIdentityControls({ room, player, roles, onChanged }: {
-  room: Room; player: PlayerBoardItem; roles: Role[]; onChanged: () => Promise<void>
+export default function PlayerIdentityControls({ room, player, roles, onChanged, onConfirm }: {
+  room: Room; player: PlayerBoardItem; roles: Role[]; onChanged: () => Promise<void>; onConfirm: (details: ConfirmationDetails) => Promise<boolean>
 }) {
   const [roleId, setRoleId] = useState(player.role.id)
   const [faction, setFaction] = useState(player.role.faction_label)
@@ -16,7 +17,12 @@ export default function PlayerIdentityControls({ room, player, roles, onChanged 
   async function change(action: 'change_role' | 'change_faction' | 'change_team', text?: string) {
     if (busy) return
     const label = action === 'change_role' ? 'role' : action === 'change_faction' ? 'phe' : 'đội chat'
-    if (!window.confirm(`Xác nhận đổi ${label} của ${player.display_name}? Thay đổi được ghi vào nhật ký.`)) return
+    const before=action==='change_role'?player.role.name:action==='change_faction'?player.role.faction_label:player.role.team_chat_label||'Không có'
+    const after=action==='change_role'?roles.find(role=>role.id===roleId)?.name:text||'Không có'
+    if (!await onConfirm({title:`Đổi ${label}`,phase:`${room.phase_type==='night'?'Đêm':'Ngày'} ${room.round_number}`,
+      subject:`Ghế ${player.seat_number} · ${player.display_name}`,audience:'Quản trò và người chơi này',
+      note:`${before} → ${after}. Thay đổi được ghi vào nhật ký.${action==='change_role'?' Phe và đội chat lấy mặc định theo role mới.':''}`,
+      confirmLabel:`Xác nhận đổi ${label}`})) return
     setBusy(true)
     setError('')
     const payload = { action, role_id: action === 'change_role' ? roleId : null,

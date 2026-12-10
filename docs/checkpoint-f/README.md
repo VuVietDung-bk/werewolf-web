@@ -9,7 +9,7 @@ Ngày kiểm tra: 2026-11-21. **F.1–F.7 đạt** trên PostgreSQL14 tạm riê
 - **8 kiểm tra ván cũ** qua trong database riêng: fixture có dữ liệu thật qua các lệnh API legacy, hạ về schema **0027**, rồi nâng lên **0034**. Giữ nguyên 39 sự kiện nguồn; sau khi kết thúc có 40 sự kiện. ID/thứ tự/payload/timestamp/request ID không bị viết lại.
 - **7 file test frontend**, TypeScript/production build và `alembic check` qua. Không thêm migration; head vẫn là `0034_vote_visibility`.
 
-[Báo cáo máy đọc được](results.json), [ván tích hợp](browser-results.json), [dữ liệu cũ và export](legacy-results.json), [ảnh audit DM sau trận](screenshots/postgame-dm-audit.png).
+[Báo cáo máy đọc được](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-f/results.json"), [ván tích hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-f/browser-results.json"), [dữ liệu cũ và export](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/checkpoint-f/legacy-results.json"), [ảnh audit DM sau trận](screenshots/postgame-dm-audit.png).
 
 ## Ma trận nghiệm thu
 
@@ -18,9 +18,9 @@ Ngày kiểm tra: 2026-11-21. **F.1–F.7 đạt** trên PostgreSQL14 tạm riê
 | F.1 | General ở sảnh/Ngày 0; hai đội khóa ban ngày và gửi đêm; hai DM độc lập; bị động chỉ trả lời khi GM mở; request chủ động đúng pha; đổi đội giữ lịch sử theo recipient; mute; chết kín/công khai. | 8 nhóm tích hợp + toàn bộ backend. |
 | F.2 | Tải 10.000 nguồn qua 335 trang; DOM hữu hạn; giữ anchor khi tin mới/sửa/reaction; tải trước/sau; đổi tab, reload và session revoke; mất ACK/retry không trùng, không mất nháp. | 16 nhóm virtual + 17 nhóm Chat. |
 | F.3 | Emoji Unicode/ZWJ ở DM và các kênh được phép; picker/focus/IME, XSS dạng văn bản; reaction sai nguồn/đội cũ/người không nhận bị chặn. | 11 nhóm reaction + 17 nhóm Chat + ván tích hợp. |
-| F.4 | Nháp không gửi; chốt/đổi/skip/rút; cùng ID chỉ một mutation; đóng đồng thời chỉ cho giao dịch hợp lệ commit, không tự giết/chuyển pha. | Backend parametrized public + [browser Vote UX4](../ux-4/vote-browser-results.json) + ván tích hợp. |
-| F.5 | Secret cũng chịu lock/deadline/retry; đổi/skip/rút không đổi sync/cursor/badge/version của người khác; actor khác không tái dùng ID; mode vòng bất biến, vòng mới khác mode không trộn history. | Backend secret/export + ván tích hợp + [kiểm chứng UX4](../ux-4/vote-verification-results.json). |
-| F.6 | Tin thường không đổi roster; công bố trạng thái không ép tin; hẹn/sửa/hủy/xóa; skip “nuốt” một lịch đã hẹn, không phát khi chuyển pha; hồi sinh hẹn kèm chữ phát đúng một lần kể cả retry chuyển pha. | Ván tích hợp + [12 nhóm Thông báo UX4](../ux-4/announcement-browser-results.json) + backend thông báo. |
+| F.4 | Nháp không gửi; chốt/đổi/skip/rút; cùng ID chỉ một mutation; đóng đồng thời chỉ cho giao dịch hợp lệ commit, không tự giết/chuyển pha. | Backend parametrized public + [browser Vote UX4](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/vote-browser-results.json") + ván tích hợp. |
+| F.5 | Secret cũng chịu lock/deadline/retry; đổi/skip/rút không đổi sync/cursor/badge/version của người khác; actor khác không tái dùng ID; mode vòng bất biến, vòng mới khác mode không trộn history. | Backend secret/export + ván tích hợp + [kiểm chứng UX4](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/vote-verification-results.json"). |
+| F.6 | Tin thường không đổi roster; công bố trạng thái không ép tin; hẹn/sửa/hủy/xóa; skip “nuốt” một lịch đã hẹn, không phát khi chuyển pha; hồi sinh hẹn kèm chữ phát đúng một lần kể cả retry chuyển pha. | Ván tích hợp + [12 nhóm Thông báo UX4](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/announcement-browser-results.json") + backend thông báo. |
 | F.7 | DB schema 0027 nâng 0034; ba nguồn DM, UUID trùng giữa bảng, bản gốc/sửa/xóa/request reply, structured notice và secret vote cũ; JSON/CSV cùng thứ tự, UTC và cell an toàn; chỉ mở đúng lúc/consent. | 8 kiểm tra legacy; export và DM sau trận trong ván tích hợp. |
 
 ## Ván tích hợp mới

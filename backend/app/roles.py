@@ -216,9 +216,11 @@ async def update_role(room_id: UUID, role_id: UUID, body: RoleInput,
     data = normalize(body)
     await validate_role_icon(db, room_id, body)
     await check_unique_name(db, room_id, data["name"], role_id)
+    previous = role_data(role)
     for key, value in data.items():
         setattr(role, key, value)
-    await append_event(db, room_id, user.id, "role.updated", "room", role_data(role))
+    await append_event(db, room_id, user.id, "role.updated", "room",
+                       {**role_data(role), "previous": previous, "current": role_data(role)})
     await db.commit()
     return RoleOutput.model_validate(role_data(role))
 

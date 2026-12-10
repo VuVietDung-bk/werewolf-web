@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { api, jsonBody, type PlayerBoardItem, type Room, type ScheduledAnnouncement } from '../api'
+import { nextPhaseLabel } from '../gamePhase'
 import { useRequestIds } from '../useRequestIds'
-import { useConfirmation } from '../useConfirmation'
 import { useRoomSignal } from './RoomRealtime'
 import ChatPanel from './ChatPanel'
 import { useManagementTools } from './management/ManagementToolsContext'
@@ -32,7 +32,6 @@ export default function AnnouncementPanel({room,userId,onRoomChanged,onOpenBoard
   const [timing,setTiming]=useState<'immediate'|'next_phase'>('immediate')
   const statusDialog=useRef<HTMLDialogElement>(null)
   const requestIdFor=useRequestIds()
-  const {ask,confirmationDialog}=useConfirmation()
   const base=`/api/rooms/${room.id}/game`
   const currentRoom=useRef(room.id);currentRoom.current=room.id
   const loadGeneration=useRef(0)
@@ -65,11 +64,6 @@ export default function AnnouncementPanel({room,userId,onRoomChanged,onOpenBoard
     if(busy||!player)return
     const payload={publish_notice:false,public_message:publicText.trim()||null,reveal_role:reveal,
       publish_timing:timing,expected_is_alive:player.is_alive}
-    const confirmed=await ask({title:timing==='next_phase'?'Hẹn công bố trạng thái':'Công bố trạng thái',
-      phase:`${room.phase_type==='night'?'Đêm':'Ngày'} ${room.round_number}`,subject:player.display_name,
-      audience:'Toàn phòng',publicText:`${player.is_alive?'Sống':'Đã chết'}${reveal?' · Công khai role':''}. ${publicText.trim()?`Đăng kèm: ${publicText.trim()}`:'Chỉ cập nhật danh sách người chơi, không đăng tin.'}`,
-      confirmLabel:timing==='next_phase'?'Hẹn công bố':'Công bố'})
-    if(!confirmed)return
     const request=requestIdFor({room_id:room.id,player_id:player.user_id,...payload})
     setBusy(true);setError('')
     try{
@@ -97,9 +91,9 @@ export default function AnnouncementPanel({room,userId,onRoomChanged,onOpenBoard
         <label htmlFor="status-public-message">Nội dung đăng kèm (tùy chọn)</label><textarea id="status-public-message" value={publicText} maxLength={2000} onChange={event=>setPublicText(event.target.value)}/>
         <label className="checkbox-label"><input type="checkbox" checked={reveal} onChange={event=>setReveal(event.target.checked)}/>Công khai role</label>
         <label>Thời điểm công bố<select aria-label="Thời điểm công bố" value={timing} onChange={event=>setTiming(event.target.value as 'immediate'|'next_phase')}><option value="immediate">Ngay bây giờ</option><option value="next_phase">Lần chuyển ngày/đêm tiếp theo</option></select></label>
-        <button disabled={busy||!player} type="submit">{timing==='next_phase'?'Hẹn công bố…':'Công bố…'}</button>
+        {player&&<div className="confirmation-preview"><strong>{timing==='next_phase'?`Sẽ hiển thị khi bắt đầu ${nextPhaseLabel(room)}`:'Nội dung công khai ngay'}</strong><p>{player.display_name}: {player.is_alive?'Sống':'Đã chết'}{reveal?` · Role: ${player.role.name}`:''}</p><p>{publicText.trim()||'Chỉ cập nhật danh sách công khai, không đăng tin.'}</p></div>}
+        <button disabled={busy||!player} type="submit">{timing==='next_phase'?'Hẹn công bố':'Công bố cho toàn phòng'}</button>
       </form>}
     </dialog>
-    {confirmationDialog}
   </>
 }

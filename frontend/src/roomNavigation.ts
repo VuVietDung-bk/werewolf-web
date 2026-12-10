@@ -4,7 +4,7 @@ import type { ChatChannel, Room } from './api'
 export type View = 'home' | 'lobby' | 'help' | 'members' | 'settings' | 'catalog' | 'manage' | 'distribution' | 'assignment' | 'game' | 'chat' | 'requests' | 'vote' | 'control' | 'dead' | 'transcript'
 export type Workspace = 'chat' | 'role' | 'management'
 export type ChatSelection = { channel: ChatChannel; team?: string; participant?: string }
-export type RoomRoute = { view: View; selection?: ChatSelection }
+export type RoomRoute = { view: View; selection?: ChatSelection; historyRequest?: string; homeView?: 'history'; homeSearch?: string }
 const legacy: View[] = ['home', 'lobby', 'catalog', 'manage', 'distribution', 'assignment', 'game', 'chat', 'requests', 'vote', 'control', 'dead', 'transcript']
 export const workspaceFor = (view: View): Workspace => ['chat', 'dead', 'vote'].includes(view) ? 'chat'
   : ['catalog', 'manage', 'distribution', 'assignment'].includes(view) ? 'role' : 'management'
@@ -12,7 +12,11 @@ export const workspaceFor = (view: View): Workspace => ['chat', 'dead', 'vote'].
 const lookup = (values: Record<string, View>, key: string, fallback: View): View => Object.hasOwn(values, key) ? values[key] : fallback
 
 export function readRoomRoute(): RoomRoute {
-  const raw = window.location.hash.slice(1)
+  const [raw, query] = window.location.hash.slice(1).split('?', 2)
+  if(raw==='home'){
+    const params=new URLSearchParams(query),search=(params.get('q')??'').slice(0,120)
+    return {view:'home',...(params.get('view')==='history'?{homeView:'history' as const}:{}),...(search?{homeSearch:search}:{})}
+  }
   if (raw === 'private') return { view: 'chat', selection: { channel: 'host' } }
   if (raw === 'game') return { view: 'chat' }
   if (legacy.includes(raw as View)) return { view: raw as View }
@@ -28,19 +32,29 @@ export function readRoomRoute(): RoomRoute {
     return { view: 'chat', selection: { channel: 'common' } }
   }
   if (tab === 'role') return { view: lookup({ catalog: 'catalog', edit: 'manage', distribution: 'distribution', mine: 'assignment' }, page, 'catalog') }
-  if (tab === 'management') return { view: lookup({ room: 'lobby', help:'help', members: 'members', settings: 'settings', game: 'game', players: 'control', requests: 'requests', history: 'transcript' }, page, 'lobby') }
+  if (tab === 'management') {
+    const view = lookup({ room: 'lobby', help:'help', members: 'members', settings: 'settings', game: 'game', players: 'control', requests: 'requests', history: 'transcript' }, page, 'lobby')
+    const id = new URLSearchParams(query).get('request') ?? ''
+    return view === 'transcript' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id) ? {view, historyRequest:id} : {view}
+  }
   return { view: 'home' }
 }
 
 export function routeHash(route: RoomRoute): string {
   const { view, selection } = route
+  if(view==='home'){
+    const params=new URLSearchParams()
+    if(route.homeView)params.set('view',route.homeView)
+    if(route.homeSearch)params.set('q',route.homeSearch)
+    return '#home'+(params.size?'?'+params.toString():'')
+  }
   const encode = (value?: string) => value ? `/${encodeURIComponent(value)}` : ''
   if (view === 'chat') return selection?.channel === 'team' ? `#chat/team${encode(selection.team)}`
     : selection?.channel === 'host' ? `#chat/dm${encode(selection.participant)}` : '#chat/general'
   return ({ home: '#home', lobby: '#management/room', help:'#management/help', members: '#management/members', settings:'#management/settings', game: '#management/game', catalog: '#role/catalog',
     manage: '#role/edit', distribution: '#role/distribution', assignment: '#role/mine',
     requests: '#management/requests', vote: '#chat/vote', control: '#management/players', dead: '#chat/announcements',
-    transcript: '#management/history' } as Record<View, string>)[view]
+    transcript: '#management/history' } as Record<View, string>)[view] + (view==='transcript' && route.historyRequest ? `?request=${encodeURIComponent(route.historyRequest)}` : '')
 }
 
 export function normalizeRoute(route: RoomRoute, room: Room): RoomRoute {

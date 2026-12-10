@@ -2,7 +2,7 @@
 
 Hoàn thành **UX5.1–UX5.5** ngày 2026-11-21. [UX5.3 · Phát/chọn role](distribution.md) có khu cấu hình gọn, popup kho/Random hộ và kiểm tra lượt cũ. [UX5.4–UX5.5 · Role của tôi và yêu cầu](player-role.md) bổ sung báo đến lượt trong Chat, thẻ role đầy đủ và form yêu cầu dùng chung nháp với DM. Tiếp theo là UX6 · Quản lý.
 
-Các mục dưới ghi phần thư viện/modal UX5.1–UX5.2. [Nghiệm thu toàn UX5](player-role-verification-results.json) chạy mới 57 nhóm browser; xem biên bản UX5.4–UX5.5 ở liên kết trên cho kiểm thử mới nhất.
+Các mục dưới ghi phần thư viện/modal UX5.1–UX5.2. [Nghiệm thu toàn UX5](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/player-role-verification-results.json") chạy mới 57 nhóm browser; xem biên bản UX5.4–UX5.5 ở liên kết trên cho kiểm thử mới nhất.
 
 ## Thay đổi
 
@@ -19,7 +19,7 @@ Phần thư viện/modal không thay schema/API hay thêm migration. Catalog ti�
 
 ## Kiểm chứng
 
-[14 nhóm kiểm tra Role](library-editor-results.json), [14 nhóm điều hướng](shell-results.json) và [11 nhóm yêu cầu role](request-results.json) đều đạt, không có lỗi JavaScript trong các phiên Chromium. Bộ fixture bắt đầu với 33 role, tạo thêm thành 34; hai người chơi, quản trò và người ngoài phòng dùng các phiên độc lập.
+[14 nhóm kiểm tra Role](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/library-editor-results.json"), [14 nhóm điều hướng](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/shell-results.json") và [11 nhóm yêu cầu role](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/request-results.json") đều đạt, không có lỗi JavaScript trong các phiên Chromium. Bộ fixture bắt đầu với 33 role, tạo thêm thành 34; hai người chơi, quản trò và người ngoài phòng dùng các phiên độc lập.
 
 | Phạm vi | Bằng chứng |
 | --- | --- |
@@ -34,7 +34,7 @@ Phần thư viện/modal không thay schema/API hay thêm migration. Catalog ti�
 
 Ngoài browser: **7 test backend** trong `test_roles.py`, `test_icons.py`, `test_draft.py`; **7 file test frontend**, TypeScript và Vite build đều đạt. Đây là kiểm tra tập trung cho thay đổi Role; bằng chứng đầy đủ trước đó ở [Checkpoint F](../checkpoint-f/README.md). Không dùng kết quả này để thay cho thiết bị thật, kiểm tra G hoặc thử tải 500 người.
 
-Ảnh: [desktop](screenshots/catalog-desktop.png), [danh mục 320](screenshots/catalog-320.png), [danh mục 390](screenshots/catalog-390.png), [modal 320](screenshots/editor-320.png), [modal 390](screenshots/editor-390.png).
+Ảnh: [desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/catalog-desktop.png"), [danh mục 320](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/catalog-320.png"), [danh mục 390](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/catalog-390.png"), [modal 320](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/editor-320.png"), [modal 390](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/editor-390.png").
 
 Chạy lại với database tạm `ma_soi_ux2` tại localhost:55432 đã migrate tới head:
 

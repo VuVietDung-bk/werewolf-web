@@ -1,5 +1,7 @@
 # Dọn dẹp repository · 2026-12-10
 
+Đợt bổ sung 11/12 chuyển raw UI/UX không dùng hằng ngày sang [kho QA local](../QA_ARCHIVE.md). Số liệu SQL/connection hiện hành và kho lịch sử tải dưới đây được giữ riêng.
+
 Đã gỡ lịch sử thử tải không còn dùng trực tiếp khỏi cây tài liệu, giữ bộ nghiệm thu hiện hành và công cụ dùng lại. Không thay mã ứng dụng, schema, cấu hình chạy hoặc trạng thái nghiệm thu SQL.7/G.5.
 
 | Thay đổi | Kết quả |

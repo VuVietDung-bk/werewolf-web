@@ -6,6 +6,8 @@ Web Ma Sói do quản trò điều hành, hỗ trợ role tùy chỉnh, chat chu
 
 Giao diện trong phòng gồm **Chat / Role / Quản lý**. Xem [tổng kết Chat](docs/ux-3/completion.md), [Thông báo và Vote](docs/ux-4/README.md), [Role](docs/ux-5/README.md), [Quản lý](docs/ux-6/README.md) và [kiểm tra tích hợp](docs/checkpoint-g/README.md).
 
+Trang chủ đã dùng cùng theme với phòng, đưa **Tiếp tục** lên đầu và gom lịch sử theo sảnh. Đợt UXR/UXH sửa đồng bộ phát role, mục tiêu yêu cầu, xác nhận thao tác, editor role, link/nhật ký và phục hồi mạng; xem [báo cáo và kiểm chứng](docs/ux-remediation/README.md). Tên phòng do quản trò đặt, tối đa **120 ký tự**, có bộ đếm khi tạo/sửa. Phiên khách giữ tối đa 30 ngày trên cùng hồ sơ trình duyệt; đăng xuất/mất cookie chưa có cách lấy lại bằng tên hiển thị, UI có cảnh báo và mặc định Giữ phiên.
+
 Đợt tối ưu SQL/connection đã dừng theo giới hạn 29 giờ tổng. Cấu hình đo PostgreSQL 14.25, API 8 × pool 20, nhịp 1 tin/người/25 giây đã nghiệm thu **50 và 100 người**. **250/500 người, SQL.7 và G.5 chưa hoàn thành**; cấu hình production chưa thay đổi. [Báo cáo hiện hành](docs/checkpoint-g/SQL_CONNECTION_REPORT_20261210.md) có số đo và phần còn lại.
 
 ## Chạy local
@@ -92,5 +94,6 @@ alembic -c backend/alembic.ini check
 - [Sao lưu/khôi phục](docs/step-9/backup-restore.md), [giám sát](docs/step-9/monitoring.md), [security audit](docs/security-audit/REPORT.md).
 - [Workload và cách đo tải](docs/checkpoint-g/sql-7-realistic-workload.md), [điều kiện nghiệm thu SQL.7](docs/checkpoint-g/sql-7-completion-requirements-20261202.md).
 - [Lịch sử thử tải đã lưu trữ](docs/checkpoint-g/ARCHIVE.md) và [biên bản dọn dẹp](docs/checkpoint-g/CLEANUP.md).
+- [Báo cáo UXR/UXH](docs/ux-remediation/README.md) và [dọn raw UX, tra cứu bằng chứng local](docs/QA_ARCHIVE.md).
 
 `.env.example` và `.env.staging.example` là mẫu biến môi trường. CI build frontend, chạy migration rồi kiểm tra API/DB trên PostgreSQL sạch. Các số đo tải trước UX mới được giữ trong tài liệu lịch sử; không thay thế nghiệm thu UX hiện hành.

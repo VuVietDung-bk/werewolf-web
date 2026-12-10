@@ -14,7 +14,7 @@ from sqlalchemy import Text, cast, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, require_room_access
-from app.db.models import GameEvent, RoleSnapshot, Room, RoomMember, User
+from app.db.models import GameEvent, RoleRequest, RoleSnapshot, Room, RoomMember, User
 from app.db.session import request_db
 
 router = APIRouter(prefix="/api/rooms/{room_id}/transcript", tags=["transcript"])
@@ -192,9 +192,24 @@ def entry(event: GameEvent, info: TranscriptInfo,
                            references=named_references(payload, info), payload=payload)
 
 
-def filtered_events(room_id: UUID, category: Category, query: str):
+async def request_scope(db: AsyncSession, room_id: UUID, request_id: UUID | None) -> RoleRequest | None:
+    if request_id is None:
+        return None
+    request = await db.get(RoleRequest, request_id)
+    if request is None or request.room_id != room_id:
+        raise HTTPException(status_code=404, detail="Không có yêu cầu này trong ván đang xem")
+    return request
+
+
+def filtered_events(room_id: UUID, category: Category, query: str, request: RoleRequest | None = None):
     statement = select(GameEvent).outerjoin(User, User.id == GameEvent.actor_user_id).where(
         GameEvent.room_id == room_id)
+    if request is not None:
+        # The submitted event predates allocation of RoleRequest.id. Include it
+        # by its immutable FK, and review/withdraw events by the explicit ID.
+        related = [request.event_id, *(UUID(value) for value in request.linked_event_ids)]
+        statement = statement.where(or_(GameEvent.id.in_(related),
+            GameEvent.payload['request']['request_id'].astext == str(request.id)))
     if category != "all":
         statement = statement.where(GameEvent.kind.like(f"{category}.%"))
     if query:
@@ -212,13 +227,14 @@ async def get_transcript(room_id: UUID, response: Response,
                          limit: int = Query(default=50, ge=1, le=100),
                          category: Category = "all",
                          q: str = Query(default="", max_length=120),
+                         request_id: UUID | None = None,
                          user: User = Depends(current_user),
                          db: AsyncSession = request_db) -> TranscriptPage:
     room = await finished_room(db, room_id, user.id)
     response.headers["Cache-Control"] = "private, no-store"
     info = await transcript_info(db, room)
     query = q.strip()
-    base = filtered_events(room_id, category, query)
+    base = filtered_events(room_id, category, query, await request_scope(db, room_id, request_id))
     total = await db.scalar(select(func.count()).select_from(base.order_by(None).subquery()))
     events = (await db.scalars(base.where(GameEvent.sequence > after_sequence)
                                .order_by(GameEvent.sequence).limit(limit + 1))).all()
@@ -238,12 +254,13 @@ def safe_csv(value: str) -> str:
 async def export_transcript(room_id: UUID, format: Literal["json", "csv"],
                             category: Category = "all",
                             q: str = Query(default="", max_length=120),
+                            request_id: UUID | None = None,
                             user: User = Depends(current_user),
                             db: AsyncSession = request_db) -> Response:
     room = await finished_room(db, room_id, user.id)
     info = await transcript_info(db, room)
     markers = await phase_markers(db, room_id)
-    events = (await db.scalars(filtered_events(room_id, category, q.strip())
+    events = (await db.scalars(filtered_events(room_id, category, q.strip(), await request_scope(db, room_id, request_id))
                                .order_by(GameEvent.sequence))).all()
     rows = [entry(event, info, markers).model_dump(mode="json") for event in events]
     headers = {"Cache-Control": "private, no-store",

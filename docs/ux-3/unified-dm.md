@@ -41,10 +41,10 @@ Môi trường: production build React, Chromium, API 8026/preview 4176, Postgre
 | TypeScript + Vite build | Đạt |
 | `npm test --prefix frontend` | Hai file navigation/presentation/emoji/pending ID đạt |
 | API/WS/transcript regression, 10 file liên quan | 19 passed |
-| [Browser DM mới](dm-browser-results.json) | 7 nhóm đạt, không page error |
-| [UX3 lượt 1 chạy lại](browser-results.json) | 17 nhóm đạt |
-| [UX2 chạy lại](../ux-2/browser-results.json) | 14 nhóm đạt |
-| [Migration dữ liệu cũ](migration-results.json) | 5 nhóm đạt; DB tạm riêng tạo/xóa tự động |
+| [Browser DM mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/dm-browser-results.json") | 7 nhóm đạt, không page error |
+| [UX3 lượt 1 chạy lại](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/browser-results.json") | 17 nhóm đạt |
+| [UX2 chạy lại](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json") | 14 nhóm đạt |
+| [Migration dữ liệu cũ](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/migration-results.json") | 5 nhóm đạt; DB tạm riêng tạo/xóa tự động |
 | `git diff --check` | Đạt |
 
 Bốn test mới trong `backend/tests/test_chat_timeline.py` kiểm tra:
@@ -54,7 +54,7 @@ Bốn test mới trong `backend/tests/test_chat_timeline.py` kiểm tra:
 3. Frame WebSocket tạo/sửa/xóa PrivateMessage chỉ đến host/người nhận; frame không chứa nội dung kín, người khác không nhận invalidation đó.
 4. Tiêm lỗi khi ghi delivery sửa tin: rollback revision và vị trí cập nhật; retry cùng ID thành công.
 
-Browser kiểm tra cả menu Sửa/Xóa thật, role bị động mở reply, danh sách DM đúng quyền, trang đầu 30/tải cũ tổng 38, badge chưa đọc, đội cũ, người đã rời và transcript sau trận. [Ảnh host](screenshots/unified-dm-host.png), [ảnh người nhận](screenshots/unified-dm-player.png), [quyền đội mở rộng sau trận](screenshots/unified-dm-postgame.png).
+Browser kiểm tra cả menu Sửa/Xóa thật, role bị động mở reply, danh sách DM đúng quyền, trang đầu 30/tải cũ tổng 38, badge chưa đọc, đội cũ, người đã rời và transcript sau trận. [Ảnh host](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/unified-dm-host.png"), [ảnh người nhận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/unified-dm-player.png"), [quyền đội mở rộng sau trận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/unified-dm-postgame.png").
 
 ## Phần còn lại
 

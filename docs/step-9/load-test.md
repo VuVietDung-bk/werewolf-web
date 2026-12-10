@@ -35,7 +35,7 @@ Script từ chối seed nếu tên DB khác `ma_soi_load`. Có thể dùng `--du
 
 ## Kết quả
 
-Hai lượt 10 phút đều dùng 20 phòng, 500 WebSocket, 25 tin/giây và 50 lệnh ở giữa bài. [Lượt chuẩn 50 lệnh/giây](load-result-local.json) phát 50 yêu cầu trải trong một giây; [lượt dồn đồng thời](load-result-local-simultaneous.json) phát cả 50 ngay cùng thời điểm. Có thêm lượt kiểm tra ngắn 30 giây trước lượt chuẩn (750 tin, p95 lệnh quản trò 77,1 ms), không dùng để kết luận ngưỡng 10 phút.
+Hai lượt 10 phút đều dùng 20 phòng, 500 WebSocket, 25 tin/giây và 50 lệnh ở giữa bài. [Lượt chuẩn 50 lệnh/giây](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/step-9/load-result-local.json") phát 50 yêu cầu trải trong một giây; [lượt dồn đồng thời](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/step-9/load-result-local-simultaneous.json") phát cả 50 ngay cùng thời điểm. Có thêm lượt kiểm tra ngắn 30 giây trước lượt chuẩn (750 tin, p95 lệnh quản trò 77,1 ms), không dùng để kết luận ngưỡng 10 phút.
 
 | Chỉ số | 50 lệnh trong 1 giây | 50 lệnh cùng lúc | Mục tiêu |
 | --- | ---: | ---: | ---: |

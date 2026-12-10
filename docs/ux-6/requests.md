@@ -28,11 +28,11 @@ Không thay API/schema hoặc thêm migration. Giữ head `0034_vote_visibility`
 
 ## Bằng chứng
 
-[12 nhóm browser mới](queue-results.json) chạy Chromium với HTTP/WebSocket thật và PostgreSQL14: quản trò, ba người chơi, người ngoài; desktop và giả lập 320/390 px. Bao gồm đổi A/B và phản hồi đến trễ, drawer tác động người khác người gửi, liên kết không áp lại, lost ACK, rút yêu cầu, phiên quản trò khác chốt, lỗi tải, DM/nháp, quyền và kết thúc khi đang mở popup.
+[12 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/queue-results.json") chạy Chromium với HTTP/WebSocket thật và PostgreSQL14: quản trò, ba người chơi, người ngoài; desktop và giả lập 320/390 px. Bao gồm đổi A/B và phản hồi đến trễ, drawer tác động người khác người gửi, liên kết không áp lại, lost ACK, rút yêu cầu, phiên quản trò khác chốt, lỗi tải, DM/nháp, quyền và kết thúc khi đang mở popup.
 
-Ảnh: [hàng đợi desktop](screenshots/request-queue-desktop.png), [hàng đợi 320 px](screenshots/request-queue-320.png), [hàng đợi 390 px](screenshots/request-queue-390.png), [popup 320 px](screenshots/request-review-320.png), [popup 390 px](screenshots/request-review-390.png).
+Ảnh: [hàng đợi desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/request-queue-desktop.png"), [hàng đợi 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/request-queue-320.png"), [hàng đợi 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/request-queue-390.png"), [popup 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/request-review-320.png"), [popup 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/request-review-390.png").
 
-Hồi quy mới gồm **11 nhóm request/DM + 13 drawer người chơi + 14 shell + 9 Role của tôi + 12 cài đặt/điều hành + 17 Chat + 12 Thông báo**. Cộng 12 nhóm queue là **100 nhóm browser**, không có page error. **3 test backend** tập trung và **8 file test frontend**, TypeScript/Vite build đều đạt. Hai kiểm tra unit mới bao phủ merge lịch sử trả chậm và lọc/tìm kết hợp. Kết quả chi tiết được ghi trong [báo cáo tổng hợp](queue-verification-results.json). Kiểm tra này chưa thay UX6.5–UX6.6, checkpoint G, thử thiết bị thật, đo 500 người của UX mới hoặc pilot.
+Hồi quy mới gồm **11 nhóm request/DM + 13 drawer người chơi + 14 shell + 9 Role của tôi + 12 cài đặt/điều hành + 17 Chat + 12 Thông báo**. Cộng 12 nhóm queue là **100 nhóm browser**, không có page error. **3 test backend** tập trung và **8 file test frontend**, TypeScript/Vite build đều đạt. Hai kiểm tra unit mới bao phủ merge lịch sử trả chậm và lọc/tìm kết hợp. Kết quả chi tiết được ghi trong [báo cáo tổng hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/queue-verification-results.json"). Kiểm tra này chưa thay UX6.5–UX6.6, checkpoint G, thử thiết bị thật, đo 500 người của UX mới hoặc pilot.
 
 Chạy lại với DB tạm `ma_soi_ux2` trên localhost:55432 đã migrate tới head:
 

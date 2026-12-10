@@ -4,7 +4,7 @@ Ngày 2026-11-19. Đây là kiểm tra prototype HTML offline và tài liệu; *
 
 ## Kết quả
 
-Đã chạy `check_wireframes.py` bằng Playwright/Chromium trên file local. Script chặn HTTP/HTTPS, không đăng nhập hoặc gọi API/DB trò chơi. Kết quả: **12 nhóm kiểm tra đạt, không có lỗi JavaScript của trang**. Kết quả có cấu trúc: [browser-results.json](browser-results.json).
+Đã chạy `check_wireframes.py` bằng Playwright/Chromium trên file local. Script chặn HTTP/HTTPS, không đăng nhập hoặc gọi API/DB trò chơi. Kết quả: **12 nhóm kiểm tra đạt, không có lỗi JavaScript của trang**. Kết quả có cấu trúc: [browser-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/browser-results.json").
 
 | Nhóm | Kết quả quan sát |
 | --- | --- |
@@ -26,11 +26,11 @@ Các số đo layout được ghi trong JSON. Các nhóm layout là bốn ca ri�
 
 | Nội dung | Ảnh |
 | --- | --- |
-| Chat | [Desktop](screenshots/chat-1440.png) · [Laptop](screenshots/chat-1024.png) · [390px](screenshots/chat-390.png) · [320px](screenshots/chat-320.png) |
-| Role | [Sửa role desktop](screenshots/role-editor-1440.png) · [Sửa role mobile](screenshots/role-editor-390.png) · [Chọn 1 trong 3](screenshots/role-draft-1440.png) |
-| Quản lý | [Bảng người chơi](screenshots/management-1440.png) · [Drawer desktop](screenshots/player-drawer-1440.png) · [Drawer mobile](screenshots/player-drawer-390.png) · [Xử lý request](screenshots/request-drawer-1440.png) |
-| Hai kênh đặc biệt | [Thông báo](screenshots/announcement-1440.png) · [Vote công khai](screenshots/vote-public-1440.png) · [Vote bí mật](screenshots/vote-secret-1440.png) |
-| Trạng thái phụ | [Loading](screenshots/chat-loading-1440.png) · [Rỗng](screenshots/chat-empty-1440.png) · [Offline](screenshots/chat-offline-1440.png) · [Kết thúc](screenshots/finished-1440.png) |
+| Chat | [Desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-1440.png") · [Laptop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-1024.png") · [390px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-390.png") · [320px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-320.png") |
+| Role | [Sửa role desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/role-editor-1440.png") · [Sửa role mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/role-editor-390.png") · [Chọn 1 trong 3](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/role-draft-1440.png") |
+| Quản lý | [Bảng người chơi](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/management-1440.png") · [Drawer desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/player-drawer-1440.png") · [Drawer mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/player-drawer-390.png") · [Xử lý request](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/request-drawer-1440.png") |
+| Hai kênh đặc biệt | [Thông báo](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/announcement-1440.png") · [Vote công khai](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/vote-public-1440.png") · [Vote bí mật](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/vote-secret-1440.png") |
+| Trạng thái phụ | [Loading](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-loading-1440.png") · [Rỗng](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-empty-1440.png") · [Offline](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/chat-offline-1440.png") · [Kết thúc](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-1/screenshots/finished-1440.png") |
 
 ## Giới hạn cần giữ khi triển khai
 

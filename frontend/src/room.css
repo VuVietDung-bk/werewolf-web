@@ -7,7 +7,7 @@ body.in-room { overflow: hidden; }
 .room-layout input, .room-layout textarea, .room-layout select { max-width: 100%; min-width: 0; }
 .room-topbar { height: 52px; flex: none; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #202225; padding: 4px 12px; }
 .room-name-menu { display: flex; align-items: center; gap: 8px; width: 208px; flex: none; min-width: 0; text-align: left; }
-.room-name-menu > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-name-menu > .room-label { min-width:0; flex:1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .room-topbar nav { flex: 1; display: flex; gap: 4px; min-width: 0; }
 .room-topbar nav button { flex: 1; }
 .room-topbar nav button.active { background: #5865f2; color: white; }
@@ -116,3 +116,35 @@ body.in-room { overflow: hidden; }
 .room-role-turn-dot { color: #f4bf75; font-size: .75rem; }
 .room-role-turn-banner { display: flex; flex: none; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #41434a; background: #3a3c50; font-size: .9rem; }
 .room-role-turn-banner button { padding: 5px 10px; }
+
+/* Keep the room's name visible above navigation on compact screens. */
+@media(max-width:759px) {
+  .room-topbar { height:auto; min-height:96px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; }
+  .room-name-menu { grid-column:1; width:100%; padding:7px; height:40px; }
+  .room-name-menu > .room-label { display:block; }
+  .room-name-menu > span:last-child { display:block; flex:none; }
+  .room-topbar nav { grid-column:1 / -1; grid-row:2; width:100%; }
+  .room-phase { display:none; }
+  .room-live-state { grid-column:2; grid-row:1; }
+  .room-quick-controls { grid-column:1 / -1; grid-row:3; }
+}
+.room-menu-dialog #room-drawer-title { overflow-wrap:anywhere; }
+
+.room-layout a, .room-layout a:visited { color:#bdc5ff; text-decoration:underline; text-underline-offset:3px; }
+.room-layout a:hover { color:#e0e4ff; }
+.room-layout a:focus-visible { outline:2px solid #9aa5ff; outline-offset:3px; }
+.transcript-action-group { list-style:none; border-bottom:1px solid #41434a; padding:12px 0; }
+.transcript-action-group > details > summary { cursor:pointer; color:#f2f3f5; }
+.transcript-action-group > details > summary > span { display:block; color:#b5bac1; white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; }
+.transcript-action-group ol { list-style:none; margin:10px 0 0; padding:0; }
+.transcript-request-scope { margin:8px 0; color:#b5bac1; font-size:13px; }
+
+.room-connection-notice { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; background:#464037; color:#f4dfbb; font-size:12px; flex:none; }
+.room-connection-notice span { min-width:0; overflow-wrap:anywhere; }
+.room-connection-notice button { flex:none; }
+
+.shell-room > .confirmation-dialog { background:#313338; color:#f2f3f5; border-color:#5c6069; }
+.shell-room > .confirmation-dialog button { background:#5865f2; color:white; border-color:transparent; }
+.shell-room > .confirmation-dialog .button-secondary { background:#383a40; color:#f2f3f5; }
+.shell-room > .confirmation-dialog :is(input,textarea,select) { background:#1e1f22; color:#f2f3f5; border-color:#5c6069; }
+.shell-room > .confirmation-dialog :focus-visible { outline:2px solid #9aa5ff; outline-offset:3px; }

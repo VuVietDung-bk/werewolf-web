@@ -17,3 +17,4 @@ dist/
 .env.local
 .env.staging
 /.local/checkpoint-history/
+/.local/ux-evidence/

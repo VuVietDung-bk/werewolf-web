@@ -1,127 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { api, type Room, type TranscriptEvent, type TranscriptInfo, type TranscriptPage } from '../api'
+import { api, type Room, type TranscriptEvent, type TranscriptPage } from '../api'
+import { eventTitle, summary, groupEvents } from '../transcriptPresentation'
 import { NoticeGlyph } from './StoryGlyph'
 
 const categories = [
-  ['all', 'Tất cả'], ['roles', 'Chọn và phát role'], ['role', 'Role và yêu cầu'],
+  ['all', 'Tất cả'], ['role_set', 'Bộ role'], ['roles', 'Chọn và phát role'], ['role', 'Role và yêu cầu'],
   ['chat', 'Chat'], ['vote', 'Vote'], ['player', 'Người chơi và ghi chú'],
   ['event', 'Thông báo và đính chính'], ['content', 'Sửa và xóa'],
   ['game', 'Diễn biến trận'], ['member', 'Thành viên'], ['room', 'Phòng'],
 ] as const
 type Category = typeof categories[number][0]
-
-const labels: Record<string, string> = {
-  'room.created': 'Tạo phòng', 'room.settings_updated': 'Đổi cài đặt phòng',
-  'room.cancelled': 'Đóng sảnh', 'member.joined': 'Vào phòng',
-  'member.left': 'Rời phòng', 'member.kicked': 'Quản trò loại người chơi',
-  'member.reconsented': 'Xác nhận quy định công bố',
-  'chat.policy_changed': 'Đổi quyền chat', 'chat.mute_changed': 'Đổi quyền gửi chat cá nhân',
-
-  'roles.draft_started': 'Bắt đầu chọn role', 'roles.draft_offered': 'Đưa ra các role',
-  'roles.draft_chosen': 'Chốt role', 'roles.draft_completed': 'Hoàn tất chọn role',
-  'roles.distributed': 'Phát role ngẫu nhiên', 'role.request_submitted': 'Gửi yêu cầu role',
-  'role.request_reviewed': 'Phản hồi yêu cầu role', 'role.request_withdrawn': 'Rút yêu cầu role',
-  'chat.sent': 'Tin nhắn', 'chat.revised': 'Sửa hoặc xóa tin nhắn',
-  'chat.reaction_decided': 'Thao tác reaction', 'chat.reaction_changed': 'Thêm hoặc gỡ reaction',
-  'vote.ballot_published': 'Phiếu công khai',
-  'vote.opened': 'Mở vote', 'vote.ballot_submitted': 'Bỏ hoặc đổi phiếu',
-  'vote.closed': 'Đóng vote', 'vote.decided': 'Quản trò chốt vote',
-  'vote.publication_decided': 'Chọn cách công bố vote', 'vote.result_announced': 'Công bố vote',
-  'player.kill': 'Đánh dấu chết', 'player.revive': 'Hồi sinh',
-  'player.note': 'Ghi chú quản trò', 'player.add_effect': 'Thêm hiệu ứng',
-  'player.remove_effect': 'Gỡ hiệu ứng', 'player.change_role': 'Đổi role',
-  'player.change_faction': 'Đổi phe', 'player.change_team': 'Đổi đội chat',
-  'player.publication_disposition_decided': 'Giữ hoặc bỏ thông báo',
-  'player.announcement_decided': 'Chốt thông báo trạng thái',
-  'player.announcement_scheduled': 'Hẹn công bố trạng thái',
-  'player.death_announced': 'Công bố người chết',
-  'player.revival_announced': 'Công bố hồi sinh',
-  'player.private_message_sent': 'Tin riêng quản trò',
-  'player.public_status_changed': 'Cập nhật trạng thái công khai',
-  'event.announcement_message_decided': 'Gửi hoặc hẹn tin thông báo',
-  'event.scheduled_announcement_edited': 'Sửa lịch thông báo',
-  'event.custom_announcement': 'Thông báo công khai',
-  'event.announcement_scheduled': 'Hẹn thông báo công khai',
-  'event.scheduled_announcement_released': 'Đăng thông báo đã hẹn',
-  'event.scheduled_announcement_cancelled': 'Hủy thông báo đã hẹn',
-  'event.correction_decided': 'Đính chính quyết định',
-  'event.public_correction': 'Công bố đính chính',
-  'content.revision_decided': 'Sửa hoặc xóa nội dung',
-  'content.note_revision_decided': 'Sửa hoặc xóa ghi chú',
-  'game.started': 'Bắt đầu trận', 'game.phase_advanced': 'Chuyển pha',
-  'game.finished': 'Kết thúc trận', 'game.paused': 'Tạm dừng trận',
-  'game.resumed': 'Tiếp tục trận',
-  'room.next_game_opened': 'Mở ván mới',
-}
-
-function object(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
-}
-
-function named(value: unknown, map: Record<string, string>): string {
-  if (typeof value !== 'string') return ''
-  return map[value] ?? value
-}
-
-function summary(item: TranscriptEvent, info: TranscriptInfo): string {
-  const payload = item.payload
-  const request = object(payload.request)
-  if (item.kind === 'roles.draft_started') {
-    const order = Array.isArray(payload.turn_order) ? payload.turn_order.map((id) => named(id, info.members)) : []
-    const first = Array.isArray(payload.first_offers) ? payload.first_offers.map((id) => named(id, info.roles)) : []
-    return `Thứ tự chọn: ${order.join(' → ') || 'xem dữ liệu gốc'}${first.length ? ` · Lượt đầu: ${first.join(' / ')}` : ''}`
-  }
-  if (item.kind === 'roles.draft_offered') {
-    const offers = Array.isArray(payload.offers) ? payload.offers.map((id) => named(id, info.roles)) : []
-    return `${named(payload.user_id, info.members)} · ${offers.join(' / ')}`
-  }
-  if (item.kind === 'roles.draft_chosen') {
-    const mode: Record<string, string> = { self: 'tự chọn', self_random: 'tự lấy ngẫu nhiên', host_random: 'quản trò chọn ngẫu nhiên' }
-    const offered = Array.isArray(payload.offers) ? payload.offers.map((id) => named(id, info.roles)).join(' / ') : ''
-    return `${named(payload.user_id, info.members)} → ${named(payload.chosen_role_id, info.roles)} · ${mode[String(payload.choice_mode)] ?? String(payload.choice_mode)}${offered ? ` · Đã mời: ${offered}` : ''}`
-  }
-  if (item.kind === 'roles.distributed') {
-    const assignments = Array.isArray(payload.assignments) ? payload.assignments.map((value) => {
-      const assignment = object(value)
-      return `${named(assignment.user_id, info.members)}: ${named(assignment.role_id, info.roles)}`
-    }) : []
-    return `Phát ngẫu nhiên · ${assignments.join(' · ')}`
-  }
-  if (item.kind === 'chat.sent') {
-    const channel: Record<string, string> = { common: 'Chat chung', team: 'Chat đội', host: 'Chat quản trò' }
-    const recipient = payload.channel === 'host' ? ` với ${named(payload.participant_user_id, info.members)}` : ''
-    return `${channel[String(payload.channel)] ?? String(payload.channel)}${recipient}: ${String(request.text ?? '')}`
-  }
-  if(item.kind==='chat.reaction_decided'||item.kind==='chat.reaction_changed'){
-    const data=item.kind==='chat.reaction_decided'?request:payload
-    return `${data.present?'Thêm':'Gỡ'} ${String(data.emoji??'')}${payload.changed===false?' · không đổi trạng thái':''}`
-  }
-  if (item.kind === 'vote.opened') return `Ngày ${payload.day_number ?? 0} · ${payload.visibility === 'public' ? 'Công khai' : 'Bí mật'}`
-  if (item.kind === 'vote.ballot_submitted') {
-    const choice = request.choice === 'target' ? named(request.target_user_id, info.members)
-      : request.choice === 'skip' ? 'bỏ qua' : 'rút phiếu'
-    return `Phiếu của ${item.actor_name ?? 'người chơi'}: ${choice}`
-  }
-  if (item.kind === 'vote.decided') {
-    const tally = Array.isArray(payload.tally) ? payload.tally.map((value) => {
-      const counted = object(value)
-      return `${named(counted.target_user_id, info.members)} ${counted.count ?? 0}`
-    }) : []
-    return `${String(request.decision_text ?? '')} · Phiếu: ${tally.join(', ') || 'không có'} · Bỏ qua ${payload.skip_count ?? 0} · Chưa gửi ${payload.not_submitted_count ?? 0}`
-  }
-  if (item.kind === 'player.publication_disposition_decided') {
-    return `${item.subject_name ?? 'Người chơi'}: ${payload.new_disposition === 'held' ? 'giữ thông báo' : 'bỏ thông báo'}`
-  }
-  if (item.kind === 'game.phase_advanced' || item.kind === 'game.started') {
-    return `${item.phase_type === 'night' ? 'Đêm' : 'Ngày'} ${item.round_number ?? 0}`
-  }
-  const text = request.text ?? payload.text ?? payload.new_text ?? request.decision_text
-    ?? request.reply_text ?? payload.reply_text ?? request.corrected_text
-  if (typeof text === 'string' && text) return text
-  if (item.subject_name) return item.subject_name
-  if (item.kind === 'game.finished') return `${payload.result_label ?? info.result_label ?? ''}`
-  return ''
-}
 
 function glyphKind(item: TranscriptEvent): Parameters<typeof NoticeGlyph>[0]['kind'] {
   if (item.kind.includes('correction') || item.kind.startsWith('content.') || item.kind === 'chat.revised') return 'correction'
@@ -139,7 +27,7 @@ function phase(item: TranscriptEvent): string {
   return 'Trước trận'
 }
 
-export default function TranscriptPanel({ room }: { room: Room }) {
+export default function TranscriptPanel({ room, requestId }: { room: Room; requestId?: string }) {
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<Category>('all')
@@ -152,6 +40,7 @@ export default function TranscriptPanel({ room }: { room: Room }) {
   const [reload,setReload]=useState(0)
   const generation=useRef(0),pageFlight=useRef(false),moreController=useRef<AbortController|null>(null),list=useRef<HTMLOListElement>(null)
   const params = new URLSearchParams({ category, q: query })
+  if(requestId)params.set('request_id',requestId)
   useEffect(() => {
     const token=++generation.current,controller=new AbortController()
     moreController.current?.abort();pageFlight.current=false
@@ -170,7 +59,7 @@ export default function TranscriptPanel({ room }: { room: Room }) {
       .catch((reason: unknown) => { if (generation.current===token&&!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký.') })
       .finally(() => { if (generation.current===token) setLoading(false) })
     return()=>{controller.abort();moreController.current?.abort();if(generation.current===token)generation.current++}
-  }, [room.id, room.version, category, query,reload])
+  }, [room.id, room.version, category, query,reload,requestId])
 
   async function more() {
     if (cursor === null || loading || pageFlight.current) return
@@ -198,6 +87,7 @@ export default function TranscriptPanel({ room }: { room: Room }) {
   }
 
   const exportParams = new URLSearchParams({ category, q: query })
+  if(requestId)exportParams.set('request_id',requestId)
   const endedAt = data?.info.ended_at ?? room.ended_at
   const deleteAt = endedAt ? new Date(new Date(endedAt).getTime() + 90 * 24 * 60 * 60 * 1000) : null
   return <section className="transcript-screen" aria-labelledby="transcript-title">
@@ -210,6 +100,7 @@ export default function TranscriptPanel({ room }: { room: Room }) {
     <p className="transcript-limitation">{data?.info.limitation ?? 'Nhật ký ghi nhận thao tác trên web; không tự chứng minh quản trò xét luật đúng hoặc ghi nhận hành động ngoài web.'}</p>
     {deleteAt && <p className="transcript-limitation">Phòng và nhật ký trên web đủ hạn xóa từ {deleteAt.toLocaleString('vi-VN')} (90 ngày sau khi kết thúc ván). Bản sao DB được giữ tối đa 7 ngày từ lúc sao lưu. Hãy tải JSON hoặc CSV trước thời điểm này.</p>}
     </details>
+    {requestId&&<p className="transcript-request-scope">Đang xem lịch sử của yêu cầu đã chọn, gồm lần gửi, phản hồi, rút và thao tác liên kết. <button type="button" onClick={()=>window.history.back()}>Quay lại</button> <a href="#management/history">Xem toàn bộ nhật ký</a></p>}
     <form className="transcript-filters" onSubmit={submit}>
       <label>Loại sự kiện
         <select aria-label="Loại sự kiện" value={category} onChange={(event) => setCategory(event.target.value as Category)}>
@@ -231,12 +122,12 @@ export default function TranscriptPanel({ room }: { room: Room }) {
     {error && <p role="alert" className="form-message">{error} <button type="button" onClick={()=>setReload(value=>value+1)}>Tải lại nhật ký</button></p>}
     {data && events.length === 0 && <p>Không tìm thấy sự kiện phù hợp.</p>}
     {data && <ol ref={list} className="transcript-list" aria-label="Sự kiện trong nhật ký">
-      {events.map((item) => <li key={item.id} id={`event-${item.id}`} className={`transcript-item ${item.phase_type === 'day' ? 'is-day' : item.phase_type === 'night' ? 'is-night' : ''}`}>
+      {groupEvents(events).map(group=>{const render=(item:TranscriptEvent)=><li key={item.id} id={`event-${item.id}`} className={`transcript-item ${item.phase_type === 'day' ? 'is-day' : item.phase_type === 'night' ? 'is-night' : ''}`}>
         <div className="transcript-icon"><NoticeGlyph kind={glyphKind(item)} size={26} /></div>
         <article>
           <header><span className="transcript-phase">{phase(item)}</span><span>#{item.sequence}</span>
             <time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('vi-VN')}</time></header>
-          <h3>{labels[item.kind] ?? item.kind}</h3>
+          <h3>{eventTitle(item)}</h3>
           <p className="transcript-meta">{item.actor_name ?? 'Hệ thống'}{item.subject_name ? ` · ${item.subject_name}` : ''} · {item.visibility === 'room' ? 'Công khai trong phòng' : 'Kín trong trận'}</p>
           {summary(item, data.info) && <p className="transcript-summary">{summary(item, data.info)}</p>}
           {item.reason && <p className="transcript-reason"><strong>Lý do:</strong> {item.reason}</p>}
@@ -251,7 +142,7 @@ export default function TranscriptPanel({ room }: { room: Room }) {
             <pre>{JSON.stringify(item.payload, null, 2)}</pre>
           </details>
         </article>
-      </li>)}
+      </li>;return group.length===1?render(group[0]):<li key={`group-${group[0].id}`} className="transcript-action-group"><details><summary><strong>{eventTitle(group[0])}</strong> · {group.length} sự kiện cùng thao tác<span>{summary(group[0],data.info)}</span></summary><ol>{group.map(render)}</ol></details></li>})}
     </ol>}
     {cursor !== null && <button className="button-secondary transcript-more" type="button" disabled={loading} onClick={() => void more()}>{loading ? 'Đang tải…' : 'Tải thêm sự kiện'}</button>}
   </section>

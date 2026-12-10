@@ -53,10 +53,10 @@ Một reset chung có nghĩa cập nhật mọi kênh đang mở, ngay cả khi 
 | --- | --- |
 | Toàn bộ backend | **70 test đạt**, gồm 7 ca WebSocket v2 |
 | Frontend | **4 file test đạt**, gồm 8 ca transport mới |
-| [Chromium realtime mới](realtime-browser-results.json) | **11 nhóm đạt**, không có page error |
-| [Hồi quy registry/cursor](cursor-browser-results.json) | **15 nhóm đạt** |
-| [Hồi quy chat UX3](browser-results.json) | **17 nhóm đạt** |
-| [Hồi quy khung UX2](../ux-2/browser-results.json) | **14 nhóm đạt**, gồm desktop/mobile 320–1440 px |
+| [Chromium realtime mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/realtime-browser-results.json") | **11 nhóm đạt**, không có page error |
+| [Hồi quy registry/cursor](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/cursor-browser-results.json") | **15 nhóm đạt** |
+| [Hồi quy chat UX3](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/browser-results.json") | **17 nhóm đạt** |
+| [Hồi quy khung UX2](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json") | **14 nhóm đạt**, gồm desktop/mobile 320–1440 px |
 | Build và schema | TypeScript/Vite đạt; Alembic check không có thay đổi mới |
 
 Restart API và frontend sau khi cập nhật. Nếu chưa nâng từ lượt 5, dừng các writer và chạy migration tới `0030_room_deliveries` theo [hướng dẫn](recipient-delivery.md#migration-và-triển-khai). Key ring vẫn dùng `CHAT_CURSOR_KEYS`/`CHAT_CURSOR_ACTIVE_KEY`; local một worker có thể dùng khóa tạm. Không cần Redis để chạy bộ kiểm thử này; đường polling PostgreSQL đã được dùng trong browser.
@@ -75,7 +75,7 @@ npm test --prefix frontend
 npm run build --prefix frontend
 ```
 
-Browser chạy `scripts/check_ux3_realtime.py`, `scripts/check_ux3_channels.py --opaque`, `scripts/check_ux3.py` và `scripts/check_ux2.py`, với API local 8026/frontend preview 4176 và DB thử nghiệm `ma_soi_ux2` ở localhost:55432. Các script chỉ dọn dữ liệu do chúng tạo. Artifact mới: [realtime-browser-results.json](realtime-browser-results.json).
+Browser chạy `scripts/check_ux3_realtime.py`, `scripts/check_ux3_channels.py --opaque`, `scripts/check_ux3.py` và `scripts/check_ux2.py`, với API local 8026/frontend preview 4176 và DB thử nghiệm `ma_soi_ux2` ở localhost:55432. Các script chỉ dọn dữ liệu do chúng tạo. Artifact mới: [realtime-browser-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/realtime-browser-results.json").
 
 ## Còn lại
 

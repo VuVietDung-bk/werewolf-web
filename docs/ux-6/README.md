@@ -2,7 +2,7 @@
 
 Đã hoàn thành **UX6.1–UX6.6**: [điều hướng/cài đặt/điều khiển trận](navigation-settings.md), bảng/drawer người chơi bên dưới, [hàng đợi yêu cầu](requests.md) và [góc nhìn người chơi/vòng đời sau trận](lifecycle.md). Quản lý có tác vụ phù hợp theo quyền; lịch sử, export và ván kế tiếp nằm trong ba tab hiện có.
 
-Bằng chứng đợt cuối ở [lifecycle-verification-results.json](lifecycle-verification-results.json). Các số liệu bên dưới ghi riêng đợt UX6.2; checkpoint G, thiết bị thật, đo 500 người của toàn bộ UX mới và pilot vẫn mở.
+Bằng chứng đợt cuối ở [lifecycle-verification-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/lifecycle-verification-results.json"). Các số liệu bên dưới ghi riêng đợt UX6.2; checkpoint G, thiết bị thật, đo 500 người của toàn bộ UX mới và pilot vẫn mở.
 
 ## Thay đổi
 
@@ -20,7 +20,7 @@ Không thêm API, schema hoặc migration. Art dùng lại icon role, trạng th
 
 ## Kiểm chứng
 
-[13 nhóm browser mới](players-results.json) chạy PostgreSQL14 + HTTP/WebSocket thật, 30 người chơi, host và outsider:
+[13 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/players-results.json") chạy PostgreSQL14 + HTTP/WebSocket thật, 30 người chơi, host và outsider:
 
 | Phạm vi | Kết quả |
 | --- | --- |
@@ -37,11 +37,11 @@ Không thêm API, schema hoặc migration. Art dùng lại icon role, trạng th
 | Kick mở một xác nhận đúng người; hủy giữ ghế | Đạt |
 | Sau trận chỉ đọc; quay về Chat dừng polling bảng kín | Đạt |
 
-Một số dòng gom các nhóm gần nhau; JSON có đúng 13 nhóm. Hồi quy chạy mới thêm **14 shell + 11 request + 9 Role của tôi + 12 Thông báo**, tổng **59 nhóm browser**, không có page error. Xem [kết quả tổng hợp](verification-results.json).
+Một số dòng gom các nhóm gần nhau; JSON có đúng 13 nhóm. Hồi quy chạy mới thêm **14 shell + 11 request + 9 Role của tôi + 12 Thông báo**, tổng **59 nhóm browser**, không có page error. Xem [kết quả tổng hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/verification-results.json").
 
 **9 test backend** về game flow, role/DM, revisions, thông báo/lịch, kick và lý do tùy chọn; **7 file test frontend**, TypeScript/Vite build đạt. Đây là kiểm tra tập trung cho UX6.2; không thay nghiệm thu G, thử thiết bị thật hoặc tải 500 người của UX mới. Báo cáo/screenshot gốc UX2–UX3 và UX5 được giữ nguyên, bản hồi quy lần này nằm trong thư mục UX6.
 
-Ảnh: [drawer từ Chat desktop](screenshots/player-drawer-chat-desktop.png), [bảng desktop](screenshots/player-board-desktop.png), [bảng 320 px](screenshots/player-board-320.png), [drawer 320 px](screenshots/player-drawer-320.png), [drawer 390 px](screenshots/player-drawer-390.png).
+Ảnh: [drawer từ Chat desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/player-drawer-chat-desktop.png"), [bảng desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/player-board-desktop.png"), [bảng 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/player-board-320.png"), [drawer 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/player-drawer-320.png"), [drawer 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/player-drawer-390.png").
 
 Chạy lại với DB tạm `ma_soi_ux2` tại localhost:55432 đã migrate tới head:
 
@@ -58,4 +58,4 @@ npm test --prefix frontend
 npm run build --prefix frontend
 ```
 
-[G.1, G.3 và G.4 đã đạt](../checkpoint-g/README.md); tiếp tục G.2, G.5–G.6 trước pilot. [UX6.5–UX6.6 đã hoàn tất](lifecycle.md). [Bằng chứng UX6.3](queue-verification-results.json) ghi đợt kiểm tra hàng đợi và hồi quy mới. Kết quả 59 nhóm phía trên ghi nhận riêng đợt UX6.2; [đợt UX6.1/UX6.4](tools-verification-results.json) có bằng chứng hồi quy mới.
+[G.1, G.3 và G.4 đã đạt](../checkpoint-g/README.md); tiếp tục G.2, G.5–G.6 trước pilot. [UX6.5–UX6.6 đã hoàn tất](lifecycle.md). [Bằng chứng UX6.3](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/queue-verification-results.json") ghi đợt kiểm tra hàng đợi và hồi quy mới. Kết quả 59 nhóm phía trên ghi nhận riêng đợt UX6.2; [đợt UX6.1/UX6.4](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/tools-verification-results.json") có bằng chứng hồi quy mới.

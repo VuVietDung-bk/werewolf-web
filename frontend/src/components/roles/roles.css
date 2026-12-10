@@ -61,3 +61,8 @@
   .role-library-actions button { font-size: .8rem; padding: 7px; }
   .role-detail-body { padding: 16px; }
 }
+
+.role-icon-section > summary { display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px 0; list-style:disclosure-closed; }
+.role-icon-section[open] > summary { list-style:disclosure-open; }
+.role-icon-section > summary::before { content:"▸"; }
+.role-icon-section[open] > summary::before { content:"▾"; }

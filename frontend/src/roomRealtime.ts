@@ -3,7 +3,7 @@ import { ApiError } from './api'
 export type Delivery = { id:string;scopes:string[];channel_ids:string[] }
 export type SyncPage = { deliveries:Delivery[];next_cursor:string;has_more:boolean }
 export type RoomSignal = { scopes:string[];channelIds:string[];resync:boolean }
-export type ConnectionState = 'connecting'|'live'|'fallback'
+export type ConnectionState = 'connecting'|'live'|'fallback'|'offline'
 type Socket = Pick<WebSocket,'onmessage'|'onclose'|'onerror'|'close'>
 type Options = {
   fetchPage:(cursor:string|null,signal:AbortSignal)=>Promise<SyncPage>
@@ -32,10 +32,21 @@ export class RoomRealtimeClient {
   private channels=new Set<string>()
   private reset=false
   private allChannels=false
+  private online=true
   constructor(private options:Options){this.cursor=options.initialCursor}
   start(){
     this.active=true;this.connect()
     this.timer=setInterval(()=>{if(!this.live)void this.poll()},5000)
+  }
+  setOnline(online:boolean){
+    if(this.online===online)return
+    this.online=online
+    if(!this.active)return
+    if(online){this.connect();void this.poll();return}
+    this.generation++;this.request?.abort();this.request=null
+    const socket=this.socket;this.socket=null;this.live=false;socket?.close()
+    if(this.reconnect)clearTimeout(this.reconnect)
+    this.reconnect=null;this.options.state('offline')
   }
   stop(){
     this.active=false;this.generation++;this.request?.abort();this.request=null
@@ -79,11 +90,11 @@ export class RoomRealtimeClient {
     this.schedule();void this.poll()
   }
   private schedule(){
-    if(!this.active||this.reconnect)return
+    if(!this.active||!this.online||this.reconnect)return
     this.reconnect=setTimeout(()=>{this.reconnect=null;this.connect()},Math.min(10000,500*2**Math.min(this.attempts++,5)))
   }
   private connect(){
-    if(!this.active)return
+    if(!this.active||!this.online)return
     this.options.state('connecting')
     let socket:Socket
     try{socket=this.options.connect(this.cursor)}catch{this.options.state('fallback');void this.poll();this.schedule();return}
@@ -112,7 +123,7 @@ export class RoomRealtimeClient {
     socket.onerror=()=>{if(this.active&&this.socket===socket){this.live=false;this.options.state('fallback');void this.poll()}}
   }
   async poll(){
-    if(!this.active||this.request)return
+    if(!this.active||!this.online||this.request)return
     const request=new AbortController();this.request=request
     const generation=this.generation
     try{

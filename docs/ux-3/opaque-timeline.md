@@ -48,9 +48,9 @@ API ghi route template và tắt access log Uvicorn theo cấu hình hiện có.
 | API/cursor và hồi quy chat, quyền, live, transcript | 29 test đạt |
 | Frontend: merge/presentation/navigation | 3 file test đạt |
 | Build production | TypeScript + Vite đạt |
-| [Chromium, API thật và PostgreSQL riêng](cursor-browser-results.json) | 15 nhóm đạt, không có page error |
-| [Hồi quy UX3 lượt 1](browser-results.json) | 17 nhóm đạt |
-| [Hồi quy UX2](../ux-2/browser-results.json) | 14 nhóm đạt |
+| [Chromium, API thật và PostgreSQL riêng](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/cursor-browser-results.json") | 15 nhóm đạt, không có page error |
+| [Hồi quy UX3 lượt 1](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/browser-results.json") | 17 nhóm đạt |
+| [Hồi quy UX2](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json") | 14 nhóm đạt |
 
 Các ca mới gồm: token bị sửa/sai tài khoản/phòng/kênh/mục đích; hết hạn/xoay khóa/cấu hình fail closed; sự kiện kín khác không làm đổi changes token; phân trang DM xen hai nguồn; tin mới bị sửa/xóa trong khi phân trang changes; rollback DB; đổi đội/kick/sau trận; lệnh sửa chờ kết thúc trận; token lỗi phục hồi nháp; phản hồi lịch sử cũ đến sau sửa tin chưa tải.
 

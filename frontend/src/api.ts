@@ -356,18 +356,32 @@ export class ApiError extends Error {
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const headers = new Headers(options?.headers)
   if (typeof options?.body === 'string' && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
-  const response = await fetch(path, {
-    ...options,
-    headers,
-  })
-  if (!response.ok) {
-    const body = await response.json().catch(() => null) as { detail?: unknown } | null
-    const info=body?.detail
-    const detail=typeof info==='string'?info:info&&typeof info==='object'&&'message' in info&&typeof info.message==='string'?info.message:'Yêu cầu không thực hiện được.'
-    const code=info&&typeof info==='object'&&'code' in info&&typeof info.code==='string'?info.code:undefined
-    throw new ApiError(detail,response.status,code)
+  const controller=new AbortController(),abort=()=>controller.abort()
+  const timeoutMs=options?.body instanceof Blob?60000:15000
+  let timedOut=false
+  if(options?.signal?.aborted)abort()
+  else options?.signal?.addEventListener('abort',abort,{once:true})
+  const timer=window.setTimeout(()=>{timedOut=true;controller.abort()},timeoutMs)
+  try {
+    const response=await fetch(path,{...options,headers,signal:controller.signal})
+    if (!response.ok) {
+      const body = await response.json().catch(() => null) as { detail?: unknown } | null
+      const info=body?.detail
+      const detail=typeof info==='string'?info:info&&typeof info==='object'&&'message' in info&&typeof info.message==='string'?info.message:'Yêu cầu không thực hiện được.'
+      const code=info&&typeof info==='object'&&'code' in info&&typeof info.code==='string'?info.code:undefined
+      throw new ApiError(detail,response.status,code)
+    }
+    return response.status===204?undefined as T:await response.json() as T
+  } catch(cause) {
+    if(options?.signal?.aborted)throw cause
+    if(timedOut)throw new Error(['GET','HEAD'].includes((options?.method??'GET').toUpperCase())
+      ? `Chưa tải được dữ liệu sau ${timeoutMs/1000} giây. Thông tin đã nhập vẫn được giữ; hãy thử lại.`
+      : `Chưa nhận được xác nhận trong ${timeoutMs/1000} giây. Thao tác có thể đã được ghi; kiểm tra lại trạng thái trước khi thử lại.`)
+    if(cause instanceof ApiError)throw cause
+    throw new Error('Không kết nối được. Kiểm tra mạng rồi thử lại; thông tin đã nhập vẫn được giữ.')
+  } finally {
+    window.clearTimeout(timer);options?.signal?.removeEventListener('abort',abort)
   }
-  return response.status === 204 ? undefined as T : await response.json() as T
 }
 
 export function jsonBody(value: unknown): string {

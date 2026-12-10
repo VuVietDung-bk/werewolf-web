@@ -18,7 +18,7 @@ Không thêm API, schema hay migration. Mọi kiểm tra quyền gửi vẫn ở
 
 ## Kiểm chứng
 
-[9 nhóm browser mới](player-role-results.json) kiểm tra một ván draft → Ngày 0 → đêm → đổi role → kết thúc, với quản trò, ba người chơi và người ngoài phòng trên PostgreSQL14/HTTP/WebSocket thật:
+[9 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/player-role-results.json") kiểm tra một ván draft → Ngày 0 → đêm → đổi role → kết thúc, với quản trò, ba người chơi và người ngoài phòng trên PostgreSQL14/HTTP/WebSocket thật:
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -32,11 +32,11 @@ Không thêm API, schema hay migration. Mọi kiểm tra quyền gửi vẫn ở
 | Mất ACK rồi reload gửi lại cùng ID, không sinh thêm yêu cầu | Đạt |
 | Đổi role khi form giữ quyền cũ vẫn nhận 403; nội dung còn nguyên, thẻ cập nhật; sau trận khóa gửi | Đạt |
 
-Các dòng mô tả có thể cùng thuộc một nhóm trong JSON; tổng nhóm mới là 9. Chạy mới thêm 14 nhóm thư viện/modal, 9 nhóm phát/chọn, 11 nhóm request cũ và 14 nhóm điều hướng: **57 nhóm browser**, không có lỗi JavaScript. Báo cáo tổng hợp tại [player-role-verification-results.json](player-role-verification-results.json), bản hồi quy request tại [player-role-request-regression.json](player-role-request-regression.json) và điều hướng tại [player-role-shell-results.json](player-role-shell-results.json).
+Các dòng mô tả có thể cùng thuộc một nhóm trong JSON; tổng nhóm mới là 9. Chạy mới thêm 14 nhóm thư viện/modal, 9 nhóm phát/chọn, 11 nhóm request cũ và 14 nhóm điều hướng: **57 nhóm browser**, không có lỗi JavaScript. Báo cáo tổng hợp tại [player-role-verification-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/player-role-verification-results.json"), bản hồi quy request tại [player-role-request-regression.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/player-role-request-regression.json") và điều hướng tại [player-role-shell-results.json](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/player-role-shell-results.json").
 
 **9 test backend** về role/icon/draft/request, **7 file test frontend**, TypeScript và Vite build đạt. Bộ kiểm tra tập trung này không thay kiểm tra G, thiết bị thật hoặc thử tải 500 người. Các artifact UX2–UX3 gốc được giữ nguyên.
 
-Ảnh: [đến lượt trong Chat](screenshots/turn-in-chat-desktop.png), [Role của tôi desktop](screenshots/my-role-desktop.png), [Role của tôi 390 px](screenshots/my-role-390.png), [form 320 px](screenshots/role-request-320.png), [form 390 px](screenshots/role-request-390.png).
+Ảnh: [đến lượt trong Chat](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/turn-in-chat-desktop.png"), [Role của tôi desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/my-role-desktop.png"), [Role của tôi 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/my-role-390.png"), [form 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/role-request-320.png"), [form 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-5/screenshots/role-request-390.png").
 
 Chạy lại với DB tạm `ma_soi_ux2` tại localhost:55432 đã migrate tới head:
 

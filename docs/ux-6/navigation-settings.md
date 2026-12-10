@@ -23,7 +23,7 @@ API bổ sung `settings_version`, `expected_settings_version`, `policy_version`,
 
 ## Kiểm chứng
 
-[12 nhóm browser mới](management-results.json) dùng PostgreSQL14 và HTTP/WebSocket thật, hai cửa sổ quản trò và tài khoản người chơi:
+[12 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/management-results.json") dùng PostgreSQL14 và HTTP/WebSocket thật, hai cửa sổ quản trò và tài khoản người chơi:
 
 | Phạm vi | Kết quả |
 | --- | --- |
@@ -36,11 +36,11 @@ API bổ sung `settings_version`, `expected_settings_version`, `policy_version`,
 | Tạm dừng cần lý do, tiếp tục không phát lịch, vote mở chặn chuyển pha | Đạt |
 | Xem trước/chuyển pha phát lịch đúng một lần, kết thúc khóa form | Đạt |
 
-Các dòng gộp tình huống; JSON có đủ 12 nhóm. Hồi quy mới: **14 shell + 13 drawer người chơi + 9 Role của tôi + 12 Thông báo + 13 Vote + 17 Chat**. Tổng **90 nhóm browser**, không có page error. [Kết quả tổng hợp](tools-verification-results.json) lưu cả các báo cáo của lần chạy này; bằng chứng lịch sử của các bước trước được giữ nguyên.
+Các dòng gộp tình huống; JSON có đủ 12 nhóm. Hồi quy mới: **14 shell + 13 drawer người chơi + 9 Role của tôi + 12 Thông báo + 13 Vote + 17 Chat**. Tổng **90 nhóm browser**, không có page error. [Kết quả tổng hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/tools-verification-results.json") lưu cả các báo cáo của lần chạy này; bằng chứng lịch sử của các bước trước được giữ nguyên.
 
 **127 test backend**, **7 file test frontend**, TypeScript/Vite build và Alembic schema/model đều đạt. Hai test backend mới kiểm tra tranh chấp đồng thời, retry/mã trùng, quyền, token riêng, thay đổi không liên quan và tương thích client cũ. Đây chưa phải checkpoint G, thử thiết bị thật, đo 500 người của UX mới hoặc pilot.
 
-Ảnh: [Cài đặt desktop](screenshots/management-settings-desktop.png), [chat 320 px](screenshots/chat-settings-320.png), [chat 390 px](screenshots/chat-settings-390.png), [kết thúc 320 px](screenshots/finish-popup-320.png), [kết thúc 390 px](screenshots/finish-popup-390.png).
+Ảnh: [Cài đặt desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/management-settings-desktop.png"), [chat 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/chat-settings-320.png"), [chat 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/chat-settings-390.png"), [kết thúc 320 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/finish-popup-320.png"), [kết thúc 390 px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-6/screenshots/finish-popup-390.png").
 
 Chạy lại với DB tạm `ma_soi_ux2` tại localhost:55432, đã migrate tới head:
 

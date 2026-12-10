@@ -90,7 +90,7 @@ Các test mới bao gồm catalog Unicode/picker, retry đồng thời, hai acto
 
 Tổng cộng **78 nhóm browser** đạt. Sau chỉnh sửa cuối về clock xử lý/rate và giao diện mobile, chạy lại backend/build/schema và riêng 11 nhóm reaction; 67 nhóm hồi quy đã chạy trên lượt triển khai này trước các chỉnh sửa riêng reaction đó.
 
-Artifacts: [browser reaction](reaction-browser-results.json), [migration](reaction-migration-results.json), [mobile](screenshots/reactions-host-mobile.png), [sau trận](screenshots/reactions-postgame.png).
+Artifacts: [browser reaction](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/reaction-browser-results.json"), [migration](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/reaction-migration-results.json"), [mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/reactions-host-mobile.png"), [sau trận](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/reactions-postgame.png").
 
 ## Phạm vi còn lại
 

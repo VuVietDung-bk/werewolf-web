@@ -54,7 +54,7 @@ Nếu chưa có bất kỳ vòng public nào, downgrade về 0033 giữ nguyên 
 - **7 file test frontend**, TypeScript và production build qua. **11 kiểm tra migration** qua trong database riêng rồi xóa; bao gồm default secret, giữ phiếu cũ, baseline delivery, mode immutable, unique source, rollback guard và cascade. `alembic check` khớp model.
 - Kiểm tra cuối chỉ đổi kỳ vọng lỗi trái nguồn của Vote từ 409 sang 404 khi kênh đã hỗ trợ read; không bỏ ca quyền. Ca realtime quản trò mở popup tổng hợp để xác minh refresh trong mô hình UI mới.
 
-[Tổng hợp và số liệu](vote-verification-results.json), [13 nhóm Vote](vote-browser-results.json), [11 kiểm tra migration](vote-migration-results.json), [ảnh công khai](screenshots/vote-public-desktop.png), [ảnh bí mật](screenshots/vote-desktop.png), [mobile](screenshots/vote-mobile.png), [popup tổng hợp](screenshots/vote-review-mobile.png).
+[Tổng hợp và số liệu](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/vote-verification-results.json"), [13 nhóm Vote](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/vote-browser-results.json"), [11 kiểm tra migration](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/vote-migration-results.json"), [ảnh công khai](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/vote-public-desktop.png"), [ảnh bí mật](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/vote-desktop.png"), [mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/vote-mobile.png"), [popup tổng hợp](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/vote-review-mobile.png").
 
 Tái lập với database thử nghiệm `ma_soi_ux2` trên localhost:55432; runner từ chối DB khác:
 

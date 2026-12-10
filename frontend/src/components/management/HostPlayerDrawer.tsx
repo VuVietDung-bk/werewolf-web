@@ -3,6 +3,7 @@ import { api, jsonBody, type PlayerNote, type Room, type RoomMember } from '../.
 import type { ChatSelection, View } from '../../roomNavigation'
 import type { ConfirmationDetails } from '../ConfirmationDialog'
 import PlayerIdentityControls from '../PlayerIdentityControls'
+import { nextPhaseLabel } from '../../gamePhase'
 import { useRequestIds } from '../../useRequestIds'
 import { useConfirmation } from '../../useConfirmation'
 import { useRoomSignal } from '../RoomRealtime'
@@ -110,7 +111,7 @@ export default function HostPlayerDrawer({room,playerId,onClose,onRoomChanged,on
     if (!selected || busy || room.status !== 'playing') return
     const nextText = editNoteText.trim()
     if (action === 'edit' && (!nextText || nextText === item.text)) return
-    if (action === 'delete' && !window.confirm('Xóa ghi chú này khỏi bảng? Bản gốc và thao tác xóa vẫn được giữ để đối chiếu sau trận.')) return
+    if (action === 'delete' && !await confirmTarget({title:'Xóa ghi chú',phase:`${room.phase_type==='night'?'Đêm':'Ngày'} ${room.round_number}`,subject:selected.display_name,audience:'Chỉ quản trò trong trận',note:'Bản gốc và thao tác xóa vẫn được giữ để đối chiếu sau trận.',confirmLabel:'Xóa ghi chú'})) return
     const payload = { action, text: action === 'edit' ? nextText : null }
     const request = requestIdFor({ room_id: room.id, note_id: item.id, payload })
     setBusy(true)
@@ -145,7 +146,8 @@ export default function HostPlayerDrawer({room,playerId,onClose,onRoomChanged,on
     if (!await confirmTarget({ title: deferred ? 'Hẹn thông báo khi chuyển pha' : selected.is_alive ? 'Công bố hồi sinh' : 'Công bố người chết',
       phase: `${room.phase_type === 'night' ? 'Đêm' : 'Ngày'} ${room.round_number}`,
       subject: `Ghế ${selected.seat_number} · ${selected.display_name}`,
-      audience: deferred ? 'Toàn phòng ở lần chuyển pha kế tiếp' : 'Toàn bộ thành viên phòng', publicText,
+      audience: deferred ? `Toàn phòng khi bắt đầu ${nextPhaseLabel(room)}` : 'Toàn bộ thành viên phòng', publicText,
+      previewLabel: deferred ? `Sẽ hiển thị khi bắt đầu ${nextPhaseLabel(room)}` : 'Nội dung công khai ngay',
       note: deferred
         ? 'Nội dung đăng kèm và trạng thái công khai vẫn kín cho đến khi quản trò chuyển sang ngày hoặc đêm tiếp theo. Có thể hủy lịch trước lúc đó.'
         : 'Trạng thái công khai của người chơi sẽ đổi ngay. Ghi chú lý do, nếu có, vẫn kín trong trận.',
@@ -272,7 +274,7 @@ export default function HostPlayerDrawer({room,playerId,onClose,onRoomChanged,on
           </li>)}</ol> : <p>Chưa có ghi chú.</p>}
         </div>
           </>}
-          {modalTab==='identity'&&<PlayerIdentityControls key={`${selected.user_id}:${selected.role.id}:${selected.role.faction_label}:${selected.role.team_chat_label??''}`} room={room} player={selected} roles={roles} onChanged={refresh}/>}
+          {modalTab==='identity'&&<PlayerIdentityControls key={`${selected.user_id}:${selected.role.id}:${selected.role.faction_label}:${selected.role.team_chat_label??''}`} room={room} player={selected} roles={roles} onChanged={refresh} onConfirm={confirmTarget}/>}
           {modalTab==='publication'&&<>{room.status==='playing'&&selected.is_alive!==selected.public_is_alive?<>
           {selected.is_alive !== selected.public_is_alive && <form className="stack-form player-action-block announce-form" onSubmit={(event) => void announce(event)}>
             <h4>Công bố trạng thái {selected.is_alive ? 'hồi sinh' : 'người chết'}</h4>

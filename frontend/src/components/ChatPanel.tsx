@@ -1,3 +1,4 @@
+import { nextPhaseLabel } from '../gamePhase'
 import { useRequestReview } from './management/RequestReviewContext'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, jsonBody, type ChatChannel, type ChatMessage, type TimelineItem, type TimelinePage, type ChangesPage, type Room } from '../api'
@@ -40,7 +41,7 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
   const {context,catalog,refresh:refreshChannels,error:channelError,markRead,state:connectionState,subscribe} = useRoomChannels()
   const [internalTeamLabel, setTeamLabel] = useState('')
   const teamLabel = selection?.team ?? internalTeamLabel
-  const [internalParticipantId, setParticipantId] = useState(room.members[0]?.user_id ?? '')
+  const [internalParticipantId, setParticipantId] = useState(room.is_host ? room.members[0]?.user_id ?? '' : userId)
   const participantId = selection?.participant ?? internalParticipantId
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [loadedScope, setLoadedScope] = useState('')
@@ -68,7 +69,7 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
   const [resyncVersion,setResyncVersion] = useState(0)
   const [error, setError] = useState('')
   const refreshRef = useRef<() => Promise<void>>(async () => {})
-  const refreshContextRef = useRef<() => void>(() => {})
+  const refreshContextRef = useRef<() => Promise<void>>(async () => {})
   const requestIdFor = useRequestIds()
   const { ask, confirmationDialog } = useConfirmation()
   const base = `/api/rooms/${room.id}/chat`
@@ -82,7 +83,7 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
     if(!context)return
     setTeamLabel((current)=>current||context.current_team_label||context.team_labels[0]||'')
   },[context])
-  refreshContextRef.current=()=>{void refreshChannels()}
+  refreshContextRef.current=refreshChannels
 
   useEffect(() => {
     if (context && room.status !== 'finished' && channel === 'team' && context.team_labels.length === 0) setChannel('common')
@@ -296,7 +297,8 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
             setFollowSentVersion((value)=>value+1)
           }
         }
-        refreshContextRef.current()
+        await refreshContextRef.current()
+        setNowMs(Date.now())
         if(currentViewScope.current===viewScope)void refreshRef.current()
       } catch (cause) {
         if (currentViewScope.current !== viewScope) return
@@ -373,12 +375,12 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
 
   const canSend = room.status!=='finished'&&Boolean(selectedChannel?.capabilities.send)
   const slowRemaining = room.is_host || !context?.next_chat_at ? 0
-    : Math.max(0, Math.ceil((new Date(context.next_chat_at).getTime() - nowMs) / 1000))
+    : Math.max(0, Math.min(context.policy.slow_mode_seconds, Math.ceil((new Date(context.next_chat_at).getTime() - Math.max(nowMs,Date.now())) / 1000)))
   const timeline = useMemo(() => canRead && loadedScope === viewScope
     ? messages.map((message) => chatDisplay(message, room.host_id)) : [],
     [messages, room.host_id, loadedScope, viewScope, canRead])
   const readonlyReason = room.status==='finished'?'Ván đã kết thúc; chat chỉ đọc.':selectedChannel?.readonly_reason ?? (channelError
-    ? 'Không tải được quyền kênh. Hãy cập nhật phòng để thử lại.'
+    ? 'Không tải được quyền kênh. Bấm Thử lại trên thanh kết nối.'
     : catalog ? 'Kênh này hiện không có quyền truy cập.' : 'Đang tải quyền gửi tin…')
 
   return <section className={`chat-panel ${embedded ? 'chat-panel-embedded' : ''}`} aria-label={embedded ? announcement?'Thông báo':voteActivity?'Vote':'Cuộc trò chuyện' : undefined} aria-labelledby={embedded ? undefined : 'chat-title'}>
@@ -432,6 +434,8 @@ export default function ChatPanel({ room, userId, selection, embedded = false, a
         <option value="immediate">Gửi ngay</option><option value="next_phase">Lần chuyển ngày/đêm tiếp theo</option>
       </select></div>}
     {canSend?<MessageComposer value={text} onChange={setText} onSend={send} busy={busy}
+      sendLabel={announcement ? publishTiming==='next_phase' && room.status==='playing' ? 'Hẹn thông báo' : 'Đăng thông báo' : 'Gửi tin'}
+      timingHint={announcement && room.status==='playing' ? publishTiming==='next_phase' ? `Sẽ hiển thị khi bắt đầu ${nextPhaseLabel(room)}.` : 'Đăng ngay cho toàn phòng.' : undefined}
       slowRemaining={slowRemaining} channelName={announcement?'thông báo':channelNames[channel].toLowerCase()} scope={draftScope}/>
       :!voteActivity&&<p className="chat-scope" role="status">{readonlyReason}</p>}
     {selectedChannel?.kind==='moderator_dm'&&!room.is_host&&room.status==='playing'&&<button type="button" className="u3-request-open" onClick={()=>setRequestOpen(true)}>Yêu cầu dùng role…</button>}

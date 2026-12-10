@@ -116,6 +116,8 @@ export default function RolePanel({ room, view, userId, onRoomChanged, onNavigat
       <div className="role-heading-actions">
         {catalog && <span className="role-total">{catalog.distribution_mode === 'draft' ? 'Chọn tối đa 3 role' : `Tổng số bản: ${total}/${room.members.length}`}</span>}
         {editable && <button type="button" onClick={() => setEditor('new')} disabled={busy}>+ Thêm role</button>}
+        {editable && catalog?.roles.length === 0 && <button type="button" className="button-secondary" disabled={busy}
+        onClick={() => void run(async () => { await api(`/api/rooms/${room.id}/role-set/sample`, { method: 'POST' }) }, 'Đã nạp bốn role mẫu; hãy điều chỉnh số bản.')}>Nạp bộ role mẫu</button>}
         <button type="button" className="button-secondary" onClick={() => void refresh().catch(cause => setError(cause instanceof Error ? cause.message : 'Không tải được role.'))} disabled={busy}>Tải lại role</button>
       </div>
     </div>
@@ -152,8 +154,7 @@ export default function RolePanel({ room, view, userId, onRoomChanged, onNavigat
       }, 'Đã đổi tên bộ role.') }}><label htmlFor="role-set-name">Tên bộ role</label>
         <input id="role-set-name" value={setName} maxLength={120} required onChange={(event) => setSetName(event.target.value)} />
         <button disabled={busy || !setName.trim()}>Lưu tên bộ role</button></form>
-      {catalog?.roles.length === 0 && <button type="button" className="button-secondary" disabled={busy}
-        onClick={() => void run(async () => { await api(`/api/rooms/${room.id}/role-set/sample`, { method: 'POST' }) }, 'Đã nạp bốn role mẫu; hãy điều chỉnh số bản.')}>Nạp bộ role mẫu</button>}
+
     </div></details>}
     {view === 'distribution' && catalog && (canEdit || catalog.distribution_mode === 'draft') &&
       <DraftPanel room={room} catalog={catalog} onRoomChanged={onRoomChanged} />}

@@ -10,7 +10,7 @@ Ngày kiểm tra: 24/10/2026. Kiểm tra bản `npm run build` bằng Chromium c
 | Toàn bộ `frontend/dist` | Khoảng 6,6 MiB | 1,6 MiB | Bản phát hành nhỏ hơn khoảng 5 MiB |
 | JS chính | Khoảng 373 KiB, gzip 105 KiB | 246,33 KiB, gzip 77,09 KiB | Các màn role/chat/vote/bàn quản trò/nhật ký tải bằng `React.lazy` khi mở |
 
-Giữ nguyên kích thước và bố cục của ảnh; WebP chất lượng 90 đã được so trực quan với PNG gốc. Ở trang chủ, trình duyệt chỉ yêu cầu JS chính, CSS và nền đêm. Khi mở màn trận mới yêu cầu `GameControls` và nền ngày; khi mở danh mục role mới yêu cầu `RolePanel` và icon Tiên Tri. Ảnh concept chỉ được yêu cầu với `?asset-demo`. [Dữ liệu request và thời gian tải](browser-audit.json) ghi lại từng màn.
+Giữ nguyên kích thước và bố cục của ảnh; WebP chất lượng 90 đã được so trực quan với PNG gốc. Ở trang chủ, trình duyệt chỉ yêu cầu JS chính, CSS và nền đêm. Khi mở màn trận mới yêu cầu `GameControls` và nền ngày; khi mở danh mục role mới yêu cầu `RolePanel` và icon Tiên Tri. Ảnh concept chỉ được yêu cầu với `?asset-demo`. [Dữ liệu request và thời gian tải](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/step-9/browser-audit.json") ghi lại từng màn.
 
 Mẫu [cấu hình cache Nginx](../../deploy/nginx-static-cache.conf.example) cho ảnh có tên phiên bản và JS/CSS có hash cache 1 năm `immutable`; `index.html` dùng `no-cache` để lấy manifest mới. Ảnh role tải lên thuộc API có chính sách cache riêng. Cấu hình proxy thật cần áp dụng và kiểm tra header ở bước 10.4.
 

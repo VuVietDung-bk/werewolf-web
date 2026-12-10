@@ -53,7 +53,7 @@ Rollback phần Thông báo từ schema 0033 về `0032_message_reactions` cần
 - **8 kiểm tra migration 0033** qua trong DB tạm riêng rồi xóa: backfill 5 loại nguồn, text/metadata/revision/deletion, baseline read không tạo event, version lịch, downgrade/re-upgrade và cascade. `alembic check` không có thay đổi schema còn thiếu.
 - Browser phát hiện và đã sửa việc công cụ quản trò chưa nhận ngay hồi sinh kín; thêm scope `roles/room` và generation guard chống phản hồi tải cũ. Nhãn form có ID rõ ràng, Tab ở lại trong popup. Gửi hẹn giữ lựa chọn qua reload để không biến retry thành tin gửi ngay.
 
-[Số liệu toàn lượt](verification-results.json), [12 nhóm browser mới](announcement-browser-results.json), [migration](notice-migration-results.json), [desktop](screenshots/announcements-desktop.png), [mobile](screenshots/announcements-mobile.png), [popup mobile](screenshots/schedule-popup-mobile.png). Kết quả hồi quy được lưu trong thư mục UX4 để giữ nguyên bằng chứng lịch sử UX2/UX3.
+[Số liệu toàn lượt](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/verification-results.json"), [12 nhóm browser mới](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/announcement-browser-results.json"), [migration](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/notice-migration-results.json"), [desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/announcements-desktop.png"), [mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/announcements-mobile.png"), [popup mobile](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-4/screenshots/schedule-popup-mobile.png"). Kết quả hồi quy được lưu trong thư mục UX4 để giữ nguyên bằng chứng lịch sử UX2/UX3.
 
 Tái lập trong DB thử nghiệm riêng (`ma_soi_ux2` trên localhost:55432; các runner browser/migration từ chối DB khác):
 

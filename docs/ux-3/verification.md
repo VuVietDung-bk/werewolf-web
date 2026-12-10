@@ -28,13 +28,13 @@ Frontend production build; Chromium local; API port 8026, preview 4176; PostgreS
 | `npm run build --prefix frontend` | TypeScript và Vite đạt |
 | `npm test --prefix frontend` | Hai file kiểm tra đạt: navigation và presentation/emoji/pending ID |
 | `pytest backend/tests/test_chat.py backend/tests/test_role_requests.py backend/tests/test_room_replay.py backend/tests/test_content_revisions.py -q` | 5 passed |
-| `scripts/check_ux3.py` | 17 nhóm hành vi đạt, không có page error; [kết quả](browser-results.json) |
-| `scripts/check_ux2.py` | Chạy lại regression khung ba tab/luồng phòng; [kết quả UX2](../ux-2/browser-results.json) |
+| `scripts/check_ux3.py` | 17 nhóm hành vi đạt, không có page error; [kết quả](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/browser-results.json") |
+| `scripts/check_ux2.py` | Chạy lại regression khung ba tab/luồng phòng; [kết quả UX2](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-2/browser-results.json") |
 | `git diff --check` | Đạt |
 
 Các nhóm UX3 kiểm tra: trang đầu 30 tin/gom tác giả/mốc pha; prepend giữ anchor; đọc lịch sử khi có tin mới; đổi kênh giữ vị trí; nút đến cuối; Enter/Shift+Enter/IME; nháp qua workspace/reload và tài khoản khác cùng dữ liệu storage; emoji tiếng Việt/alias/ghép/gần dùng/focus trap; chuỗi HTML literal; mất ACK và retry qua reload không nhân đôi; ACK không xóa nháp gõ tiếp; giữ pha gốc; viewport 1440×900, 390×844 và 320×480; menu sửa/xóa và response kín tới trễ; transcript gồm đúng một bộ ba bản gốc/sửa/xóa khi kết thúc; logout dọn nháp.
 
-Ảnh: [general desktop](screenshots/chat-general-1440.png), [picker](screenshots/emoji-picker.png), [DM desktop](screenshots/chat-1440.png), [390px](screenshots/chat-390.png), [320px/chiều cao bàn phím](screenshots/chat-320.png). Emoji dùng font có sẵn trên thiết bị nên hình dạng/màu có thể khác giữa máy.
+Ảnh: [general desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/chat-general-1440.png"), [picker](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/emoji-picker.png"), [DM desktop](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/chat-1440.png"), [390px](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/chat-390.png"), [320px/chiều cao bàn phím](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-3/screenshots/chat-320.png"). Emoji dùng font có sẵn trên thiết bị nên hình dạng/màu có thể khác giữa máy.
 
 ## Phần còn lại của UX3
 
