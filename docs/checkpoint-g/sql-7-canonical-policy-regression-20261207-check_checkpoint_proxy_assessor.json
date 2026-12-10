@@ -1,0 +1,71 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "case": "accept matching raw source/config/behavior and report separate measured proxy resources",
+      "result": "pass"
+    },
+    {
+      "case": "reject wrong routing",
+      "result": "pass"
+    },
+    {
+      "case": "reject wrong binary",
+      "result": "pass"
+    },
+    {
+      "case": "reject command retry",
+      "result": "pass"
+    },
+    {
+      "case": "reject proxy UID0",
+      "result": "pass"
+    },
+    {
+      "case": "reject unsampled child",
+      "result": "pass"
+    },
+    {
+      "case": "reject proxy PID aliases API",
+      "result": "pass"
+    },
+    {
+      "case": "reject wrong front",
+      "result": "pass"
+    },
+    {
+      "case": "reject missing proxy sample",
+      "result": "pass"
+    },
+    {
+      "case": "reject mismatched proof binary",
+      "result": "pass"
+    },
+    {
+      "case": "reject mismatched proof routing",
+      "result": "pass"
+    },
+    {
+      "case": "unchanged queue threshold rejects just-over-limit metric",
+      "result": "pass"
+    },
+    {
+      "case": "unchanged render threshold rejects just-over-limit metric",
+      "result": "pass"
+    },
+    {
+      "case": "unchanged host threshold rejects just-over-limit metric",
+      "result": "pass"
+    },
+    {
+      "case": "original raw report remains byte-identical",
+      "result": "pass"
+    }
+  ],
+  "input_sha256": {
+    "sql-6-proxy-four-profiled.json": "82fea7fca37ea862175e95a8dfbb8c1c37c09449c9009bee456bf4bcf29a5522"
+  },
+  "limits": [
+    "Read-only assessor corruption tests, not additional application or capacity runs."
+  ]
+}

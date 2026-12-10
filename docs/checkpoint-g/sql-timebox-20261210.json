@@ -1,0 +1,17 @@
+{
+  "objective_instruction": "N\u1ebfu trong1d5h kh\u00f4ngth\u1ec3xong, markdonev\u00e0b\u00e1oc\u00e1ok\u1ebftqu\u1ea3",
+  "anchor_UTC": "2026-12-10T07:39:07+00:00",
+  "deadline_UTC": "2026-12-10T08:30:34+00:00",
+  "duration_seconds": 104400,
+  "anchor_assumption": "Confirmed by user: include cumulative active goal time already spent; budget is29h total, not another29h.",
+  "stop_behavior": "Atdeadline stopnewwork, preserve/finishsafeactivecasecleanup, audit/report reachedgates andunmetrequirements. Do notclaim500orSQL7/G5technicalacceptance withoutactualevidence.",
+  "goal_created_and_cumulative_usage_are_not_deadline_anchor": false,
+  "include_prior_time": true,
+  "first_snapshot_used_seconds": 101120,
+  "first_snapshot_UTC": "2026-12-10T07:35:50+00:00",
+  "deadline_basis": "101120 seconds used at07:35:50UTC, remaining3280s. Refresh authoritative goal accounting if resumed/paused; never reset budget.",
+  "user_reply": "T\u00ednh c\u1ea3 th\u1eddi gian \u0111\u00e3 ch\u1ea1y tr\u01b0\u1edbc \u0111\u00f3",
+  "accounted_used_seconds": 101313,
+  "accounted_at_goal_updated_unix": 1796888347,
+  "remaining_at_anchor_seconds": 3087
+}

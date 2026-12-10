@@ -1,0 +1,87 @@
+{
+  "result": "pass",
+  "checks": [
+    "occupied client slot is counted separately from server latency",
+    "cancelled and timed-out client waiters balance and preserve errors",
+    "requests recover and the private hook is restored",
+    "a failed workload child cancels and joins its sibling before transport teardown",
+    "real premature HTTP close propagates once and preserves phase/route without cookie or cursor"
+  ],
+  "runner_diagnostics": {
+    "client_pool_wait_all": {
+      "n": 4,
+      "p50_ms": 2.773,
+      "p95_ms": 44.772,
+      "p99_ms": 50.31,
+      "max_ms": 51.694,
+      "sampled": 4,
+      "unit": "ms",
+      "retention_limit": 1000000,
+      "truncated": false,
+      "total": 57.242,
+      "maximum": 51.694
+    },
+    "client_pool_wait_blocked": {
+      "n": 2,
+      "p50_ms": 28.62,
+      "p95_ms": 49.387,
+      "p99_ms": 51.233,
+      "max_ms": 51.694,
+      "sampled": 2,
+      "unit": "ms",
+      "retention_limit": 1000000,
+      "truncated": false,
+      "total": 57.24,
+      "maximum": 51.694
+    },
+    "parent_event_loop": {
+      "implementation": "asyncio",
+      "class": "asyncio.unix_events._UnixSelectorEventLoop",
+      "uvloop_version": null
+    },
+    "peak_client_pool_waiters": 1,
+    "current_client_pool_waiters": 0,
+    "runner_event_loop_lag": {
+      "n": 1,
+      "p50_ms": 1.532,
+      "p95_ms": 1.532,
+      "p99_ms": 1.532,
+      "max_ms": 1.532,
+      "sampled": 1,
+      "unit": "ms",
+      "retention_limit": 1000000,
+      "truncated": false,
+      "total": 1.532,
+      "maximum": 1.532
+    },
+    "pool_wait_errors": {
+      "CancelledError": 1,
+      "PoolTimeout": 1
+    },
+    "fd_limit_soft": 1048576,
+    "fd_limit_hard": 1048576,
+    "sampled_peak_fds": 10,
+    "limits": [
+      "Private httpcore AsyncPoolRequest hook, scoped by an identity marker to this fixture client; validate self-check on dependency upgrades.",
+      "Client pool wait includes scheduling after wakeup, not API processing or server DB pool wait.",
+      "FD and event-loop samples can miss short peaks; CPU/RSS comes from the separate parent sampler."
+    ]
+  },
+  "controlled_transport_failure": {
+    "calls": 1,
+    "http_inflight_after": 0,
+    "failure": {
+      "phase": "privacy",
+      "method": "GET",
+      "category": "read",
+      "route": "/api/v2/rooms/:id/sync",
+      "error_type": "RemoteProtocolError",
+      "reason": "server_disconnected_without_response"
+    },
+    "error_propagated_without_retry": true
+  },
+  "owned_server_closed": true,
+  "limits": [
+    "Controlled one-slot loopback self-check, not a performance baseline."
+  ]
+}

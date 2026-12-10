@@ -82,9 +82,9 @@ def invalidation(kind: str, visibility: str, payload: dict) -> tuple[list[str], 
 async def record_deliveries(db: AsyncSession, room: Room, event: GameEvent) -> None:
     # append_event already holds the room lock; concurrent writers cannot allocate
     # an earlier position after a later one commits. No mutation of existing deliveries.
-    members = (await db.scalars(select(RoomMember).where(RoomMember.room_id == room.id,
+    members = (await db.scalars(select(RoomMember.user_id).where(RoomMember.room_id == room.id,
         RoomMember.left_at.is_(None), RoomMember.consent_version == POSTGAME_POLICY_VERSION))).all()
-    active = {str(member.user_id) for member in members}
+    active = {str(user_id) for user_id in members}
     audience = player_audience(event.kind, event.visibility, event.payload, active,
         str(event.actor_user_id) if event.actor_user_id else None) | {str(room.owner_user_id)}
     scopes, identity = invalidation(event.kind, event.visibility, event.payload)

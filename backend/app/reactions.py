@@ -10,10 +10,11 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, now_utc, require_room_access
+from app.chat_access import load_chat_access
 from app.db.events import append_event
 from app.db.models import (ChannelRead, ChatMessage, ContentRevision, GameEvent, MessageReaction, NoticeMessage,
-                           PrivateMessage, Room, RoomDelivery, RoomMember, User)
-from app.db.session import get_db
+                           PrivateMessage, Room, RoomDelivery, User)
+from app.db.session import request_db
 
 router = APIRouter(prefix='/api/v2/rooms/{room_id}/channels/{channel_id}/items', tags=['reactions'])
 # Same bounded native Unicode choices as the picker. Composite emoji stay whole.
@@ -66,10 +67,8 @@ async def apply_reaction(room_id, channel_id, source_kind, source_id, body, pres
     room = await db.scalar(select(Room).where(Room.id == room_id).with_for_update().execution_options(populate_existing=True))
     if room is None:
         raise HTTPException(status_code=404, detail='Không tìm thấy phòng')
-    if room.owner_user_id != user.id:
-        await db.get(RoomMember, (room_id, user.id), populate_existing=True)
-    await require_room_access(db, room_id, user.id)
-    ref = await resolve_channel(db, room_id, channel_id, user)
+    access = await load_chat_access(db, room_id, user.id, fresh=True)
+    ref = await resolve_channel(db, room_id, channel_id, user, access=access)
     request = {'source_kind': source_kind, 'source_id': str(source_id), 'channel_id': str(channel_id),
                'emoji': body.emoji, 'present': present}
     prior = await db.scalar(select(GameEvent).where(GameEvent.room_id == room_id,
@@ -144,11 +143,11 @@ async def apply_reaction(room_id, channel_id, source_kind, source_id, body, pres
 
 @router.put('/{source_kind}/{source_id}/reactions', response_model=ReactionAck)
 async def add_reaction(room_id: UUID, channel_id: UUID, source_kind: str, source_id: UUID,
-                       body: ReactionInput, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+                       body: ReactionInput, user: User = Depends(current_user), db: AsyncSession = request_db):
     return await apply_reaction(room_id, channel_id, source_kind, source_id, body, True, user, db)
 
 
 @router.delete('/{source_kind}/{source_id}/reactions', response_model=ReactionAck)
 async def remove_reaction(room_id: UUID, channel_id: UUID, source_kind: str, source_id: UUID,
-                          body: ReactionInput, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+                          body: ReactionInput, user: User = Depends(current_user), db: AsyncSession = request_db):
     return await apply_reaction(room_id, channel_id, source_kind, source_id, body, False, user, db)

@@ -1,0 +1,378 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "case": "two-independent-server-pids-and-two-auth-sessions-for-one-actor",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-outbox-SIGKILL-live-polling-on-both-API-workers-and-restart-drain-exact-audience",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-Redis-down-live-DB-reconciliation-and-failed-publish-keeps-pending-row",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-all-API-SIGKILL-with-Redis-down-lost-ACK-retry-cursor-phase-vote-schedule-and-monotonic-read",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-Redis-restart-resubscribes-all-workers-drains-outbox-and-duplicate-hints-create-no-delivery",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-real-SQL-error-rolls-back-source-event-outbox-and-stream-position-retry-on-other-worker-succeeds",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-Chromium-two-auth-sessions-render-once-with-Redis-and-outbox-offline",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-Chromium-retains-draft-and-intent-after-lost-ACK-all-API-restart-retry-renders-once",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-Chromium-recovered-services-drain-outbox-no-JS-errors-and-one-open-socket-per-session",
+      "result": "pass"
+    },
+    {
+      "case": "same-request-id-retry-on-another-worker-returns-one-source",
+      "result": "pass"
+    },
+    {
+      "case": "cursor-timeline-delivery-and-read-ack-handoff-across-workers-and-sessions",
+      "result": "pass"
+    },
+    {
+      "case": "all-eight-pinned-pids-share-opaque-cursors-and-read-receipts-without-outsider-access",
+      "result": "pass"
+    },
+    {
+      "case": "worker-sigkill-survivor-recovery-and-restart-preserve-old-opaque-cursor-key-ring",
+      "result": "pass"
+    },
+    {
+      "case": "secret-vote-dm-note-and-unpublished-death-stay-private-on-both-workers",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-scheduled-notice-survives-outages-and-is-released-once-on-explicit-phase-change",
+      "result": "pass"
+    },
+    {
+      "case": "cross-worker-team-policy-resync-keeps-old-history-without-new-audience-leak",
+      "result": "pass"
+    },
+    {
+      "case": "revoking-one-session-on-worker1-closes-worker2-socket-only",
+      "result": "pass"
+    },
+    {
+      "case": "dm-already-waiting-on-worker1-rechecks-worker2-kick-and-creates-no-source",
+      "result": "pass"
+    },
+    {
+      "case": "worker2-kick-revokes-worker1-socket-and-blocks-stale-replay",
+      "result": "pass"
+    },
+    {
+      "case": "postgame-consenting-history-expands-readonly-and-outsider-remains-blocked",
+      "result": "pass"
+    },
+    {
+      "case": "KT3-final-audit-every-event-has-one-published-outbox-no-idle-transaction-and-all-services-live",
+      "result": "pass"
+    }
+  ],
+  "api_workers": 8,
+  "initial_api_pids": {
+    "api": 25331,
+    "api_2": 25333,
+    "api_3": 25334,
+    "api_4": 25335,
+    "api_5": 25336,
+    "api_6": 25337,
+    "api_7": 25344,
+    "api_8": 25345
+  },
+  "fault_evidence": {
+    "restart": {
+      "initial_api_pids": {
+        "api": 25331,
+        "api_2": 25333,
+        "api_3": 25334,
+        "api_4": 25335,
+        "api_5": 25336,
+        "api_6": 25337,
+        "api_7": 25344,
+        "api_8": 25345
+      },
+      "replacement_api_pids": {
+        "api": 25611,
+        "api_2": 25612,
+        "api_3": 25613,
+        "api_4": 25614,
+        "api_5": 25615,
+        "api_6": 25616,
+        "api_7": 25617,
+        "api_8": 25618
+      },
+      "journal_upper_bound": 12,
+      "journal_before_sha256": "2c77e24ebf8b5ef2b363605f37ffd898752a882ccd32acb74eaed5303c957e9c",
+      "journal_after_sha256": "2c77e24ebf8b5ef2b363605f37ffd898752a882ccd32acb74eaed5303c957e9c",
+      "response_unconsumed_after_db_commit": true,
+      "read_position_did_not_regress": true
+    },
+    "redis": {
+      "api_subscribers_after_restart": 8,
+      "pending_after_recovery": 0,
+      "duplicate_hints": 3,
+      "delivery_rows_unchanged": true
+    },
+    "rollback": {
+      "expected_HTTP_status": 500,
+      "failed_intent_events": 0,
+      "failed_intent_chat_sources": 0,
+      "delivery_streams_unchanged": true,
+      "retry_other_worker_new_single_source": true,
+      "idle_in_transaction_after": 0
+    },
+    "test_source_sha256": "6153658fea328044b5db17477ddad116ced3bdcb1731e9fc05dc333f6e8b9a53",
+    "browser": {
+      "pages": 2,
+      "independent_auth_sessions": 2,
+      "page_errors": [],
+      "message_count_after_retry": 1,
+      "same_request_id_reused": true,
+      "sockets_per_page_after_recovery": [
+        1,
+        1
+      ],
+      "api_pids_seen_in_browser_HTTP": [
+        25611,
+        25612,
+        25613,
+        25614,
+        25615,
+        25616,
+        25617,
+        25618,
+        26103,
+        26104,
+        26105,
+        26106,
+        26107,
+        26108,
+        26109,
+        26110
+      ],
+      "old_api_pids": {
+        "api": 25611,
+        "api_2": 25612,
+        "api_3": 25613,
+        "api_4": 25614,
+        "api_5": 25615,
+        "api_6": 25616,
+        "api_7": 25617,
+        "api_8": 25618
+      },
+      "replacement_api_pids": {
+        "api": 26103,
+        "api_2": 26104,
+        "api_3": 26105,
+        "api_4": 26106,
+        "api_5": 26107,
+        "api_6": 26108,
+        "api_7": 26109,
+        "api_8": 26110
+      },
+      "test_source_sha256": "a6bfcfd611a65bebdf4cd315c3f6ccc0b92b35bea6bc15fce533fc6d9dbb7e8d",
+      "limits": [
+        "Two desktop pages; mobile/metadata cross-feature regressions run separately.",
+        "Test-only shared listener, not a production supervisor test."
+      ]
+    }
+  },
+  "database_audit": {
+    "events": 41,
+    "outbox_rows": 41,
+    "published_rows": 41,
+    "idle_in_transaction": 0
+  },
+  "final_api_pids": {
+    "api": 26103,
+    "api_2": 26481,
+    "api_3": 26105,
+    "api_4": 26106,
+    "api_5": 26107,
+    "api_6": 26108,
+    "api_7": 26109,
+    "api_8": 26110
+  },
+  "budget": {
+    "result": "pass",
+    "limits": {
+      "max_connections": 200,
+      "superuser_reserved_connections": 3,
+      "reserved_connections": 0,
+      "role_connection_limit": -1,
+      "database_connection_limit": -1
+    },
+    "capacity_constraints": {
+      "ordinary_server_slots": 197
+    },
+    "effective_capacity": 197,
+    "components": [
+      {
+        "name": "api",
+        "processes": 8,
+        "pool_size": 20,
+        "max_overflow": 0,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "outbox",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "load-runner",
+        "processes": 0,
+        "pool_size": 10,
+        "max_overflow": 10,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "maintenance/migration/backup",
+        "processes": 2,
+        "pool_size": 1,
+        "max_overflow": 0
+      },
+      {
+        "name": "monitor",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0
+      },
+      {
+        "name": "admin/preflight",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0
+      }
+    ],
+    "configured_connection_ceiling": 165,
+    "headroom": 10,
+    "other_allocated_connections": 0,
+    "required_total": 175,
+    "unallocated_slots": 22,
+    "limits_of_estimate": [
+      "Ceilings include size +overflow for every process, not only observed checkouts.",
+      "All clients are conservatively charged to the same database/role; privileged reserved slots are not used.",
+      "Other services sharing PostgreSQL need an explicit allocation; live occupancy is not a substitute for a budget."
+    ]
+  },
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "test_source_sha256": "0d3afa2f558b61222eed85f1ba86e27ad37656ef08b1f5f2577f0d3a1229c102",
+  "limits": [
+    "Pinned HTTP/WS use private listeners of the declared processes sharing port8028; not extra replicas.",
+    "Controlled two-player functional fixture, not a performance or production-failover claim.",
+    "Fault mode exercises SQL.KT3 outages; no production-supervisor or 500-player capacity claim."
+  ],
+  "cleanup": {
+    "owned_services_stopped": true,
+    "owned_database_dropped": true,
+    "existing_services_reused": false
+  },
+  "chat_fixture_pacing_seconds": 2.05,
+  "api_routing": "nginx",
+  "websocket_routing": "room-hash",
+  "edge": {
+    "routing": "nginx",
+    "front_url": "http://127.0.0.1:8029",
+    "version": "nginx version: nginx/1.18.0 (Ubuntu)",
+    "websocket_routing": "room-hash",
+    "websocket_allowed_methods": [
+      "GET"
+    ],
+    "websocket_retry_policy": "GET handshake error/timeout, <=8tries and <=2s; none after101",
+    "successful_WS_upgrades_with_retry": 0,
+    "binary_sha256": "c6442e0e4d0dfc6ae2fd808bffaaf47225876cc72ff728571731a99d52742120",
+    "config_sha256": "2149ab254c4dfe3166467600f388ff2588efab0e50733800079fc76fc71ae635",
+    "expected_config_sha256": "2149ab254c4dfe3166467600f388ff2588efab0e50733800079fc76fc71ae635",
+    "actual_process": {
+      "pid": 25355,
+      "verified_uid": 65534,
+      "children": []
+    },
+    "single_process": true,
+    "uid": 65534,
+    "directory": "/tmp/ma-soi-edge-wqwy3xxy",
+    "methods": {
+      "GET": 68,
+      "POST": 16
+    },
+    "statuses": {
+      "200": 68,
+      "101": 4,
+      "502": 12
+    },
+    "requests": 84,
+    "upstream_attempts": {
+      "127.0.0.1:8031": 9,
+      "127.0.0.1:8032": 9,
+      "127.0.0.1:8033": 10,
+      "127.0.0.1:8034": 10,
+      "127.0.0.1:8035": 9,
+      "127.0.0.1:8036": 15,
+      "127.0.0.1:8038": 11,
+      "127.0.0.1:8037": 8
+    },
+    "read_requests_with_retry": 2,
+    "mutation_requests_with_retry": 0,
+    "access_log_fields": [
+      "method",
+      "status",
+      "upstream_status",
+      "upstream_address"
+    ],
+    "mutation_retry_policy": "off",
+    "upstream_workers": 8,
+    "read_retry_policy": "error/timeout, <=8tries and <=2s",
+    "limits": [
+      "No URI/query/header/body logged; errors disabled to avoid cursor/session leakage.",
+      "Test binary and routing are explicit; not a production nginx release recommendation."
+    ]
+  },
+  "log_directory": "/tmp/ma-soi-g-load-o4tn1qxt"
+}

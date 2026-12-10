@@ -1,0 +1,9 @@
+Starting migration
+migration 0
+Starting guard
+guard 0
+Starting backend
+backend 0
+Starting schema
+schema 0
+{"result": "pass", "guard_counts": {"tests": 6, "failures": 0, "errors": 0, "skipped": 0}, "backend_counts": {"tests": 290, "failures": 0, "errors": 0, "skipped": 0}, "cleanup": {"owned_database_dropped": true}, "source_unchanged": true}

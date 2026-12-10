@@ -16,7 +16,8 @@ from app.auth import (
     websocket_user,
 )
 from app.db.models import Session, User
-from app.db.session import get_db, session_factory
+from app.db.session import request_db, session_factory
+from app.db.pool_config import PoolSettings
 from app.rooms import router as rooms_router
 from app.roles import router as roles_router
 from app.channels import router as channels_router
@@ -41,10 +42,12 @@ from app.role_requests import router as role_requests_router
 from app.transcript import router as transcript_router
 from app.live import hub
 from app.observability import gauge, http_metrics
+from app.http_guard import RequestGuardMiddleware
 from app.outbox_worker import HEARTBEAT_KEY, redis_client
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    PoolSettings.from_env()
     cursor_codec()
     yield
 
@@ -67,6 +70,13 @@ class WebSocketPathFilter(logging.Filter):
 
 
 logging.getLogger("uvicorn.error").addFilter(WebSocketPathFilter())
+app.include_router(vote_channel_router)
+app.include_router(channels_router)
+app.include_router(chat_timeline_router)
+app.include_router(room_sync_router)
+app.include_router(chat_reads_router)
+app.include_router(reactions_router)
+app.include_router(live_v2_router)
 app.include_router(rooms_router)
 app.include_router(roles_router)
 app.include_router(draft_router)
@@ -78,14 +88,7 @@ app.include_router(demo_router)
 app.include_router(event_corrections_router)
 app.include_router(content_revisions_router)
 app.include_router(votes_router)
-app.include_router(vote_channel_router)
 app.include_router(chat_router)
-app.include_router(channels_router)
-app.include_router(chat_timeline_router)
-app.include_router(room_sync_router)
-app.include_router(chat_reads_router)
-app.include_router(reactions_router)
-app.include_router(live_v2_router)
 app.include_router(live_router)
 app.include_router(role_requests_router)
 app.include_router(transcript_router)
@@ -100,38 +103,8 @@ class IdentityOutput(BaseModel):
     display_name: str
 
 
-@app.middleware("http")
-async def check_write_origin(request: Request, call_next):
-    start = time.perf_counter()
-    status = 500
-    try:
-        if request.method not in {"GET", "HEAD", "OPTIONS"} and not origin_allowed(
-            request.headers.get("origin")
-        ):
-            response = Response(status_code=403, content="Origin không được phép")
-        else:
-            response = await call_next(request)
-        response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        response.headers.setdefault("Referrer-Policy", "no-referrer")
-        if request.url.path.startswith("/api/"):
-            response.headers.setdefault("Cache-Control", "no-store")
-        status = response.status_code
-        return response
-    finally:
-        if request.url.path != "/internal/metrics":
-            route = request.scope.get("route")
-            route_path = getattr(route, "path", "unmatched")
-            http_metrics.record(request.method, route_path,
-                                status, time.perf_counter() - start)
-            # Metrics count every request. Successful requests are too frequent
-            # to write synchronously at INFO under game load; keep the same
-            # redacted template at DEBUG and log failures at higher levels.
-            if status >= 500:
-                access_logger.error("HTTP %s %s %d", request.method, route_path, status)
-            elif status >= 400:
-                access_logger.warning("HTTP %s %s %d", request.method, route_path, status)
-            else:
-                access_logger.debug("HTTP %s %s %d", request.method, route_path, status)
+app.add_middleware(RequestGuardMiddleware, origin_check=origin_allowed,
+                   metrics=http_metrics, logger=access_logger)
 
 
 @app.get("/internal/metrics", include_in_schema=False)
@@ -190,7 +163,7 @@ async def live() -> dict[str, str]:
 
 @app.post("/api/auth/guest", response_model=IdentityOutput, tags=["auth"])
 async def guest_login(
-    body: GuestInput, request: Request, response: Response, db: AsyncSession = Depends(get_db)
+    body: GuestInput, request: Request, response: Response, db: AsyncSession = request_db
 ) -> IdentityOutput:
     name = body.display_name.strip()
     if not name:
@@ -220,7 +193,7 @@ async def me(user: User = Depends(current_user)) -> IdentityOutput:
 async def logout(
     response: Response,
     identity: tuple[User, Session] = Depends(current_identity),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = request_db,
 ) -> None:
     session = identity[1]
     session.revoked_at = now_utc()
@@ -230,7 +203,7 @@ async def logout(
 
 @app.get("/api/rooms/{room_id}/access", tags=["rooms"])
 async def room_access(
-    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> dict[str, bool]:
     return {"is_host": await require_room_access(db, room_id, user.id)}
 

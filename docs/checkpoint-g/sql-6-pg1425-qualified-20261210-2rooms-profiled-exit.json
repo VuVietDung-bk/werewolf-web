@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 38283,
+  "returncode": 0,
+  "report": "sql-6-pg1425-qualified-20261210-2rooms-profiled.json",
+  "elapsed_seconds": 86.835,
+  "argv_sha256": "e42bf5cffef42b66657770bf05e57ed0d0af49106c31e1d079cbac8e4f58e6db"
+}

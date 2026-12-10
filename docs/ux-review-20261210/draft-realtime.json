@@ -1,0 +1,20 @@
+{
+  "host": {
+    "url": "http://127.0.0.1:4177/#role/distribution",
+    "visible_text": "☾\nLàng UX · ván kiểm tra đầy đủ ▾\nChat\nRole\nQuản lý\nĐang chọn role\nTrực tiếp\nROLE\n◇\nDanh mục\n◇\nPhát role\nPhát role\nĐang chọn role\nPHÁT ROLE\nTiến độ chọn role\nCập nhật lượt\n0/3 người đã nhận role\n4 role còn trong kho\nLượt 1/3\nĐANG CHỌN · LƯỢT 1\nMai UX\nĐang được mời 3 role\nChọn ngẫu nhiên hộ\nThứ tự chọn\nKho còn lại (4)\n1.\nMai UX\nĐang chọn\n2.\nNam UX\nĐang chờ\n3.\nAn UX\nĐang chờ"
+  },
+  "mai": {
+    "url": "http://127.0.0.1:4177/#role/mine",
+    "visible_text": "☾\nLàng UX · ván kiểm tra đầy đủ ▾\nChat\nRole ●\nQuản lý\nĐang chọn role\nTrực tiếp\nROLE\n◇\nRole của tôi\n◇\nDanh mục\nRole của tôi\nĐang chọn role\nRole của tôi\nXem danh mục mọi role\nPHÁT ROLE\nTiến độ chọn role\nCập nhật lượt\n0/3 người đã nhận role\n4 role còn trong kho\nLượt 1/3\n\nLượt của bạn: 1/3.\n\n3 role để chọn\nXạ thủ\nLàng\n\nBan ngày có thể đề nghị bắn một người. Quản trò tự quyết định kết quả và số lượt dùng theo luật phòng.\n\nTiên tri soi ra: Không rõ\nChọn role này\nDân làng\nLàng\n\nThảo luận và bỏ phiếu cùng làng. Không có yêu cầu chủ động.\n\nTiên tri soi ra: Thiện\nChọn role này\nSói thường\nSói\n\nMỗi đêm bàn với đội Sói và gửi đề nghị giết cho quản trò. Quản trò quyết định kết quả.\n\nTiên tri soi ra: Ác\nChọn role này\nRandom từ kho role hợp lệ"
+  },
+  "nam": {
+    "url": "http://127.0.0.1:4177/#role/mine",
+    "visible_text": "☾\nLàng UX · ván kiểm tra đầy đủ ▾\nChat\nRole\nQuản lý\nĐang chọn role\nTrực tiếp\nROLE\n◇\nRole của tôi\n◇\nDanh mục\nRole của tôi\nĐang chọn role\nRole của tôi\nXem danh mục mọi role\nPHÁT ROLE\nTiến độ chọn role\nCập nhật lượt\n0/3 người đã nhận role\n4 role còn trong kho\nLượt 1/3\n\nLượt của bạn: 2/3.\n\nĐang chờ đến lượt. Bạn có thể xem danh mục role hoặc quay lại Chat."
+  },
+  "an": {
+    "url": "http://127.0.0.1:4177/#role/mine",
+    "visible_text": "☾\nLàng UX · ván kiểm tra đầy đủ ▾\nChat\nRole\nQuản lý\nĐang chọn role\nTrực tiếp\nROLE\n◇\nRole của tôi\n◇\nDanh mục\nRole của tôi\nĐang chọn role\nRole của tôi\nXem danh mục mọi role\nPHÁT ROLE\nTiến độ chọn role\nCập nhật lượt\n0/3 người đã nhận role\n4 role còn trong kho\nLượt 1/3\n\nLượt của bạn: 3/3.\n\nĐang chờ đến lượt. Bạn có thể xem danh mục role hoặc quay lại Chat."
+  },
+  "elapsed_seconds": 12.01224345800074,
+  "mode": "Redis + outbox worker"
+}

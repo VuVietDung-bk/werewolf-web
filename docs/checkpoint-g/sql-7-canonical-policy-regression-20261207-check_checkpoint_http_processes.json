@@ -1,0 +1,582 @@
+{
+  "result": "pass",
+  "checks": [
+    "incomplete child samples, profile path escape and digest corruption rejected before merge/read",
+    "8actualPIDs/20actor-stable globalshards preserve max200 idle100 expiry4 with no DBenv and complete exit0 cleanup",
+    "real native-versus-process Unicode/query/body/rawheader/gzip/204 parity; explicit cookies isolated across actors/pools; premature close raised once without retry",
+    "saturated child pool leaves another actor pool usable; cancellation and PoolTimeout balance real waiters, preserve errors and recover without retries",
+    "cancellation before IPC write joins promptly, creates no HTTP request, clears pending work and preserves later requests",
+    "killed child fails pending request without retry; surviving child exits, missing metrics stay explicit and never become global zeros",
+    "partial startup failure joins every actual child and removes its owned directory",
+    "oversized frame and unsupported/bool/process-over-shard allocations rejected explicitly"
+  ],
+  "details": {
+    "allocation": [
+      {
+        "index": 0,
+        "pid": 37968,
+        "pools": [
+          {
+            "index": 0,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 8,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 16,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 0,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 8,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 16,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 1,
+        "pid": 37970,
+        "pools": [
+          {
+            "index": 1,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 9,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 17,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 1,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 9,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 17,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 2,
+        "pid": 37972,
+        "pools": [
+          {
+            "index": 2,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 10,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 18,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 2,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 10,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 18,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 3,
+        "pid": 37974,
+        "pools": [
+          {
+            "index": 3,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 11,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 19,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 3,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 11,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 19,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 4,
+        "pid": 37976,
+        "pools": [
+          {
+            "index": 4,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 12,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 4,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 12,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 5,
+        "pid": 37978,
+        "pools": [
+          {
+            "index": 5,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 13,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 5,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 13,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 6,
+        "pid": 37980,
+        "pools": [
+          {
+            "index": 6,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 14,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 6,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 14,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      {
+        "index": 7,
+        "pid": 37982,
+        "pools": [
+          {
+            "index": 7,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          },
+          {
+            "index": 15,
+            "max_connections": 10,
+            "max_keepalive_connections": 5,
+            "keepalive_expiry": 4
+          }
+        ],
+        "requests_started": 0,
+        "requests_completed": 0,
+        "request_errors": {},
+        "request_tasks_at_snapshot": 0,
+        "closed_clients": false,
+        "peak_fds": 0,
+        "shard_requests": [
+          {
+            "index": 7,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          },
+          {
+            "index": 15,
+            "started": 0,
+            "entered": 0,
+            "completed": 0,
+            "current": 0,
+            "peak": 0
+          }
+        ],
+        "event_loop": {
+          "implementation": "asyncio",
+          "class": "asyncio.unix_events._UnixSelectorEventLoop",
+          "uvloop_version": null
+        },
+        "event_loop_lag": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      }
+    ],
+    "controlled_queue": {
+      "client_pool_wait_blocked": {
+        "n": 2,
+        "p50_ms": 179.174,
+        "p95_ms": 294.56,
+        "p99_ms": 304.816,
+        "max_ms": 307.38,
+        "sampled": 2,
+        "unit": "ms",
+        "total": 358.347,
+        "maximum": 307.38
+      },
+      "pool_wait_errors": {
+        "CancelledError": 1,
+        "PoolTimeout": 1
+      },
+      "current_client_pool_waiters": 0
+    }
+  },
+  "limits": [
+    "Controlled local transport tests only; no application throughput/latency/capacity approval.",
+    "Intentional cancellation/timeout/crash errors remain in controlled snapshots; not waived in load gates.",
+    "No request URL/body/query/cookie is retained; only allocation/counters/timing/PIDs."
+  ],
+  "test_source_sha256": "58d1937513c13532074bbc1f6aeb593d5f4f8123bfbab102de6ab0d20232ad4d",
+  "helpers_sha256": {
+    "checkpoint_g_http_transport.py": "ab4d94af407789d562570bce5697db43f076c7f9211c6734f8694e28ebb9643e",
+    "checkpoint_g_http_worker.py": "3959de096712c60c2b48998e52df87d66ccc430f856d5df130bae455c7cea5c4",
+    "checkpoint_g_runner.py": "8fb01bba588d8e0a1f1f832d39b07783ad8738f063c859fb8c124d8c39696619"
+  }
+}

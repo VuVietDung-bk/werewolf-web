@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, require_room_access, require_room_host
 from app.db.events import append_event
 from app.db.models import ContentRevision, GameEvent, PlayerState, PrivateMessage, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.rooms import locked_host_room
 
 router = APIRouter(prefix="/api/rooms/{room_id}/game", tags=["game"])
@@ -70,7 +70,7 @@ async def messages_for_player(db: AsyncSession, room_id: UUID,
 
 @router.get("/private-messages", response_model=list[PrivateMessageOutput])
 async def my_private_messages(room_id: UUID, user: User = Depends(current_user),
-                              db: AsyncSession = Depends(get_db)) -> list[PrivateMessageOutput]:
+                              db: AsyncSession = request_db) -> list[PrivateMessageOutput]:
     if await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Quản trò mở tin riêng từ bảng người chơi")
     from app.legacy_protocol import require_legacy_reader
@@ -81,7 +81,7 @@ async def my_private_messages(room_id: UUID, user: User = Depends(current_user),
 @router.get("/players/{player_id}/private-messages", response_model=list[PrivateMessageOutput])
 async def host_private_messages(room_id: UUID, player_id: UUID,
                                 user: User = Depends(current_user),
-                                db: AsyncSession = Depends(get_db)) -> list[PrivateMessageOutput]:
+                                db: AsyncSession = request_db) -> list[PrivateMessageOutput]:
     await require_room_host(db, room_id, user.id)
     return await messages_for_player(db, room_id, player_id)
 
@@ -89,7 +89,7 @@ async def host_private_messages(room_id: UUID, player_id: UUID,
 @router.post("/players/{player_id}/private-messages", response_model=SendOutput)
 async def send_private_message(room_id: UUID, player_id: UUID, body: PrivateMessageInput,
                                user: User = Depends(current_user),
-                               db: AsyncSession = Depends(get_db)) -> SendOutput:
+                               db: AsyncSession = request_db) -> SendOutput:
     room = await locked_host_room(db, room_id, user.id)
     payload = {"recipient_user_id": str(player_id), "text": body.text}
     if body.reason:

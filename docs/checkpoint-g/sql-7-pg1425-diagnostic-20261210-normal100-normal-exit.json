@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 29148,
+  "returncode": 0,
+  "report": "sql-7-pg1425-diagnostic-20261210-normal100-normal.json",
+  "elapsed_seconds": 199.941,
+  "argv_sha256": "6b157266ce82a1b3578ffbe466bb45ce8d98d9941f4b89c78557997a3fedd824"
+}

@@ -1,0 +1,93 @@
+{
+  "result": "pass",
+  "provenance": {
+    "backend_source_sha256": "e962f3894518ce74726d067bf0bb9046865649cd217f8bc1d9c6842c2e196b0b",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "source_unchanged": true,
+  "stages": [
+    {
+      "script": "check_checkpoint_workload.py",
+      "checks": 35,
+      "execution": {
+        "state": "exited",
+        "pid": 37945,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_workload.json",
+        "elapsed_seconds": 1.38,
+        "argv_sha256": "5de58042293a3376b97dfe3f73933ce797ff23027bbfdd392a74e9102a883733"
+      },
+      "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_workload.json",
+      "sha256": "a6faf5501643b74d683eb1479eeb17ef677efcdfe3a3289ee1938c095b729218"
+    },
+    {
+      "script": "check_checkpoint_http_processes.py",
+      "checks": 8,
+      "execution": {
+        "state": "exited",
+        "pid": 37967,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_http_processes.json",
+        "elapsed_seconds": 4.292,
+        "argv_sha256": "a8efc2b87832685284357407909b93341f7bd794a4a542d08b8ecb4653af8beb"
+      },
+      "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_http_processes.json",
+      "sha256": "5be3f49385958e43b918479e2f6249c4cea83570a956f4cccefe783aa37af326"
+    },
+    {
+      "script": "check_checkpoint_runner.py",
+      "checks": 5,
+      "execution": {
+        "state": "exited",
+        "pid": 38036,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_runner.json",
+        "elapsed_seconds": 0.583,
+        "argv_sha256": "ae71b15f84960c174852d6753a6da6a9dee3ff953a14617e922e03e69fa933b5"
+      },
+      "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_runner.json",
+      "sha256": "e13f86dbf2452088b67a239235accde5e9485409d6be5cee1a6fcee44935ce82"
+    },
+    {
+      "script": "check_checkpoint_proxy_assessor.py",
+      "checks": 15,
+      "execution": {
+        "state": "exited",
+        "pid": 38044,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_proxy_assessor.json",
+        "elapsed_seconds": 1.47,
+        "argv_sha256": "2e2f923b0600ff06ef2f2e8b512bf353641584ed51ca58f61c43976d811b893c"
+      },
+      "report": "sql-7-canonical-policy-regression-20261207-check_checkpoint_proxy_assessor.json",
+      "sha256": "ef5f903fd303d6599e82e01eaa5ba228abbed21ee41dd584b6739f27fa1b900d"
+    }
+  ],
+  "capacity_qualified": false,
+  "limits": [
+    "Current runner/defaults and old raw assessor-fixture compatibility only; not a new load/cohort."
+  ]
+}

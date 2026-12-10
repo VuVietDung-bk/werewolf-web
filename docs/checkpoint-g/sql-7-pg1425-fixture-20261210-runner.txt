@@ -1,0 +1,1 @@
+{"result": "pass", "data": "/tmp/ma-soi-sql7-restored-8a3nj3ep/data", "nginx": "/tmp/ma-soi-sql7-restored-8a3nj3ep/nginx", "budget": "176/197"}

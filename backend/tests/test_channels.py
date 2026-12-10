@@ -5,9 +5,10 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import func, select
 
-from app import channels
+from app import channels, chat
+from app.auth import now_utc
 from app.db.events import append_event
-from app.db.models import ChatMessage, GameEvent, Room, RoomChannel
+from app.db.models import ChatMessage, GameEvent, Room, RoomChannel, RoomMember
 from app.db.session import session_factory
 from test_chat_timeline import match, post, command, ORIGIN
 
@@ -168,6 +169,47 @@ def test_waiting_send_rechecks_phase_after_room_lock(monkeypatch):
             async with session_factory()() as db:
                 assert await db.scalar(select(GameEvent.id).where(GameEvent.room_id == room_id,
                     GameEvent.client_request_id == UUID(body['client_request_id']))) is None
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize('endpoint', ['legacy', 'v2'])
+def test_queued_chat_cannot_commit_after_membership_is_revoked(monkeypatch, endpoint):
+    async def run():
+        async with match() as (clients, ids, base, room_id):
+            actor = clients[1]
+            common = find(await catalog(actor, base), 'common')
+            authorized = asyncio.Event()
+            target = chat if endpoint == 'legacy' else channels
+            original_access = target.require_room_access
+
+            async def signal_access(*args, **kwargs):
+                result = await original_access(*args, **kwargs)
+                authorized.set()
+                return result
+
+            monkeypatch.setattr(target, 'require_room_access', signal_access)
+            body = command(text='Queued before kick')
+            async with session_factory()() as db:
+                room = await db.scalar(select(Room).where(Room.id == room_id).with_for_update())
+                pending = asyncio.create_task(
+                    actor.post(base + '/chat/messages', json={**body, 'channel': 'common'},
+                               headers={'Origin': ORIGIN}) if endpoint == 'legacy'
+                    else addressed(actor, base, common, body))
+                await asyncio.wait_for(authorized.wait(), timeout=2)
+                member = await db.get(RoomMember, (room_id, UUID(ids[1])))
+                member.left_at = now_utc()
+                member.seat_number = None
+                await append_event(db, room.id, UUID(ids[0]), 'member.kicked', 'room',
+                                   {'user_id': ids[1]})
+                await db.commit()
+            response = await asyncio.wait_for(pending, timeout=3)
+            assert response.status_code == 403, response.text
+            async with session_factory()() as db:
+                assert await db.scalar(select(GameEvent.id).where(
+                    GameEvent.room_id == room_id,
+                    GameEvent.client_request_id == UUID(body['client_request_id']))) is None
+                assert await db.scalar(select(ChatMessage.id).where(
+                    ChatMessage.room_id == room_id, ChatMessage.text == body['text'])) is None
     asyncio.run(run())
 
 

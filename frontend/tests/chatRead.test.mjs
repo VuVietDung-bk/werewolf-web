@@ -6,7 +6,10 @@ import ts from 'typescript'
 
 const flush=async()=>{for(let i=0;i<10;i++)await Promise.resolve()}
 function load(name,globals={}){
- const sandbox={exports:{},...globals}
+ const sandbox={exports:{},require:specifier=>{
+  assert.equal(specifier,'./metadataPolicy.json')
+  return {__esModule:true,default:JSON.parse(readFileSync(new URL('../src/components/chat/metadataPolicy.json',import.meta.url),'utf8'))}
+ },...globals}
  vm.runInNewContext(ts.transpileModule(readFileSync(new URL(`../src/components/chat/${name}.ts`,import.meta.url),'utf8'),{
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,sandbox)
  return sandbox.exports
@@ -44,7 +47,7 @@ function fixture(){
  const {ReadQueue}=load('readQueue',{AbortController,
   setTimeout:(run,delay)=>{const key=++id;timers.set(key,{time:now+delay,run});return key},clearTimeout:key=>timers.delete(key)})
  const queue=new ReadQueue({send:(channel,item,signal)=>{sent.push({channel,item,signal});return sender(channel,item,signal)},
-  changed:()=>changed.push(true),visible:()=>visible})
+  changed:value=>changed.push(value),visible:()=>visible})
  return {queue,clock,sent,changed,setSender:next=>{sender=next},setVisible:next=>{visible=next}}
 }
 test('visible positions coalesce without comparing UUIDs and duplicate success does not send again',async()=>{
@@ -63,6 +66,14 @@ test('new visible item while an ACK is pending waits for that request before sen
  f.setSender(async()=>{});release();await flush();await f.clock.advance(250)
  assert.deepEqual(f.sent.map(item=>item.item),['older','newer']);f.queue.stop()
 })
+test('scrolling over acknowledged prefixes does not replace a pending newer receipt',async()=>{
+ const f=fixture()
+ f.queue.push('dm','role_request:id@version-one');await f.clock.advance(250)
+ f.queue.push('dm','chat:newer');f.queue.push('dm','role_request:id@version-one');await f.clock.advance(250)
+ assert.deepEqual(f.sent.map(row=>row.item),['role_request:id@version-one','chat:newer'])
+ f.queue.push('dm','role_request:id@version-two');await f.clock.advance(250)
+ assert.equal(f.sent.at(-1).item,'role_request:id@version-two');f.queue.stop()
+})
 test('transient failure retries and dispose aborts old-user work without a late refresh',async()=>{
  const f=fixture();let attempts=0
  f.setSender(async()=>{if(++attempts===1)throw new Error('offline')})
@@ -72,4 +83,15 @@ test('transient failure retries and dispose aborts old-user work without a late 
  f.queue.push('team','two');await f.clock.advance(250);f.queue.stop()
  assert.equal(f.sent.at(-1).signal.aborted,true)
  release();await flush();await f.clock.advance(10000);assert.equal(f.changed.length,1)
+})
+
+test('queue forwards true/false transport outcomes without changing receipt deduplication',async()=>{
+ const f=fixture();f.setSender(async()=>true);f.queue.push('common','one');await f.clock.advance(250)
+ f.setSender(async()=>false);f.queue.push('common','two');await f.clock.advance(250)
+ assert.deepEqual(f.changed,[true,false]);f.queue.push('common','two');await f.clock.advance(1000);assert.equal(f.sent.length,2);f.queue.stop()
+})
+test('queue never forwards an outcome for a failed request before retry succeeds',async()=>{
+ const f=fixture();let n=0;f.setSender(async()=>{if(++n===1)throw new Error('offline');return true})
+ f.queue.push('common','one');await f.clock.advance(250);assert.equal(f.changed.length,0)
+ await f.clock.advance(3000);assert.deepEqual(f.changed,[true]);f.queue.stop()
 })

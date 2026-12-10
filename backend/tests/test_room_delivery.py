@@ -3,7 +3,7 @@ import asyncio
 from uuid import UUID, uuid4
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select
 
 from app.db.events import append_event
 from app.db.models import GameEvent, Outbox, Room, RoomDelivery, RoomDeliveryStream
@@ -151,25 +151,28 @@ def test_team_change_old_history_and_kick_replay_boundary():
     asyncio.run(run())
 
 
-def test_source_outbox_and_delivery_rollback_together(monkeypatch):
-    from app.db import events
-
+def test_source_outbox_and_delivery_rollback_together():
     async def run():
         async with match() as (clients, ids, base, room_id):
             host, a, *_ = clients
-            original = events.record_deliveries
-            async def broken(db, room, event):
-                await original(db, room, event)
-                raise RuntimeError('Injected delivery failure')
+            fired = []
+            def broken(_conn, _cursor, statement, *_args):
+                if statement.lstrip().startswith('WITH updated_room AS'):
+                    fired.append(True)
+                    raise RuntimeError('Injected delivery failure')
             before_a, before_host = await sync(a, base), await sync(host, base)
             async with session_factory()() as db:
                 version = (await db.get(Room, room_id)).version
                 count = await db.scalar(select(func.count()).select_from(Outbox))
             body = command(channel='common', text='Must roll back')
-            with monkeypatch.context() as patch:
-                patch.setattr(events, 'record_deliveries', broken)
+            engine = session_factory().kw['bind'].sync_engine
+            event.listen(engine, 'after_cursor_execute', broken)
+            try:
                 with pytest.raises(RuntimeError, match='Injected delivery failure'):
                     await post(host, base + '/chat/messages', body)
+            finally:
+                event.remove(engine, 'after_cursor_execute', broken)
+            assert fired == [True]
             assert not (await sync(a, base, before_a['next_cursor']))['deliveries']
             assert not (await sync(host, base, before_host['next_cursor']))['deliveries']
             async with session_factory()() as db:

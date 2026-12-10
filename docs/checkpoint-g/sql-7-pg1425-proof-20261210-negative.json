@@ -1,0 +1,40 @@
+{
+  "result": "pass",
+  "checks": [
+    "authentic matching8PID/APIpool20/outbox1/source/frontend/dependency/test/binary/restart/audit proof accepted",
+    "synthetic8PID sparseWS remains rejected by all policy and accepted only with matching authentic proof",
+    "reject missing proof",
+    "reject wrong worker proof",
+    "reject missing HTTP PID",
+    "reject unknown WS PID",
+    "reject too few handshakes",
+    "reject negative counter",
+    "reject noninteger counter",
+    "reject proof with wrong WS routing",
+    "reject proof with wrong edge WS routing",
+    "reject proof with untracked edge config",
+    "reject proof with empty config binding",
+    "reject proof with failed proof",
+    "reject proof with missing all-PID handoff",
+    "reject proof with wrong worker count",
+    "reject proof with wrong API pool",
+    "reject proof with wrong outbox pool",
+    "reject proof with missing restart PID8",
+    "reject proof with missing browser restart PID8",
+    "reject proof with missing Redis subscriber",
+    "reject proof with stale backend",
+    "reject proof with changed dependency",
+    "reject proof with wrong upstream count",
+    "reject proof with proxy command retry",
+    "reject proof with stale helper",
+    "reject proof with incomplete outbox",
+    "reject proof with unsafe WS methods",
+    "reject proof with wrong WS retry budget",
+    "raw authentic proof remains byte-identical"
+  ],
+  "proof_sha256": "a27bdeb757e711af292fe85f821367c4f2e9439a9574617da8c7a851e647a143",
+  "limits": [
+    "Allocation counters are synthetic guard inputs; actual pinned functionality comes from the referenced real proof.",
+    "No failed load/proof rewritten as success; no latency or capacity approval."
+  ]
+}

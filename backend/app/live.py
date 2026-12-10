@@ -27,6 +27,7 @@ router = APIRouter(tags=["live"])
 logger = logging.getLogger(__name__)
 POLL_INTERVAL_SECONDS = 0.4
 EVENT_BATCH_SIZE = 100
+FEED_DRAIN_TIMEOUT_SECONDS = 3
 SELF_VISIBLE_PLAYER_ACTIONS = {
     "player.kill", "player.revive", "player.add_effect", "player.remove_effect",
     "player.change_role", "player.change_faction", "player.change_team",
@@ -198,7 +199,8 @@ class LiveHub:
             if url and (self.listener is None or self.listener.done()):
                 self.listener = asyncio.create_task(self.listen(url))
 
-    async def remove(self, room_id: UUID, connection: Connection) -> None:
+    async def remove(self, room_id: UUID, connection: Connection, *, drain: bool = True) -> None:
+        feed_task = listener = None
         async with self.lock:
             feed = self.feeds.get(room_id)
             if feed is None:
@@ -206,19 +208,30 @@ class LiveHub:
             feed.connections.discard(connection)
             if not feed.connections:
                 self.feeds.pop(room_id, None)
-                if feed.task is not None:
-                    feed.task.cancel()
-                    try:
-                        await feed.task
-                    except asyncio.CancelledError:
-                        pass
+                feed.wake.set()
+                feed_task = feed.task
             if not self.feeds and self.listener is not None:
-                self.listener.cancel()
-                try:
-                    await self.listener
-                except asyncio.CancelledError:
-                    pass
+                listener = self.listener
                 self.listener = None
+                listener.cancel()
+        # A normal last-socket disconnect must not abort an in-flight DB read.
+        # Detach first so reconnects and other rooms can use the hub immediately.
+        try:
+            if feed_task is not None:
+                try:
+                    if drain:
+                        await asyncio.wait({feed_task}, timeout=FEED_DRAIN_TIMEOUT_SECONDS)
+                finally:
+                    if not feed_task.done():
+                        feed_task.cancel()
+                    result, = await asyncio.gather(feed_task, return_exceptions=True)
+                    if isinstance(result, Exception):
+                        raise result
+        finally:
+            if listener is not None:
+                result, = await asyncio.gather(listener, return_exceptions=True)
+                if isinstance(result, Exception):
+                    raise result
 
 
 hub = LiveHub()
@@ -229,17 +242,20 @@ async def room_live(websocket: WebSocket, room_id: UUID) -> None:
     if not origin_allowed(websocket.headers.get("origin")):
         await websocket.close(code=4403)
         return
+    code = None
     async with session_factory()() as db:
         identity = await lookup_session(db, websocket.cookies.get(COOKIE_NAME))
         if identity is None:
-            await websocket.close(code=4401)
-            return
-        user, session = identity
-        try:
-            await require_room_access(db, room_id, user.id)
-        except HTTPException as error:
-            await websocket.close(code=4404 if error.status_code == 404 else 4403)
-            return
+            code = 4401
+        else:
+            user, session = identity
+            try:
+                await require_room_access(db, room_id, user.id)
+            except HTTPException as error:
+                code = 4404 if error.status_code == 404 else 4403
+    if code:
+        await websocket.close(code=code)
+        return
     # Legacy numeric replay is retired for every client. No ready/cursor frame.
     await websocket.accept()
     await websocket.close(code=4406)

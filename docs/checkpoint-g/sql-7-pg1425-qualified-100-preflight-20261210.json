@@ -1,0 +1,82 @@
+{
+  "ready": true,
+  "checks": {
+    "complete_protocol": true,
+    "parent_CPU_lt_0_80": true,
+    "all_HTTP_children_present": true,
+    "each_HTTP_child_CPU_lt_0_80": true,
+    "parent_loop_p95_le_50ms": true,
+    "each_child_loop_p95_le_50ms": true,
+    "client_blocked_p95_le_50ms": true,
+    "launch_lag_p99_le_half_interval": true,
+    "all_HTTP_child_CPU_coverage_ge90pct": true,
+    "projection_same_room_size_and_per_room_rate": true,
+    "human_schedule_exact": true,
+    "human_action_launch_p95_le_500ms": true,
+    "projected_parent_CPU_lt_0_80": true,
+    "projected_each_HTTP_child_CPU_lt_0_80": true
+  },
+  "projection": {
+    "actor_room_multiplier": 2.0,
+    "parent_mean_cores": 0.17917845839543178,
+    "HTTP_children_mean_cores": {
+      "runner_http_1": 0.09896679337542072,
+      "runner_http_2": 0.11855920424669693,
+      "runner_http_3": 0.10332066245792655,
+      "runner_http_4": 0.10733961853408577,
+      "runner_http_5": 0.07753236096923824,
+      "runner_http_6": 0.07652762195019842,
+      "runner_http_7": 0.0691595358105732,
+      "runner_http_8": 0.07334594838990573
+    },
+    "API_mean_cores_sum": 2.0577055109935203
+  },
+  "next_workload": {
+    "rooms": 4,
+    "players_each": 25,
+    "rate": 4
+  },
+  "limits": [
+    "Conservative generator fidelity guard, never application SLO/SQLpool/error approval.",
+    "CPU projection assumes same room size/per-room rate; actual higher-level cadence/queue/loop/CPU and retained samples must still be reviewed.",
+    "API CPU projection is diagnostic only, not a throughput guarantee. ChildCPU is separate from the parent; coverage and sampled peak limits remain."
+  ],
+  "reference": "sql-7-pg1425-qualified-50-20261210-normal.json",
+  "reference_SHA256": "960560aea9a3f8ad21c121ca6df10ac4ff8877f7b0fe8db30bd2daaf2614f40e",
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "preflight_helper_sha256": "c2f6da1e6bee0729b343a515b3ef5db6954011dd8c820b68183ff08bb781f5ea",
+  "resource_inspector_sha256": "fe805b2c121e036618067835fe2225b3af234b07413c60bade9fa07eb442c115",
+  "reference_execution_evidence": {
+    "file": "sql-7-pg1425-qualified-50-20261210-normal-exit.json",
+    "sha256": "ed4708515cd4bcb5c0f31fc4153e003098558d2f438a17717d9fa96096a27224",
+    "returncode": 0,
+    "pid": 47249,
+    "elapsed_seconds": 137.962
+  }
+}

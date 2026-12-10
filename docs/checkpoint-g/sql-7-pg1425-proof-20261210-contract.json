@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "source_pins": {
+    "check_checkpoint_workers.py": "0d3afa2f558b61222eed85f1ba86e27ad37656ef08b1f5f2577f0d3a1229c102",
+    "check_checkpoint_faults.py": "6153658fea328044b5db17477ddad116ced3bdcb1731e9fc05dc333f6e8b9a53",
+    "check_checkpoint_fault_browser.py": "a6bfcfd611a65bebdf4cd315c3f6ccc0b92b35bea6bc15fce533fc6d9dbb7e8d",
+    "check_checkpoint_sql2_browser.py": "ec3017705bf0199c98d4fa32c5270264cbbc90fafb0a3edbca540ea69db7a9db",
+    "check_checkpoint_expanded_topology_participation.py": "fac61c4ef6945bc07e6155054927a3451d5193748dc02694a7840bba29984b09"
+  },
+  "websocket_routing": "room-hash",
+  "api_workers": 8,
+  "APIpool": [
+    20,
+    0
+  ],
+  "outbox_pool": [
+    1,
+    0
+  ],
+  "nginx_sha256": "c6442e0e4d0dfc6ae2fd808bffaaf47225876cc72ff728571731a99d52742120",
+  "stages": [
+    "recovery",
+    "browser",
+    "negative"
+  ],
+  "limits": [
+    "Source/policy/behavior proof only, not latency/capacity. No source/test edits during execution."
+  ]
+}

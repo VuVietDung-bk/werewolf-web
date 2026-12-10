@@ -1,0 +1,1234 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "case": "desktop-mobile-use-snapshot-without-legacy-paired-rpcs-and-one-socket-each",
+      "result": "pass"
+    },
+    {
+      "case": "ACK-native200-applies-read-state-to-real-badge-without-extra-metadata-RPC",
+      "result": "pass"
+    },
+    {
+      "case": "ACK204-from-committed-backend-triggers-one-fallback-RPC-and-clears-real-badge",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-dm-and-unpublished-death-do-not-change-unrelated-player-metadata",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-public-vote-renders-and-secret-ballot-does-not-change-peer-metadata-or-timeline",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-notice-creation-deletion-and-visible-read-badge-stay-in-sync",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-edit-reaction-delete-keep-creation-unread-and-latest-source-fallback",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-role-request-review-acks-new-receipt-version-in-real-dom",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-scroll-loads-older-history-without-acking-new-unseen-arrival",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-real-corrupted-cursor-resyncs-fresh-history-and-preserves-draft",
+      "result": "pass"
+    },
+    {
+      "case": "selected-timeline-renders-while-metadata-response-is-held",
+      "result": "pass"
+    },
+    {
+      "case": "urgent-mute-aborts-stale-snapshot-and-late-response-cannot-enable-send",
+      "result": "pass"
+    },
+    {
+      "case": "modal-visible-prefix-ack-read-state-and-two-tabs-converge-without-full-ack-refresh",
+      "result": "pass"
+    },
+    {
+      "case": "snapshot-failure-removes-stale-controls-and-six-second-poll-recovers",
+      "result": "pass"
+    },
+    {
+      "case": "websocket-loss-keeps-timeline-polling-and-reconnects-one-live-socket",
+      "result": "pass"
+    },
+    {
+      "case": "phase-changes-refresh-permissions-without-waiting-for-normal-metadata-debounce",
+      "result": "pass"
+    },
+    {
+      "case": "KT2-finished-room-expands-private-history-to-consenting-members-and-stays-read-only",
+      "result": "pass"
+    },
+    {
+      "case": "switch-room-aborts-old-metadata-and-keeps-new-room-draft-and-audience",
+      "result": "pass"
+    },
+    {
+      "case": "kick-clears-room-controls-and-stops-old-room-work",
+      "result": "pass"
+    }
+  ],
+  "page_errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-ByVUR0H4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/jsx-runtime-1oK71wdq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-B7h-Iwyr.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ChatPanel-DlIikb40.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CcC0Wp7M.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/dialogFocus-2JlbaKTZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CoUwWWiQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-ByVUR0H4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/jsx-runtime-1oK71wdq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-B7h-Iwyr.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ChatPanel-DlIikb40.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CcC0Wp7M.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/dialogFocus-2JlbaKTZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CoUwWWiQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:ee08f2e5-6b1f-4668-a542-8f3ac2d93335"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:7609b0e2-559e-40d1-8276-951f968b754b"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:f873635f-14de-47d9-86e6-a58fb243a74a"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:4555d054-3031-42a9-b057-67bffd1de109"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-ByVUR0H4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/jsx-runtime-1oK71wdq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-B7h-Iwyr.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ChatPanel-DlIikb40.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CcC0Wp7M.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/dialogFocus-2JlbaKTZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CoUwWWiQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/VotePanel-CmDLxEum.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/votes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/votes/dd480376-9631-44c6-9eff-461cf1ff6513"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/read",
+      "read": {
+        "visible_item_id": "vote_activity:ffb31b66-91ac-4f9c-bfe6-71ea7293398a"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/votes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/votes/83b2c1c0-4a41-41f3-b46d-02d12b47fcd5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/read",
+      "read": {
+        "visible_item_id": "vote_activity:1e1077db-845c-4bec-92bf-89efaf75715a"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/assets/DeathNotices-Dn1d7GjC.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c10e9279-a33f-49e0-a647-f68a4c7f2b9b/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c94b00c7-ff1c-481b-bc49-5d80d7dbdda8/timeline"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c94b00c7-ff1c-481b-bc49-5d80d7dbdda8/read",
+      "read": {
+        "visible_item_id": "announcement:4ddd0a4e-7ada-437a-85c3-186871495685"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/c94b00c7-ff1c-481b-bc49-5d80d7dbdda8/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:a228c6f0-1794-484d-abbe-f4e94baeda5b"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:432822dc-dcf7-4d8e-ab3c-03afa048b3ee"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/read",
+      "read": {
+        "visible_item_id": "role_request:bb79ebde-3fb4-499f-a712-e7a8317fe3ac",
+        "read_receipt": "0210edbe-bf41-4205-a6a0-0f69594b8fb0"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/read",
+      "read": {
+        "visible_item_id": "role_request:bb79ebde-3fb4-499f-a712-e7a8317fe3ac",
+        "read_receipt": "16ec8a56-f5bf-4ada-9e75-0490975574f4"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/read",
+      "read": {
+        "visible_item_id": "private_message:513e8eff-c088-4650-bfc8-af3137b88934"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:7d7575f5-e1dc-4391-8e56-62375309c148"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-ByVUR0H4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/jsx-runtime-1oK71wdq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-B7h-Iwyr.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ChatPanel-DlIikb40.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CcC0Wp7M.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/dialogFocus-2JlbaKTZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CoUwWWiQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/read",
+      "read": {
+        "visible_item_id": "private_message:762cf3f3-eb10-48b6-ace6-16d81c0c3bff"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:7ce4319f-64f8-42a6-a7d6-bd5ede427f18"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/a3f5bff7-3d2a-49a4-a93c-3468e150bff9/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:2127a57e-329f-437a-9671-b2adc4886cf1"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/sync"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/sync"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/read-state"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/read",
+      "read": {
+        "visible_item_id": "chat:77069216-06f3-446f-88fe-f42acca5138a"
+      },
+      "include_read_state": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/sync"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/855e2b2b-4791-48df-9216-af0995cd2075/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-ByVUR0H4.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/jsx-runtime-1oK71wdq.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-B7h-Iwyr.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ChatPanel-DlIikb40.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CcC0Wp7M.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/dialogFocus-2JlbaKTZ.js"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/RoleRequestTools-CoUwWWiQ.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/ea3c1c5c-b47b-4614-8ed8-3019251fc235/changes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/fa4b233f-054f-45e4-bf78-f269e27c0298/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/assets/v1/lobby-night-v1.webp"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1/channels/7a4b07bf-a9fe-43f5-af3a-f6d1947045a4/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1/channels/snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/efb47a2f-a3cb-43a5-b244-82a2227f3da1/channels/7a4b07bf-a9fe-43f5-af3a-f6d1947045a4/timeline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/mine"
+    }
+  ],
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "api_workers": 8,
+  "metadata_refresh_selection": {
+    "ordinary_events": 3,
+    "snapshot_requests": 0,
+    "read_state_requests": 3
+  },
+  "api_pool": {
+    "size": 20,
+    "max_overflow": 0,
+    "timeout_seconds": 30.0,
+    "ceiling": 20,
+    "pre_ping": true
+  },
+  "aggregate_api_pool_ceiling": 160,
+  "budget": {
+    "result": "pass",
+    "limits": {
+      "max_connections": 200,
+      "superuser_reserved_connections": 3,
+      "reserved_connections": 0,
+      "role_connection_limit": -1,
+      "database_connection_limit": -1
+    },
+    "capacity_constraints": {
+      "ordinary_server_slots": 197
+    },
+    "effective_capacity": 197,
+    "components": [
+      {
+        "name": "api",
+        "processes": 8,
+        "pool_size": 20,
+        "max_overflow": 0,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "outbox",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "load-runner",
+        "processes": 0,
+        "pool_size": 10,
+        "max_overflow": 10,
+        "timeout_seconds": 30.0
+      },
+      {
+        "name": "maintenance/migration/backup",
+        "processes": 2,
+        "pool_size": 1,
+        "max_overflow": 0
+      },
+      {
+        "name": "monitor",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0
+      },
+      {
+        "name": "admin/preflight",
+        "processes": 1,
+        "pool_size": 1,
+        "max_overflow": 0
+      }
+    ],
+    "configured_connection_ceiling": 165,
+    "headroom": 10,
+    "other_allocated_connections": 0,
+    "required_total": 175,
+    "unallocated_slots": 22,
+    "limits_of_estimate": [
+      "Ceilings include size +overflow for every process, not only observed checkouts.",
+      "All clients are conservatively charged to the same database/role; privileged reserved slots are not used.",
+      "Other services sharing PostgreSQL need an explicit allocation; live occupancy is not a substitute for a budget."
+    ]
+  },
+  "api_processes": {
+    "api": 26805,
+    "api_2": 26806,
+    "api_3": 26807,
+    "api_4": 26808,
+    "api_5": 26813,
+    "api_6": 26815,
+    "api_7": 26816,
+    "api_8": 26817
+  },
+  "browser_script_sha256": "c1372688294ba3cc11559b18ebd61d0df4dc3eb628fbae0e9043aa1236a75385",
+  "api_routing": "nginx",
+  "websocket_routing": "room-hash",
+  "edge": {
+    "routing": "nginx",
+    "front_url": "http://127.0.0.1:8029",
+    "version": "nginx version: nginx/1.18.0 (Ubuntu)",
+    "websocket_routing": "room-hash",
+    "websocket_allowed_methods": [
+      "GET"
+    ],
+    "websocket_retry_policy": "GET handshake error/timeout, <=8tries and <=2s; none after101",
+    "successful_WS_upgrades_with_retry": 0,
+    "binary_sha256": "c6442e0e4d0dfc6ae2fd808bffaaf47225876cc72ff728571731a99d52742120",
+    "config_sha256": "97b2f37607d0df2d0b353ab0de3f8f68678ea46d3b66a001cbb1778cfa38dc4e",
+    "expected_config_sha256": "97b2f37607d0df2d0b353ab0de3f8f68678ea46d3b66a001cbb1778cfa38dc4e",
+    "actual_process": {
+      "pid": 26819,
+      "verified_uid": 65534,
+      "children": []
+    },
+    "single_process": true,
+    "uid": 65534,
+    "directory": "/tmp/ma-soi-edge-sp78yl84",
+    "methods": {
+      "GET": 213,
+      "POST": 98,
+      "PATCH": 3,
+      "PUT": 1
+    },
+    "statuses": {
+      "200": 304,
+      "201": 2,
+      "101": 7,
+      "409": 1,
+      "499": 1
+    },
+    "requests": 315,
+    "upstream_attempts": {
+      "127.0.0.1:8031": 39,
+      "127.0.0.1:8032": 38,
+      "127.0.0.1:8033": 45,
+      "127.0.0.1:8034": 39,
+      "127.0.0.1:8035": 38,
+      "127.0.0.1:8036": 38,
+      "127.0.0.1:8037": 39,
+      "127.0.0.1:8038": 39
+    },
+    "read_requests_with_retry": 0,
+    "mutation_requests_with_retry": 0,
+    "access_log_fields": [
+      "method",
+      "status",
+      "upstream_status",
+      "upstream_address"
+    ],
+    "mutation_retry_policy": "off",
+    "upstream_workers": 8,
+    "read_retry_policy": "error/timeout, <=8tries and <=2s",
+    "limits": [
+      "No URI/query/header/body logged; errors disabled to avoid cursor/session leakage.",
+      "Test binary and routing are explicit; not a production nginx release recommendation."
+    ]
+  },
+  "cleanup": {
+    "owned_database_dropped": true,
+    "owned_services_stopped": true
+  }
+}

@@ -34,8 +34,10 @@ async def publish_batch(db: AsyncSession, client: redis.Redis,
                         room_id: UUID | None = None) -> tuple[int, bool]:
     """Claim unpublished rows; acknowledge only after PUBLISH succeeds.
 
-    A crash after PUBLISH and before commit may publish a duplicate hint. The
-    WebSocket feed reads unique event sequences from PostgreSQL, so that is safe.
+    One room hint can cover multiple claimed rows. Return the number of covered
+    rows, keeping the worker's bounded-batch drain policy independent of packets.
+    A crash after PUBLISH and before commit may publish a duplicate hint; readers
+    use PostgreSQL cursors, never the hint's sequence as their replay checkpoint.
     """
     async with db.begin():
         query = select(Outbox, GameEvent).join(
@@ -48,29 +50,39 @@ async def publish_batch(db: AsyncSession, client: redis.Redis,
             of=Outbox, skip_locked=True))).all()
         published = 0
         failed = False
+        groups = {}
         for pending, event in rows:
-            pending.attempts += 1
+            groups.setdefault(event.room_id, []).append((pending, event))
+        for claimed_room, group in groups.items():
+            # Attempts belong to every durable row covered by this notification.
+            for pending, _event in group:
+                pending.attempts += 1
             try:
                 await client.publish(CHANNEL, json.dumps({
-                    "room_id": str(event.room_id), "sequence": event.sequence,
+                    "room_id": str(claimed_room),
+                    "sequence": max(event.sequence for _pending, event in group),
                 }, separators=(",", ":")))
             except (redis.RedisError, OSError, asyncio.TimeoutError):
                 failed = True
-                logger.warning("Redis unavailable; outbox row %s will retry", pending.id)
+                logger.warning("Redis unavailable; outbox row %s will retry", group[0][0].id)
                 break
-            pending.published_at = now_utc()
-            published += 1
+            published_at = now_utc()
+            for pending, _event in group:
+                pending.published_at = published_at
+                published += 1
     return published, failed
 
 
 async def run_worker(url: str, stop: asyncio.Event | None = None) -> None:
+    # Invalid operator settings fail before entering the retry loop.
+    factory = session_factory()
     client = redis_client(url)
     failures = 0
     last_heartbeat = 0.0
     try:
         while stop is None or not stop.is_set():
             try:
-                async with session_factory()() as db:
+                async with factory() as db:
                     published, failed = await publish_batch(db, client)
                 if not failed and time.monotonic() - last_heartbeat >= 5:
                     await client.set(HEARTBEAT_KEY, str(time.time()), ex=20)

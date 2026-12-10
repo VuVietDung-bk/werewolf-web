@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, require_room_access
 from app.db.models import GameEvent, RoleSnapshot, Room, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 
 router = APIRouter(prefix="/api/rooms/{room_id}/transcript", tags=["transcript"])
 Category = Literal["all", "room", "member", "role_set", "role", "roles", "game",
@@ -213,7 +213,7 @@ async def get_transcript(room_id: UUID, response: Response,
                          category: Category = "all",
                          q: str = Query(default="", max_length=120),
                          user: User = Depends(current_user),
-                         db: AsyncSession = Depends(get_db)) -> TranscriptPage:
+                         db: AsyncSession = request_db) -> TranscriptPage:
     room = await finished_room(db, room_id, user.id)
     response.headers["Cache-Control"] = "private, no-store"
     info = await transcript_info(db, room)
@@ -239,7 +239,7 @@ async def export_transcript(room_id: UUID, format: Literal["json", "csv"],
                             category: Category = "all",
                             q: str = Query(default="", max_length=120),
                             user: User = Depends(current_user),
-                            db: AsyncSession = Depends(get_db)) -> Response:
+                            db: AsyncSession = request_db) -> Response:
     room = await finished_room(db, room_id, user.id)
     info = await transcript_info(db, room)
     markers = await phase_markers(db, room_id)

@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import POSTGAME_POLICY_VERSION, current_user, now_utc, require_room_access
 from app.db.events import append_event
 from app.db.models import DraftTurn, GameEvent, PlayerState, RoleAssignment, RoleDefinition, RoleIcon, RoleSet, RoleSnapshot, Room, RoomMember, User, VoteRound
-from app.db.session import get_db
+from app.db.session import request_db
 from app.scheduled_announcements import cancel_all_scheduled, cancel_status_schedule, release_scheduled
 
 router = APIRouter(prefix="/api/rooms", tags=["rooms"])
@@ -152,7 +152,7 @@ async def room_output(db: AsyncSession, room: Room, user_id: UUID) -> RoomOutput
 
 @router.post("", response_model=RoomOutput, status_code=201)
 async def create_room(
-    body: CreateRoomInput, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    body: CreateRoomInput, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
     name = body.name.strip()
     if not name:
@@ -172,7 +172,7 @@ async def create_room(
 
 @router.get("/mine", response_model=list[RoomSummary])
 async def my_rooms(
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> list[RoomSummary]:
     active = select(RoomMember.room_id).join(Room, Room.id == RoomMember.room_id).where(
         RoomMember.user_id == user.id,
@@ -195,7 +195,7 @@ async def my_rooms(
 
 @router.post("/join", response_model=RoomOutput)
 async def join_room(
-    body: JoinRoomInput, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    body: JoinRoomInput, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
     code = body.code.strip().upper()
     await lock_account(db, user.id)
@@ -243,7 +243,7 @@ async def join_room(
 
 @router.get("/{room_id}", response_model=RoomOutput)
 async def get_room(
-    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
     await require_room_access(db, room_id, user.id)
     return await room_output(db, await db.get(Room, room_id), user.id)
@@ -252,7 +252,7 @@ async def get_room(
 @router.patch("/{room_id}/settings", response_model=RoomOutput)
 async def update_settings(
     room_id: UUID, body: RoomSettingsInput,
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one_or_none()
     if room is None:
@@ -299,7 +299,7 @@ async def update_settings(
 
 @router.post("/{room_id}/leave", status_code=204)
 async def leave_room(
-    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    room_id: UUID, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> None:
     await lock_account(db, user.id)
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one_or_none()
@@ -324,7 +324,7 @@ async def leave_room(
 @router.post("/{room_id}/players/{player_id}/kick", response_model=RoomOutput)
 async def kick_player(room_id: UUID, player_id: UUID, body: KickInput,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                      db: AsyncSession = request_db) -> RoomOutput:
     if player_id == user.id:
         raise HTTPException(status_code=403, detail="Quản trò không thể tự kick")
     await lock_account(db, player_id)
@@ -390,7 +390,7 @@ async def kick_player(room_id: UUID, player_id: UUID, body: KickInput,
 
 @router.post("/{room_id}/cancel", status_code=204)
 async def cancel_lobby(room_id: UUID, user: User = Depends(current_user),
-                       db: AsyncSession = Depends(get_db)) -> None:
+                       db: AsyncSession = request_db) -> None:
     await lock_account(db, user.id)
     room = await locked_host_room(db, room_id, user.id)
     if room.status not in {"open", "closed", "drafting", "assigned"}:
@@ -403,7 +403,7 @@ async def cancel_lobby(room_id: UUID, user: User = Depends(current_user),
 
 @router.post("/{room_id}/game/next", response_model=RoomOutput)
 async def next_game(room_id: UUID, user: User = Depends(current_user),
-                    db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                    db: AsyncSession = request_db) -> RoomOutput:
     # Lock account rows before the room row; join/leave follow the same order.
     candidate_ids = (await db.scalars(select(RoomMember.user_id).where(
         RoomMember.room_id == room_id, RoomMember.left_at.is_(None)))).all()
@@ -473,7 +473,7 @@ async def next_game(room_id: UUID, user: User = Depends(current_user),
 @router.post("/{room_id}/game/start", response_model=RoomOutput)
 async def start_game(
     room_id: UUID, body: GameCommandInput | None = None,
-    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)
+    user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
     room = await locked_host_room(db, room_id, user.id)
     request_id = body.client_request_id if body else None
@@ -524,7 +524,7 @@ async def repeated_game_command(db: AsyncSession, room_id: UUID, kind: str,
 @router.post("/{room_id}/game/advance", response_model=RoomOutput)
 async def advance_phase(room_id: UUID, body: AdvancePhaseInput,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                        db: AsyncSession = request_db) -> RoomOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"expected_phase_type": body.expected_phase_type,
                "expected_round_number": body.expected_round_number}
@@ -561,7 +561,7 @@ async def advance_phase(room_id: UUID, body: AdvancePhaseInput,
 @router.post("/{room_id}/game/pause", response_model=RoomOutput)
 async def pause_game(room_id: UUID, body: PauseInput,
                      user: User = Depends(current_user),
-                     db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                     db: AsyncSession = request_db) -> RoomOutput:
     room = await locked_host_room(db, room_id, user.id)
     reason = body.reason.strip()
     if not reason:
@@ -585,7 +585,7 @@ async def pause_game(room_id: UUID, body: PauseInput,
 @router.post("/{room_id}/game/resume", response_model=RoomOutput)
 async def resume_game(room_id: UUID, body: GameCommandInput | None = None,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                      db: AsyncSession = request_db) -> RoomOutput:
     room = await locked_host_room(db, room_id, user.id)
     request_id = body.client_request_id if body else None
     if await repeated_game_command(db, room_id, "game.resumed", request_id, {}):
@@ -605,7 +605,7 @@ async def resume_game(room_id: UUID, body: GameCommandInput | None = None,
 @router.post("/{room_id}/game/finish", response_model=RoomOutput)
 async def finish_game(room_id: UUID, body: FinishInput,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> RoomOutput:
+                      db: AsyncSession = request_db) -> RoomOutput:
     room = await locked_host_room(db, room_id, user.id)
     result, reason = body.result_label.strip(), body.result_reason.strip()
     if not result or not reason:

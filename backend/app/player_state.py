@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, require_room_access, require_room_host
 from app.db.events import append_event
 from app.db.models import ContentRevision, GameEvent, PlayerNote, PlayerState, RoleAssignment, RoleRequest, RoleSnapshot, Room, RoomMember, ScheduledAnnouncement, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.roles import RoleOutput, effective_role_data
 from app.rooms import locked_host_room
 from app.scheduled_announcements import cancel_status_schedule
@@ -177,7 +177,7 @@ async def host_board(db: AsyncSession, room_id: UUID) -> list[PlayerBoardItem]:
 
 @router.get("", response_model=list[PlayerBoardItem])
 async def get_players(room_id: UUID, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> list[PlayerBoardItem]:
+                      db: AsyncSession = request_db) -> list[PlayerBoardItem]:
     await require_room_host(db, room_id, user.id)
     room = await db.get(Room, room_id)
     if room.status not in {"playing", "finished"}:
@@ -187,7 +187,7 @@ async def get_players(room_id: UUID, user: User = Depends(current_user),
 
 @router.get("/{player_id}/notes", response_model=list[PlayerNoteOutput])
 async def get_notes(room_id: UUID, player_id: UUID, user: User = Depends(current_user),
-                    db: AsyncSession = Depends(get_db)) -> list[PlayerNoteOutput]:
+                    db: AsyncSession = request_db) -> list[PlayerNoteOutput]:
     await require_room_host(db, room_id, user.id)
     if await db.get(PlayerState, (room_id, player_id)) is None:
         raise HTTPException(status_code=404, detail="Người chơi không thuộc trận")
@@ -203,7 +203,7 @@ async def get_notes(room_id: UUID, player_id: UUID, user: User = Depends(current
 @router.post("/{player_id}/actions", response_model=ActionOutput)
 async def player_action(room_id: UUID, player_id: UUID, body: PlayerActionInput,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> ActionOutput:
+                        db: AsyncSession = request_db) -> ActionOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"user_id": str(player_id), "action": body.action,
                "text": body.text, "reason": body.reason}
@@ -298,7 +298,7 @@ async def player_action(room_id: UUID, player_id: UUID, body: PlayerActionInput,
 async def decide_publication_disposition(room_id: UUID, player_id: UUID,
                                          body: PublicationDispositionInput,
                                          user: User = Depends(current_user),
-                                         db: AsyncSession = Depends(get_db)) -> ActionOutput:
+                                         db: AsyncSession = request_db) -> ActionOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"user_id": str(player_id), "decision": body.decision, "reason": body.reason}
     prior = await db.scalar(select(GameEvent).where(
@@ -340,7 +340,7 @@ async def decide_publication_disposition(room_id: UUID, player_id: UUID,
 @router.post("/{player_id}/announce", response_model=ActionOutput)
 async def announce_player_status(room_id: UUID, player_id: UUID, body: AnnouncementInput,
                                  user: User = Depends(current_user),
-                                 db: AsyncSession = Depends(get_db)) -> ActionOutput:
+                                 db: AsyncSession = request_db) -> ActionOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"user_id": str(player_id), "moderator_reason": body.moderator_reason,
                "public_cause": body.public_cause, "reveal_role": body.reveal_role}
@@ -439,7 +439,7 @@ async def announce_player_status(room_id: UUID, player_id: UUID, body: Announcem
 
 @notices_router.get("/death-notices", response_model=list[PublicNotice])
 async def get_death_notices(room_id: UUID, user: User = Depends(current_user),
-                            db: AsyncSession = Depends(get_db)) -> list[PublicNotice]:
+                            db: AsyncSession = request_db) -> list[PublicNotice]:
     await require_room_access(db, room_id, user.id)
     events = (await db.scalars(select(GameEvent).where(
         GameEvent.room_id == room_id,

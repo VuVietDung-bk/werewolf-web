@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, require_room_access
 from app.db.events import append_event
 from app.db.models import PlayerState, RoleAssignment, RoleDefinition, RoleIcon, RoleSet, RoleSnapshot, Room, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 
 router = APIRouter(prefix="/api/rooms/{room_id}", tags=["roles"])
 Phase = Literal["day", "night"]
@@ -156,7 +156,7 @@ async def check_unique_name(db: AsyncSession, room_id: UUID, name: str, except_i
 
 @router.get("/role-catalog", response_model=CatalogOutput)
 async def get_catalog(room_id: UUID, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> CatalogOutput:
+                      db: AsyncSession = request_db) -> CatalogOutput:
     await require_room_access(db, room_id, user.id)
     snapshot = await db.get(RoleSnapshot, room_id)
     if snapshot is not None:
@@ -177,7 +177,7 @@ async def get_catalog(room_id: UUID, user: User = Depends(current_user),
 
 @router.patch("/role-set", response_model=CatalogOutput)
 async def rename_set(room_id: UUID, body: SetNameInput, user: User = Depends(current_user),
-                     db: AsyncSession = Depends(get_db)) -> CatalogOutput:
+                     db: AsyncSession = request_db) -> CatalogOutput:
     await locked_host_room(db, room_id, user.id)
     role_set = await db.get(RoleSet, room_id)
     if role_set is None:
@@ -193,7 +193,7 @@ async def rename_set(room_id: UUID, body: SetNameInput, user: User = Depends(cur
 
 @router.post("/roles", response_model=RoleOutput, status_code=201)
 async def create_role(room_id: UUID, body: RoleInput, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> RoleOutput:
+                      db: AsyncSession = request_db) -> RoleOutput:
     await locked_host_room(db, room_id, user.id)
     data = normalize(body)
     await validate_role_icon(db, room_id, body)
@@ -208,7 +208,7 @@ async def create_role(room_id: UUID, body: RoleInput, user: User = Depends(curre
 
 @router.put("/roles/{role_id}", response_model=RoleOutput)
 async def update_role(room_id: UUID, role_id: UUID, body: RoleInput,
-                      user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> RoleOutput:
+                      user: User = Depends(current_user), db: AsyncSession = request_db) -> RoleOutput:
     await locked_host_room(db, room_id, user.id)
     role = await db.get(RoleDefinition, role_id)
     if role is None or role.room_id != room_id:
@@ -226,7 +226,7 @@ async def update_role(room_id: UUID, role_id: UUID, body: RoleInput,
 @router.patch("/roles/{role_id}/quantity", response_model=RoleOutput)
 async def update_role_quantity(room_id: UUID, role_id: UUID, body: QuantityInput,
                                user: User = Depends(current_user),
-                               db: AsyncSession = Depends(get_db)) -> RoleOutput:
+                               db: AsyncSession = request_db) -> RoleOutput:
     await locked_host_room(db, room_id, user.id)
     role = await db.get(RoleDefinition, role_id)
     if role is None or role.room_id != room_id:
@@ -243,7 +243,7 @@ async def update_role_quantity(room_id: UUID, role_id: UUID, body: QuantityInput
 
 @router.delete("/roles/{role_id}", status_code=204)
 async def delete_role(room_id: UUID, role_id: UUID, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> None:
+                      db: AsyncSession = request_db) -> None:
     await locked_host_room(db, room_id, user.id)
     role = await db.get(RoleDefinition, role_id)
     if role is None or role.room_id != room_id:
@@ -272,7 +272,7 @@ SAMPLE_ROLES = [
 
 @router.post("/role-set/sample", response_model=CatalogOutput)
 async def add_sample_roles(room_id: UUID, user: User = Depends(current_user),
-                           db: AsyncSession = Depends(get_db)) -> CatalogOutput:
+                           db: AsyncSession = request_db) -> CatalogOutput:
     await locked_host_room(db, room_id, user.id)
     existing = (await db.scalars(select(RoleDefinition).where(RoleDefinition.room_id == room_id))).all()
     if existing:
@@ -287,7 +287,7 @@ async def add_sample_roles(room_id: UUID, user: User = Depends(current_user),
 
 @router.post("/roles/distribute-random", response_model=list[AssignmentOutput])
 async def distribute_random(room_id: UUID, user: User = Depends(current_user),
-                            db: AsyncSession = Depends(get_db)) -> list[AssignmentOutput]:
+                            db: AsyncSession = request_db) -> list[AssignmentOutput]:
     room = await locked_host_room(db, room_id, user.id)
     if room.status != "closed":
         raise HTTPException(status_code=409, detail="Đóng đăng ký trước khi phát role")
@@ -337,7 +337,7 @@ async def snapshot_assignments(db: AsyncSession, room_id: UUID) -> list[Assignme
 
 @router.get("/roles/my-assignment", response_model=AssignmentOutput | None)
 async def my_assignment(room_id: UUID, user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> AssignmentOutput | None:
+                        db: AsyncSession = request_db) -> AssignmentOutput | None:
     is_host = await require_room_access(db, room_id, user.id)
     if is_host:
         return None
@@ -347,7 +347,7 @@ async def my_assignment(room_id: UUID, user: User = Depends(current_user),
 
 @router.get("/roles/assignments", response_model=list[AssignmentOutput])
 async def all_assignments(room_id: UUID, user: User = Depends(current_user),
-                          db: AsyncSession = Depends(get_db)) -> list[AssignmentOutput]:
+                          db: AsyncSession = request_db) -> list[AssignmentOutput]:
     is_host = await require_room_access(db, room_id, user.id)
     if not is_host:
         raise HTTPException(status_code=403, detail="Chỉ quản trò xem được toàn bộ role")

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-10",
+  "result": "pass",
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "stages": [
+    {
+      "stage": "migration",
+      "returncode": 0,
+      "log": "sql-7-pg1425-validation-20261210-migration.txt"
+    },
+    {
+      "stage": "guard",
+      "returncode": 0,
+      "log": "sql-7-pg1425-validation-20261210-guard.txt"
+    },
+    {
+      "stage": "backend",
+      "returncode": 0,
+      "log": "sql-7-pg1425-validation-20261210-backend.txt"
+    },
+    {
+      "stage": "schema",
+      "returncode": 0,
+      "log": "sql-7-pg1425-validation-20261210-schema.txt"
+    }
+  ],
+  "capacity_qualified": false,
+  "postgresql_runtime_version": "14.25 (Ubuntu 14.25-0ubuntu0.22.04.2)",
+  "guard_counts": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_counts": {
+    "tests": 290,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cleanup": {
+    "owned_database_dropped": true
+  },
+  "source_unchanged": true
+}

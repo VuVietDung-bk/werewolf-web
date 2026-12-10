@@ -1,66 +1,90 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { api, ApiError, jsonBody, type ChannelCatalog, type ChatContext, type Room } from '../../api'
+import { api, ApiError, jsonBody, type ChannelCatalog, type ChannelReadState, type ChannelSnapshot, type ChatContext, type Room } from '../../api'
 import type { ConnectionState, RoomSignal } from '../../roomRealtime'
+import { MetadataRefresh, metadataSignal } from './metadataRefresh'
 import { ReadQueue } from './readQueue'
 import { chatIsVisible } from './visibleRead'
+import policy from './metadataPolicy.json'
 
 type Live = {state:ConnectionState;subscribe:(callback:(signal:RoomSignal)=>void)=>()=>void}
 type SharedChannels = Live & { markRead:(channel:string,item:string,receipt?:string|null)=>void;catalog: ChannelCatalog | null; context: ChatContext | null; error: string; refresh: () => Promise<void> }
 const ChannelContext = createContext<SharedChannels | null>(null)
+type MetadataState={scope:string;catalog:ChannelCatalog|null;context:ChatContext|null;error:string}
 
 export function useChannelCatalog(room: Room, userId: string, realtime:Live): SharedChannels {
-  const [state, setState] = useState<{catalog:ChannelCatalog|null;context:ChatContext|null;error:string}>({catalog:null,context:null,error:''})
-  const refreshRef = useRef<() => Promise<void>>(async () => {})
-  const queue=useRef<ReadQueue|null>(null)
+  const scope=JSON.stringify([room.id,userId])
+  const [state, setState] = useState<MetadataState>({scope,catalog:null,context:null,error:''})
+  const owner=useRef<{scope:string;refresh:MetadataRefresh<ChannelSnapshot,ChannelReadState>;reads:ReadQueue<boolean>;metadata:()=>ChannelSnapshot|null}|null>(null)
   useEffect(()=>{
-    const next=new ReadQueue({
+    let active=true
+    let metadata:ChannelSnapshot|null=null
+    const blank={scope,catalog:null,context:null,error:''}
+    setState(blank)
+    const refresh=new MetadataRefresh<ChannelSnapshot,ChannelReadState>({
+      snapshot:signal=>api(`/api/v2/rooms/${room.id}/channels/snapshot`,{signal}),
+      reads:signal=>api(`/api/v2/rooms/${room.id}/channels/read-state`,{signal}),
+      acceptSnapshot:value=>{if(active){metadata=value;setState({scope,catalog:{channels:value.channels},context:value.context,error:''})}},
+      acceptReads:value=>{
+        if(!active)return
+        const unread=new Set(value.unread_channel_ids)
+        setState(current=>current.scope!==scope||!current.catalog?current:{...current,
+          catalog:{channels:current.catalog.channels.map(channel=>({...channel,unread:unread.has(channel.id)}))}})
+      },
+      invalidate:reset=>{
+        if(!active)return
+        metadata=null
+        // Permission invalidations disable writes immediately. Keep readable
+        // channel identities during a phase change so timeline sync stays independent.
+        setState(current=>reset||current.scope!==scope?blank:{...current,context:null,
+          catalog:current.catalog?{channels:current.catalog.channels.map(channel=>({...channel,
+            capabilities:{...channel.capabilities,send:false,react:false,submit_request:false},
+            readonly_reason:'Đang cập nhật quyền kênh…'}))}:null})
+      },
+      failed:cause=>{if(active){metadata=null;setState({...blank,error:cause instanceof Error?cause.message:'Không tải được quyền kênh.'})}},
+    })
+    const reads=new ReadQueue<boolean>({
       send:async(channel,item,signal)=>{
         const [id,receipt]=item.split('@')
-        try{await api<void>(`/api/v2/rooms/${room.id}/channels/${channel}/read`,{
-          method:'POST',body:jsonBody({visible_item_id:id,...(receipt?{read_receipt:receipt}:{})}),signal,
-        })}catch(cause){if(!(cause instanceof ApiError&&[401,403,404,409].includes(cause.status)))throw cause}
+        const ticket=refresh.captureReadResult()
+        try{
+          const reply=await api<ChannelReadState|void>(`/api/v2/rooms/${room.id}/channels/${channel}/read${policy.ackReadStateReply?'?include_read_state=true':''}`,{
+            method:'POST',body:jsonBody({visible_item_id:id,...(receipt?{read_receipt:receipt}:{})}),signal,
+          })
+          return refresh.settleReadResult(ticket,active&&metadata&&reply?reply:undefined)
+        }catch(cause){
+          refresh.settleReadResult(ticket)
+          if(!(cause instanceof ApiError&&[401,403,404,409].includes(cause.status)))throw cause
+          if([401,403].includes(cause.status))void refresh.request('snapshot',true,true)
+          return false
+        }
       },
-      changed:()=>{void refreshRef.current()},visible:chatIsVisible,
+      changed:accepted=>{if(!accepted)void refresh.request('reads')},visible:chatIsVisible,
     })
-    queue.current=next
-    return()=>{next.stop();if(queue.current===next)queue.current=null}
-  },[room.id,userId])
-  const markRead=useCallback((channel:string,item:string,receipt?:string|null)=>{queue.current?.push(channel,receipt?`${item}@${receipt}`:item)},[])
-  useEffect(() => {
-    let active = true, fetching = false, again = false
-    setState({catalog:null,context:null,error:''})
-    async function refresh() {
-      if (fetching) { again = true; return }
-      fetching = true
-      try {
-        const [catalog, context] = await Promise.all([
-          api<ChannelCatalog>(`/api/v2/rooms/${room.id}/channels`),
-          api<ChatContext>(`/api/rooms/${room.id}/chat/context`),
-        ])
-        if (active) setState({catalog,context,error:''})
-      } catch (cause) {
-        // Fail closed: do not keep send controls from a previous successful permission snapshot.
-        if (active) setState({catalog:null,context:null,error:cause instanceof Error ? cause.message : 'Không tải được quyền kênh.'})
-      } finally {
-        fetching = false
-        if (active && again) { again = false; await refresh() }
-      }
+    const next={scope,refresh,reads,metadata:()=>metadata};owner.current=next
+    void refresh.request('snapshot',true,true)
+    const timer=window.setInterval(()=>void refresh.request('snapshot'),6000)
+    return()=>{active=false;window.clearInterval(timer);reads.stop();refresh.stop();if(owner.current===next)owner.current=null}
+  },[room.id,userId,scope])
+  const markRead=useCallback((channel:string,item:string,receipt?:string|null)=>{
+    if(owner.current?.scope===scope)owner.current.reads.push(channel,receipt?`${item}@${receipt}`:item)
+  },[scope])
+  const refresh=useCallback(()=>owner.current?.scope===scope?owner.current.refresh.request('snapshot'):Promise.resolve(),[scope])
+  // Room.version also advances on host-only notes. Only public state/roster
+  // changes invalidate chat permissions here; other changes arrive via scopes.
+  const roomState=JSON.stringify([scope,room.status,room.phase_type,room.round_number,room.is_paused,
+    room.members.map(member=>[member.user_id,member.display_name])])
+  const previousState=useRef(roomState)
+  useEffect(()=>{
+    if(previousState.current!==roomState){
+      previousState.current=roomState
+      if(owner.current?.scope===scope)void owner.current.refresh.request('snapshot',true)
     }
-    refreshRef.current = refresh
-    void refresh()
-    const timer = window.setInterval(() => void refresh(),6000)
-    return () => { active=false;window.clearInterval(timer);refreshRef.current=async()=>{} }
-  },[room.id,userId])
-  const previousVersion = useRef(room.version)
-  useEffect(() => {
-    if(previousVersion.current!==room.version){previousVersion.current=room.version;void refreshRef.current()}
-  },[room.version])
-  const refresh=useCallback(()=>refreshRef.current(),[])
+  },[roomState,scope])
   useEffect(()=>realtime.subscribe(signal=>{
-    if(signal.resync)setState({catalog:null,context:null,error:''})
-    if(signal.resync||signal.scopes.includes('channels'))void refreshRef.current()
-  }),[realtime.subscribe])
-  return {...state,...realtime,refresh,markRead}
+    const dirty=metadataSignal(signal,owner.current?.scope===scope?owner.current.metadata():null)
+    if(dirty&&owner.current?.scope===scope)void owner.current.refresh.request(dirty.scope,dirty.urgent,dirty.reset)
+  }),[realtime.subscribe,scope])
+  return {...(state.scope===scope?state:{catalog:null,context:null,error:''}),...realtime,refresh,markRead}
 }
 
 export function ChannelProvider({value,children}:{value:SharedChannels;children:ReactNode}) {

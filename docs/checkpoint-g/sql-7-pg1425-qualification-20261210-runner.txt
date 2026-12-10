@@ -1,0 +1,36 @@
+Starting predeclared case sql-6-pg1425-qualified-20261210-2rooms-normal1
+{"case": "2rooms-normal1", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-2rooms-normal1-exit.json"}
+{"case": "2rooms-normal1", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 335.003, "host_p95_ms": 36.981, "DB_queue_n": null, "DB_queue_p95_ms": null}
+Starting predeclared case sql-6-pg1425-qualified-20261210-2rooms-normal2
+{"case": "2rooms-normal2", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-2rooms-normal2-exit.json"}
+{"case": "2rooms-normal2", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 327.149, "host_p95_ms": 29.27, "DB_queue_n": null, "DB_queue_p95_ms": null}
+Starting predeclared case sql-6-pg1425-qualified-20261210-2rooms-profiled
+{"case": "2rooms-profiled", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-2rooms-profiled-exit.json"}
+{"case": "2rooms-profiled", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 365.985, "host_p95_ms": 21.073, "DB_queue_n": 0, "DB_queue_p95_ms": null}
+Starting predeclared case sql-6-pg1425-qualified-20261210-4rooms-normal1
+{"case": "4rooms-normal1", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-4rooms-normal1-exit.json"}
+{"case": "4rooms-normal1", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 272.371, "host_p95_ms": 26.034, "DB_queue_n": null, "DB_queue_p95_ms": null}
+Starting predeclared case sql-6-pg1425-qualified-20261210-4rooms-normal2
+{"case": "4rooms-normal2", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-4rooms-normal2-exit.json"}
+{"case": "4rooms-normal2", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 290.126, "host_p95_ms": 21.602, "DB_queue_n": null, "DB_queue_p95_ms": null}
+Starting predeclared case sql-6-pg1425-qualified-20261210-4rooms-profiled
+{"case": "4rooms-profiled", "observed_returncode": 0, "exit_evidence": "sql-6-pg1425-qualified-20261210-4rooms-profiled-exit.json"}
+{"case": "4rooms-profiled", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 292.902, "host_p95_ms": 29.351, "DB_queue_n": 0, "DB_queue_p95_ms": null}
+{"stage": "SQL.7.R21-PG-QP", "ready_for_SQL7": true}
+{"admission": "50", "ready": true, "checks": {"complete_protocol": true, "parent_CPU_lt_0_80": true, "all_HTTP_children_present": true, "each_HTTP_child_CPU_lt_0_80": true, "parent_loop_p95_le_50ms": true, "each_child_loop_p95_le_50ms": true, "client_blocked_p95_le_50ms": true, "launch_lag_p99_le_half_interval": true, "all_HTTP_child_CPU_coverage_ge90pct": true, "projection_same_room_size_and_per_room_rate": true, "human_schedule_exact": true, "human_action_launch_p95_le_500ms": true, "projected_parent_CPU_lt_0_80": true, "projected_each_HTTP_child_CPU_lt_0_80": true}}
+Starting predeclared case sql-7-pg1425-qualified-50-20261210-profiled
+{"case": "profiled", "observed_returncode": 0, "exit_evidence": "sql-7-pg1425-qualified-50-20261210-profiled-exit.json"}
+{"case": "profiled", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 325.035, "host_p95_ms": 21.031, "DB_queue_n": 1838, "DB_queue_p95_ms": 27.931}
+Starting predeclared case sql-7-pg1425-qualified-50-20261210-normal
+{"case": "normal", "observed_returncode": 0, "exit_evidence": "sql-7-pg1425-qualified-50-20261210-normal-exit.json"}
+{"case": "normal", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 370.989, "host_p95_ms": 21.931, "DB_queue_n": null, "DB_queue_p95_ms": null}
+{"stage": "SQL.7.R21-PG-QN50", "ready_for_next_level": true}
+{"admission": "100", "ready": true, "checks": {"complete_protocol": true, "parent_CPU_lt_0_80": true, "all_HTTP_children_present": true, "each_HTTP_child_CPU_lt_0_80": true, "parent_loop_p95_le_50ms": true, "each_child_loop_p95_le_50ms": true, "client_blocked_p95_le_50ms": true, "launch_lag_p99_le_half_interval": true, "all_HTTP_child_CPU_coverage_ge90pct": true, "projection_same_room_size_and_per_room_rate": true, "human_schedule_exact": true, "human_action_launch_p95_le_500ms": true, "projected_parent_CPU_lt_0_80": true, "projected_each_HTTP_child_CPU_lt_0_80": true}}
+Starting predeclared case sql-7-pg1425-qualified-100-20261210-profiled
+{"case": "profiled", "observed_returncode": 0, "exit_evidence": "sql-7-pg1425-qualified-100-20261210-profiled-exit.json"}
+{"case": "profiled", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 418.327, "host_p95_ms": 58.743, "DB_queue_n": 5053, "DB_queue_p95_ms": 29.823}
+Starting predeclared case sql-7-pg1425-qualified-100-20261210-normal
+{"case": "normal", "observed_returncode": 0, "exit_evidence": "sql-7-pg1425-qualified-100-20261210-normal-exit.json"}
+{"case": "normal", "result": "pass", "checks": 12, "generator_ready": true, "render_p99_ms": 443.145, "host_p95_ms": 50.281, "DB_queue_n": null, "DB_queue_p95_ms": null}
+{"stage": "SQL.7.R21-PG-QN100", "ready_for_next_level": true}
+{"admission": "250", "ready": true, "checks": {"complete_protocol": true, "parent_CPU_lt_0_80": true, "all_HTTP_children_present": true, "each_HTTP_child_CPU_lt_0_80": true, "parent_loop_p95_le_50ms": true, "each_child_loop_p95_le_50ms": true, "client_blocked_p95_le_50ms": true, "launch_lag_p99_le_half_interval": true, "all_HTTP_child_CPU_coverage_ge90pct": true, "projection_same_room_size_and_per_room_rate": true, "human_schedule_exact": true, "human_action_launch_p95_le_500ms": true, "projected_parent_CPU_lt_0_80": true, "projected_each_HTTP_child_CPU_lt_0_80": true}}

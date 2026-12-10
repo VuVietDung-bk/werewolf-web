@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-10",
+  "source": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "previous_fixture_absent": "/tmp/ma-soi-sql7-restored-04f4juko/data",
+  "ports_verified_free": true,
+  "expected_settings": {
+    "effective_cache_size": {
+      "setting": "524288",
+      "unit": "8kB"
+    },
+    "fsync": {
+      "setting": "on",
+      "unit": null
+    },
+    "jit": {
+      "setting": "on",
+      "unit": null
+    },
+    "max_connections": {
+      "setting": "200",
+      "unit": null
+    },
+    "max_parallel_workers_per_gather": {
+      "setting": "2",
+      "unit": null
+    },
+    "shared_buffers": {
+      "setting": "16384",
+      "unit": "8kB"
+    },
+    "superuser_reserved_connections": {
+      "setting": "3",
+      "unit": null
+    },
+    "synchronous_commit": {
+      "setting": "on",
+      "unit": null
+    },
+    "work_mem": {
+      "setting": "4096",
+      "unit": "kB"
+    }
+  },
+  "expected_TimeZone": "Asia/Bangkok",
+  "expected_version": "postgres (PostgreSQL) 14.25 (Ubuntu 14.25-0ubuntu0.22.04.2)",
+  "redis_image_id": "sha256:24268b5adfa9a5faf13e04d872b984beb4cbbbf53322d2e105790684a3ba745f",
+  "stopped_fixture_containers_to_remove": [
+    {
+      "id": "415f449d10ac",
+      "name": "/ma-soi-g-load-f13956acf33f",
+      "status": "exited"
+    }
+  ],
+  "nginx_sha256": "c6442e0e4d0dfc6ae2fd808bffaaf47225876cc72ff728571731a99d52742120",
+  "helper_sha256": "3c334ad55d3bc4e42c793da229ad54c8edebeb85f93223439702e17fcbdf7ce7"
+}

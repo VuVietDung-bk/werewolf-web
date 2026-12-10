@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-10",
+  "state": "bounded_run_closed_per_user_29h_request",
+  "active_session": null,
+  "controller": "sql-7-pg1425-qualification-20261210.py",
+  "runner_log": "sql-7-pg1425-qualification-20261210-runner.txt",
+  "outer_exit": "sql-7-pg1425-qualification-20261210-exit.json",
+  "backend": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+  "SDK": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+  "assessor_SHA256": "0d5df3b94bd87dab1ff30b4722ffa0099d23515ed34e75fa96839c66b4cca580",
+  "preflight_SHA256": "c2f6da1e6bee0729b343a515b3ef5db6954011dd8c820b68183ff08bb781f5ea",
+  "fixture": "sql-7-owned200-fixture-pg1425-20261210.json",
+  "fixture_PG_data": "/tmp/ma-soi-sql7-restored-8a3nj3ep/data",
+  "candidate": "API8x20+0/160;PG14.25max200budget176of197;HTTP8process20shard800/400;WSroomhash/parentuvloop",
+  "closed": "PG14.25freshsix/50/100allgatespass;106hashaudit/recomputed50/100pass. 250notstarted:162sremaining<300+180reserve;500/repeatunperformed. OwnedPGstopped/allbenchmarkportsclosed.",
+  "timebox": "User confirmed cumulative29h total, not another29h. Harddeadline2026-12-10T08:30:34UTC. Controller skipsnewcaseunlessduration+60cleanup+120reportfits. Do not extendtimebox orstartreplacementworkpastit.",
+  "next": "Do not auto-resume past the user timebox. Remaining technical steps are SQL7.3/4/5 and full500audit, all still open. A later user instruction may start a new bounded run.",
+  "historical": "PG14.24six+50revalidated83hash. 100interrupted: onlycontract+272bytelog, no raw/exit, oldsession44888missing/allprocessesportsabsent. PG14.24package unavailable/timeouts; didnotdowngrade. Current14.25epoch requiresfreshall.",
+  "report": "sql-7-R21-progress-20261210.md",
+  "plans_ignored": [
+    "WEB_PLAN.md",
+    "CHECKLIST.md"
+  ],
+  "500_started": false,
+  "capacity_qualified": false,
+  "verified_PG_cache": "sql-7-PG1425-verified-cache-20261210.json",
+  "final_report": "SQL_CONNECTION_REPORT_20261210.md",
+  "closed_at_UTC": "2026-12-10T08:30:43.138910+00:00"
+}

@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, require_room_access
 from app.db.models import Room, RoomMember, User, VoteRound
-from app.db.session import get_db
+from app.db.session import request_db
 from app.votes import (BallotInput, VoteMutationOutput, VoteRoundOutput, close_expired_vote,
                        current_round_output, submit_ballot_command)
 
@@ -36,7 +36,7 @@ class ModeAwareBallot(BallotInput):
 
 @router.get('',response_model=RoundPage)
 async def round_catalog(room_id: UUID,before: UUID | None=None,limit: int=Query(default=30,ge=1,le=50),
-                        user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
+                        user: User=Depends(current_user),db: AsyncSession=request_db):
     await require_room_access(db,room_id,user.id)
     await close_expired_vote(db,room_id)
     await db.get(RoomMember,(room_id,user.id),populate_existing=True)
@@ -56,7 +56,7 @@ async def round_catalog(room_id: UUID,before: UUID | None=None,limit: int=Query(
 
 
 @router.get('/{vote_id}',response_model=VoteRoundOutput)
-async def round_state(room_id: UUID,vote_id: UUID,user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
+async def round_state(room_id: UUID,vote_id: UUID,user: User=Depends(current_user),db: AsyncSession=request_db):
     await require_room_access(db,room_id,user.id)
     await close_expired_vote(db,room_id)
     await db.get(RoomMember,(room_id,user.id),populate_existing=True)
@@ -70,5 +70,5 @@ async def round_state(room_id: UUID,vote_id: UUID,user: User=Depends(current_use
 
 @router.post('/{vote_id}/ballots',response_model=VoteMutationOutput)
 async def ballot(room_id: UUID,vote_id: UUID,body: ModeAwareBallot,
-                  user: User=Depends(current_user),db: AsyncSession=Depends(get_db)):
+                  user: User=Depends(current_user),db: AsyncSession=request_db):
     return await submit_ballot_command(room_id,vote_id,body,user,db,expected_visibility=body.expected_visibility)

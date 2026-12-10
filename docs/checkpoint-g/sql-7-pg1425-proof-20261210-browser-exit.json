@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 26620,
+  "returncode": 0,
+  "report": "sql-7-pg1425-proof-20261210-browser.json",
+  "elapsed_seconds": 58.485,
+  "argv_sha256": "2f81ae1f50d84751cb5ba871bf9d8c2e82c6d754316d28337229a1567742a0b1"
+}

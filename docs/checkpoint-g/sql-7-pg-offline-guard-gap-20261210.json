@@ -1,0 +1,23 @@
+{
+  "result": "gap_demonstrated",
+  "actual_raw": "sql-7-worker-pool-ABBA-20261207-Bnormal2-normal.json",
+  "actual_raw_version": "14.24 (Ubuntu 14.24-0ubuntu0.22.04.1)",
+  "raw_sha256": "584aeb7213fed036cfdd8f3a91829b3e1175e3da9a1c89b3029bb9a1b21a1e85",
+  "checks": [
+    {
+      "case": "mismatched_expected_version",
+      "accepted_by_original_offline_assessor": true
+    },
+    {
+      "case": "mismatched_expected_settings",
+      "accepted_by_original_offline_assessor": true
+    }
+  ],
+  "assessor_before_sha256": "b9ed012d881600355b0bbeecbd00503360af5ad5d324042b0671a8e08d838b09",
+  "preflight_before_sha256": "f18f5ffd8fd678f7bb8ff49e5e6f8759824de4fa8e71bcf36967a217720a88c3",
+  "limits": [
+    "Mutation of in-memory contract only, no raw/sidecar/exits changed and no14.25 benchmark claimed.",
+    "Live canonical case helper already checks expected PGversion/settings; gap is standalone offline assessor.",
+    "Current live diagnostic/controller/helper source remains unchanged. Fix only after it terminates."
+  ]
+}

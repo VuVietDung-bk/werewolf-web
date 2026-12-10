@@ -1,0 +1,174 @@
+{
+  "candidate": {
+    "api_workers": 8,
+    "api_pool_size": 20,
+    "api_pool_overflow": 0,
+    "api_timeout_seconds": 30,
+    "aggregate_api_pool_ceiling": 160
+  },
+  "fixed": {
+    "workload_profile": "realistic-v1",
+    "chat_interval_seconds": 25,
+    "page_size": 30,
+    "metadata_mode": "snapshot",
+    "browser_samples": 2,
+    "outbox_pool": [
+      1,
+      0
+    ],
+    "runner_pool": [
+      1,
+      0
+    ],
+    "http_keepalive_expiry_seconds": 4.0,
+    "metadata_batch_ms": 250,
+    "read_ack_batch_ms": 250,
+    "http_client_pool_count": 20,
+    "http_transport_processes": 8,
+    "http_actor_routing": "balanced",
+    "worker_ws_policy": "observed",
+    "api_routing": "nginx",
+    "proxy_binary_sha256": "c6442e0e4d0dfc6ae2fd808bffaaf47225876cc72ff728571731a99d52742120",
+    "expected_pg_settings": {
+      "effective_cache_size": {
+        "setting": "524288",
+        "unit": "8kB"
+      },
+      "fsync": {
+        "setting": "on",
+        "unit": null
+      },
+      "jit": {
+        "setting": "on",
+        "unit": null
+      },
+      "max_connections": {
+        "setting": "200",
+        "unit": null
+      },
+      "max_parallel_workers_per_gather": {
+        "setting": "2",
+        "unit": null
+      },
+      "shared_buffers": {
+        "setting": "16384",
+        "unit": "8kB"
+      },
+      "superuser_reserved_connections": {
+        "setting": "3",
+        "unit": null
+      },
+      "synchronous_commit": {
+        "setting": "on",
+        "unit": null
+      },
+      "work_mem": {
+        "setting": "4096",
+        "unit": "kB"
+      }
+    },
+    "expected_pg_version": "14.25 (Ubuntu 14.25-0ubuntu0.22.04.2)",
+    "http_pool_max_connections": 800,
+    "http_pool_keepalive_connections": 400,
+    "owned_shutdown_policy": "bounded-api30-stack6-v1",
+    "resource_sampling_policy": "owned-pg-redis-processes-v1",
+    "worker_ws_proof_sha256": "a27bdeb757e711af292fe85f821367c4f2e9439a9574617da8c7a851e647a143",
+    "websocket_routing": "room-hash",
+    "runner_event_loop": "uvloop"
+  },
+  "normal_run_gates": {
+    "every_run_render_p99_max_ms": 2000,
+    "every_run_host_p95_max_ms": 500,
+    "missing_or_wrong_sources": 0,
+    "HTTP_transport_or_page_errors": 0
+  },
+  "diagnostic_queue_p95_target_ms": 50,
+  "date": "2026-12-10",
+  "step": "SQL.7.3",
+  "provenance_before": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "require_execution_exit_zero": true,
+  "controller_sha256": "e6008d512bc8aafc0e53b85fe989bfd597e526d3b3cfd6559981669e1a7c8618",
+  "assessor_sha256": {
+    "assess_checkpoint_sql6.py": "0d5df3b94bd87dab1ff30b4722ffa0099d23515ed34e75fa96839c66b4cca580",
+    "assess_checkpoint_scale.py": "4dbb18bbdde729fa6055b15833ee9d5ce9a0a173ca1f730d0fab65fed1a49421"
+  },
+  "preflight_helper_sha256": "c2f6da1e6bee0729b343a515b3ef5db6954011dd8c820b68183ff08bb781f5ea",
+  "load_case_helper_sha256": "bd5aae71707d12bd32f9477be8682cd98860e0a8d73bbd39833fb77cf0fd8e23",
+  "proof_summary": "sql-7-pg1425-proof-20261210.json",
+  "proof_summary_sha256": "90faac90d7fc04881c6d8ea2c11ab6f652c5532b34986ddeecd2c7905f0f34e4",
+  "owned_fixture": "sql-7-owned200-fixture-pg1425-20261210.json",
+  "owned_fixture_sha256": "62b3dc89caab619f5d9e3f52bc9df3fe6ac48c5ccc115dc08d4d3bb00d5ffa7d",
+  "retention_preflight": {
+    "player_factor": 1.0,
+    "per_room_chat_rate_factor": 1.0,
+    "fanout_envelope_factor": 1,
+    "overall_factor_including_2xmargin": 8.333333333333334,
+    "previous_API_max_metric_n": 14263,
+    "projected_API_max_n_2xmargin": 118858.33333333334,
+    "previous_HTTP_max_metric_n": 11156,
+    "projected_HTTP_max_n_2xmargin": 92966.66666666667,
+    "limit_per_PID": 1000000,
+    "resource_reader_block_cap_bytes": 268435456
+  },
+  "limits": [
+    "Fresh qualification, not diagnostics or a production4CPU/pilot claim.",
+    "Source/policy/resources/cadence remain frozen; every raw, cost, fidelity, queue, SLO and execution gate retained.",
+    "Every declared failed run retained; stop before any higher load and require the final completion audit."
+  ],
+  "offline_helper_sha256": {
+    "checkpoint_g_execution.py": "1a5d6a27d7e6c248531e8ff9b2908aa1cb8f769b9838cd0a59d4f317e8a09584",
+    "inspect_checkpoint_runner_resources.py": "fe805b2c121e036618067835fe2225b3af234b07413c60bade9fa07eb442c115",
+    "assess_checkpoint_sql6.py": "0d5df3b94bd87dab1ff30b4722ffa0099d23515ed34e75fa96839c66b4cca580",
+    "assess_checkpoint_scale.py": "4dbb18bbdde729fa6055b15833ee9d5ce9a0a173ca1f730d0fab65fed1a49421",
+    "checkpoint_g_preflight.py": "c2f6da1e6bee0729b343a515b3ef5db6954011dd8c820b68183ff08bb781f5ea"
+  },
+  "report_prefix": "sql-7-pg1425-qualified-250-20261210-",
+  "ordered_cases": [
+    {
+      "label": "profiled",
+      "rooms": 10,
+      "players_per_room": 25,
+      "duration_seconds": 300,
+      "burst": 0,
+      "api_profiler": true
+    },
+    {
+      "label": "normal",
+      "rooms": 10,
+      "players_per_room": 25,
+      "duration_seconds": 300,
+      "burst": 0,
+      "api_profiler": false
+    }
+  ],
+  "prerequisite_report": "sql-7-pg1425-qualified-100-20261210-assessment.json",
+  "prerequisite_gate": "ready_for_next_level",
+  "generator_preflight_report": "sql-7-pg1425-qualified-250-preflight-20261210.json",
+  "generator_preflight_SHA256": "4c7c3c3ff2dbea6c2b09409005c9c4d2992fa1850078dff8bc48b6681f83032b"
+}

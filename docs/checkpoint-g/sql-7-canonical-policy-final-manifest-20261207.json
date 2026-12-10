@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-07",
+  "provenance": {
+    "backend_source_sha256": "e962f3894518ce74726d067bf0bb9046865649cd217f8bc1d9c6842c2e196b0b",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "source_review": "sql-7-canonical-policy-source-review-20261207.json",
+  "browser_helper_amendment": "sql-7-canonical-browser-bodywait-amendment-20261207.json",
+  "helpers_current_sha256": {
+    "scripts/checkpoint_g_proxy.py": "2167b024641458fbfe251c091bc49a1b2fcbb6dd98e3b1ee4d6e08bd000bb68a",
+    "scripts/run_checkpoint_g_load.py": "c1f90a2296fa374dd4b5f6f1c791ed467221fd4b90663157cb68fd93c726e9cf",
+    "scripts/checkpoint_g_runner.py": "8fb01bba588d8e0a1f1f832d39b07783ad8738f063c859fb8c124d8c39696619",
+    "scripts/checkpoint_g_http_worker.py": "3959de096712c60c2b48998e52df87d66ccc430f856d5df130bae455c7cea5c4",
+    "scripts/checkpoint_g_participation.py": "32070636f3aecff4e94cd6376bbb37a893737958ca03ae779e2ff5e5265e4fa9",
+    "scripts/check_checkpoint_workers.py": "0d3afa2f558b61222eed85f1ba86e27ad37656ef08b1f5f2577f0d3a1229c102",
+    "scripts/check_checkpoint_sql2_browser.py": "ec3017705bf0199c98d4fa32c5270264cbbc90fafb0a3edbca540ea69db7a9db",
+    "scripts/check_checkpoint_proxy.py": "aa8cb53634a70456c0625232663316f39ce391b17ceae78863978f18b26b9f42",
+    "scripts/check_checkpoint_expanded_topology_participation.py": "fac61c4ef6945bc07e6155054927a3451d5193748dc02694a7840bba29984b09",
+    "scripts/assess_checkpoint_sql6.py": "b9ed012d881600355b0bbeecbd00503360af5ad5d324042b0671a8e08d838b09",
+    "scripts/assess_checkpoint_scale.py": "4dbb18bbdde729fa6055b15833ee9d5ce9a0a173ca1f730d0fab65fed1a49421",
+    "scripts/checkpoint_g_preflight.py": "f18f5ffd8fd678f7bb8ff49e5e6f8759824de4fa8e71bcf36967a217720a88c3",
+    "scripts/assess_checkpoint_topology.py": "de6eb5099e2ce0c0e0b5db8d07373f97c8dc277e6eb023dff6bb5d1142a6baf2",
+    "scripts/checkpoint_g_http_transport.py": "ab4d94af407789d562570bce5697db43f076c7f9211c6734f8694e28ebb9643e",
+    "scripts/checkpoint_g_profiles.py": "b68c0b7dba91fa823a9bdc51445192d78de51125cac7414e5756cb4bb1397b98",
+    "scripts/checkpoint_g_policy.py": "a990e8048d28a497b7ec846c2aece3390862fd2bb47a6119acf73f3651e3f53d",
+    "scripts/check_checkpoint_policy.py": "492e5e47181deb8d13e2ca74a116c6222f9563f89ec75cf81ce94f24059ae049"
+  },
+  "checks": {
+    "native": 47,
+    "runner_regression": 63,
+    "raw_policy_guards": 18,
+    "topology_policy_guards": 2,
+    "fault": 21,
+    "browser": 19,
+    "proof_negative": 30,
+    "smoke_behavior_groups": 12
+  },
+  "proof": "sql-7-canonical-policy-proof-v3-20261207.json",
+  "smoke": "sql-7-canonical-diagnostic-20261207-smoke-assessment.json",
+  "capacity_qualified": false,
+  "limits": [
+    "Latest browser helper SHA supersedes its pre-bodywait SHA in the source-review history; app/SDK stayed identical.",
+    "Proxy room10checks are included in native47, not an additional independent47+10 claim.",
+    "Backend e962289test/schema report is an unchanged-app reference, not rerun for SDK-only changes."
+  ]
+}

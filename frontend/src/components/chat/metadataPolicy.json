@@ -1,0 +1,16 @@
+{
+  "batchWindowMs": 250,
+  "readWindowMs": 250,
+  "readStateOnly": {
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "knownChannelKinds": [
+      "common",
+      "team"
+    ],
+    "slowModeSeconds": 0
+  },
+  "ackReadStateReply": true
+}

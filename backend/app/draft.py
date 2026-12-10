@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, now_utc, require_room_access
 from app.db.events import append_event
 from app.db.models import DraftTurn, RoleAssignment, RoleDefinition, RoleSet, RoleSnapshot, Room, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.roles import RoleOutput, locked_host_room, role_data, snapshot_role_data
 
 router = APIRouter(prefix="/api/rooms/{room_id}/roles/draft", tags=["roles"])
@@ -88,7 +88,7 @@ async def all_turns(db: AsyncSession, room_id: UUID) -> list[DraftTurn]:
 
 @router.post("/start", response_model=DraftStatusOutput)
 async def start_draft(room_id: UUID, body: DraftStartInput, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> DraftStatusOutput:
+                      db: AsyncSession = request_db) -> DraftStatusOutput:
     room = await locked_host_room(db, room_id, user.id)
     if room.status != "closed":
         raise HTTPException(status_code=409, detail="Đóng đăng ký trước khi bắt đầu chọn role")
@@ -130,7 +130,7 @@ async def start_draft(room_id: UUID, body: DraftStartInput, user: User = Depends
 
 @router.get("/status", response_model=DraftStatusOutput)
 async def draft_status(room_id: UUID, user: User = Depends(current_user),
-                       db: AsyncSession = Depends(get_db)) -> DraftStatusOutput:
+                       db: AsyncSession = request_db) -> DraftStatusOutput:
     is_host = await require_room_access(db, room_id, user.id)
     room = await db.get(Room, room_id)
     snapshot = await db.get(RoleSnapshot, room_id)
@@ -203,7 +203,7 @@ async def resolve_choice(db: AsyncSession, room: Room, snapshot: RoleSnapshot,
 @router.post("/choose", response_model=DraftStatusOutput)
 async def choose_draft_role(room_id: UUID, body: DraftChoiceInput,
                             user: User = Depends(current_user),
-                            db: AsyncSession = Depends(get_db)) -> DraftStatusOutput:
+                            db: AsyncSession = request_db) -> DraftStatusOutput:
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one_or_none()
     if room is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy phòng")
@@ -227,7 +227,7 @@ async def choose_draft_role(room_id: UUID, body: DraftChoiceInput,
 @router.post("/host-random", response_model=DraftStatusOutput)
 async def host_random_choice(room_id: UUID, body: HostRandomInput,
                              user: User = Depends(current_user),
-                             db: AsyncSession = Depends(get_db)) -> DraftStatusOutput:
+                             db: AsyncSession = request_db) -> DraftStatusOutput:
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one_or_none()
     if room is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy phòng")

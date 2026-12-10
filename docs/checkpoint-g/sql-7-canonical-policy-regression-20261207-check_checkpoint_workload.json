@@ -1,0 +1,190 @@
+{
+  "result": "pass",
+  "checks": [
+    "default100-player baseline is4aggregatechat/s and no injected host burst",
+    "explicit historical rate/burst preserve stress behavior and cannot be mislabeled realistic",
+    "reject mixed realistic/stress arguments",
+    "all four stages derive per-actor25s cadence with staggered phases and complete deterministic counts",
+    "20/25/30-player rooms and20/25/30s message intervals keep host cadence and optional vote participation",
+    "reject nonfinite/out-of-bound plans before any DB/service creation",
+    "actual executor offers every action once and joins all tasks without wall-clock workload compression",
+    "generator admission rejects missing-human-action",
+    "generator admission rejects delayed-human-action",
+    "generator admission rejects late-chat-cadence",
+    "realistic profile retains the CPU gate despite removal of artificial one-second burst",
+    "reject missing-action",
+    "reject duplicate-action",
+    "reject changed-schedule",
+    "reject wrong-profile-count",
+    "reject nonfinite-launch",
+    "reject early-launch",
+    "reject short-window",
+    "reject injected-burst",
+    "action failure propagates once and cancels/joins siblings instead of reducing offered traffic silently",
+    "cancelling executor joins in-flight action before shared transport teardown",
+    "actual Workload dispatcher emits paced chat/notes/public-votes/add-only-reactions with exact HTTP counts and room/team audiences",
+    "every reaction preserves actual ChatPanel explicit read-before-write ordering, independently of queued250ms ACK",
+    "vote windows open before their ballots and close cleanly; no repeated target/change/skip/withdraw burst in steady phase",
+    "scheduler records alone cannot hide a missing actual HTTP chat action",
+    "early timer preserves absolute action/window deadlines and every callback once",
+    "late timer preserves absolute action/window deadlines and every callback once",
+    "failure locations retain assertion frame without private exception/local/external-path values",
+    "failure source-location retention is capped at32frames",
+    "compact protocol audit preserves complete reaction counts/mine/removal and first-seen times without mutating parsed input",
+    "inactive/history sources remain auditable without entering measured live visibility",
+    "legacy all-channel protocol mode retains its original live visibility",
+    "actual selected refresh keeps the full latest item/receipt for ACK after compact audit retention",
+    "actual CLI describes derived workload without DB environment or service startup",
+    "actual CLI rejects an explicitly mislabeled realistic rate before starting services"
+  ],
+  "stage_manifests": [
+    {
+      "profile": "realistic-v1",
+      "rooms": 2,
+      "players_per_room": 25,
+      "duration_seconds": 120,
+      "chat_interval_seconds": 25,
+      "chat_per_second_target": 2.0,
+      "host_note_interval_seconds_per_room": 15,
+      "reaction_interval_seconds_per_room": 30,
+      "vote_round_interval_seconds_per_room": 120,
+      "vote_window_seconds": 30,
+      "vote_participation_fraction": 0.8,
+      "action_counts": {
+        "chat": 240,
+        "host_note": 16,
+        "reaction": 8,
+        "vote_open": 2,
+        "vote": 40,
+        "vote_change": 6,
+        "vote_close": 2
+      },
+      "schedule_sha256": "2f850f0e3c2f287dcf8c5de5ae763b6320f7533b484e2d411d0a059f441e9005",
+      "limits": [
+        "Chat cadence comes from owner instruction; remaining cadences are explicit provisional assumptions.",
+        "Active daytime fixture; team chat is explicitly enabled. This is not a full day/night game simulation.",
+        "DM, role request permissions, edits, retries, reaction removal and vote withdrawal remain functional checks, not recurring traffic.",
+        "No injected host burst. Functional controls, recovery, privacy, audit and reconciliation are outside the steady activity window."
+      ]
+    },
+    {
+      "profile": "realistic-v1",
+      "rooms": 4,
+      "players_per_room": 25,
+      "duration_seconds": 180,
+      "chat_interval_seconds": 25,
+      "chat_per_second_target": 4.0,
+      "host_note_interval_seconds_per_room": 15,
+      "reaction_interval_seconds_per_room": 30,
+      "vote_round_interval_seconds_per_room": 120,
+      "vote_window_seconds": 30,
+      "vote_participation_fraction": 0.8,
+      "action_counts": {
+        "chat": 720,
+        "host_note": 48,
+        "reaction": 24,
+        "vote_open": 8,
+        "vote": 152,
+        "vote_change": 21,
+        "vote_close": 4
+      },
+      "schedule_sha256": "cd8aed663208df7ea952349d54e6959d9ce2dd27ca00996a4f5552419b30e9d0",
+      "limits": [
+        "Chat cadence comes from owner instruction; remaining cadences are explicit provisional assumptions.",
+        "Active daytime fixture; team chat is explicitly enabled. This is not a full day/night game simulation.",
+        "DM, role request permissions, edits, retries, reaction removal and vote withdrawal remain functional checks, not recurring traffic.",
+        "No injected host burst. Functional controls, recovery, privacy, audit and reconciliation are outside the steady activity window."
+      ]
+    },
+    {
+      "profile": "realistic-v1",
+      "rooms": 10,
+      "players_per_room": 25,
+      "duration_seconds": 300,
+      "chat_interval_seconds": 25,
+      "chat_per_second_target": 10.0,
+      "host_note_interval_seconds_per_room": 15,
+      "reaction_interval_seconds_per_room": 30,
+      "vote_round_interval_seconds_per_room": 120,
+      "vote_window_seconds": 30,
+      "vote_participation_fraction": 0.8,
+      "action_counts": {
+        "chat": 3000,
+        "host_note": 200,
+        "reaction": 100,
+        "vote_open": 30,
+        "vote": 573,
+        "vote_change": 83,
+        "vote_close": 20
+      },
+      "schedule_sha256": "e83ac19a771239282c10b22adaf54bc804f6c8817bbb14de4dc180e91d34ccdf",
+      "limits": [
+        "Chat cadence comes from owner instruction; remaining cadences are explicit provisional assumptions.",
+        "Active daytime fixture; team chat is explicitly enabled. This is not a full day/night game simulation.",
+        "DM, role request permissions, edits, retries, reaction removal and vote withdrawal remain functional checks, not recurring traffic.",
+        "No injected host burst. Functional controls, recovery, privacy, audit and reconciliation are outside the steady activity window."
+      ]
+    },
+    {
+      "profile": "realistic-v1",
+      "rooms": 20,
+      "players_per_room": 25,
+      "duration_seconds": 600,
+      "chat_interval_seconds": 25,
+      "chat_per_second_target": 20.0,
+      "host_note_interval_seconds_per_room": 15,
+      "reaction_interval_seconds_per_room": 30,
+      "vote_round_interval_seconds_per_room": 120,
+      "vote_window_seconds": 30,
+      "vote_participation_fraction": 0.8,
+      "action_counts": {
+        "chat": 12000,
+        "host_note": 800,
+        "reaction": 400,
+        "vote_open": 100,
+        "vote": 2000,
+        "vote_change": 300,
+        "vote_close": 100
+      },
+      "schedule_sha256": "22857692be5ceafcfce46640281c86706fe120eccfcb982fcf773546400bd7ea",
+      "limits": [
+        "Chat cadence comes from owner instruction; remaining cadences are explicit provisional assumptions.",
+        "Active daytime fixture; team chat is explicitly enabled. This is not a full day/night game simulation.",
+        "DM, role request permissions, edits, retries, reaction removal and vote withdrawal remain functional checks, not recurring traffic.",
+        "No injected host burst. Functional controls, recovery, privacy, audit and reconciliation are outside the steady activity window."
+      ]
+    }
+  ],
+  "provenance": {
+    "backend_source_sha256": "e962f3894518ce74726d067bf0bb9046865649cd217f8bc1d9c6842c2e196b0b",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "test_sha256": "148a7123adab6c1825f8328ad8757763dab826b5fb2aab5547e643a3de7872e1",
+  "limits": [
+    "Planner/executor and actual Workload dispatch tested with controlled transport; no DB/browser/load capacity claim.",
+    "Live proof/smoke and generator admission must renew before a realistic capacity cohort. Historical stress reports remain unchanged."
+  ]
+}

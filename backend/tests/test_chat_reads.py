@@ -9,6 +9,7 @@ from app import chat, chat_reads
 from app.db.models import ChannelRead, ChatMessage, Outbox, PrivateMessage, Room, RoomDelivery, User
 from app.db.session import session_factory
 from app.main import app
+from test_chat_access import sql_calls
 from test_chat_timeline import match, post, command, ORIGIN
 from test_channels import addressed, catalog, find, v2
 from test_room_delivery import sync
@@ -18,6 +19,41 @@ async def read(client, base, channel, item):
     return await client.post(v2(base) + '/' + channel['id'] + '/read', json={'visible_item_id': item}, headers={'Origin': ORIGIN})
 
 
+def test_read_ack_query_budget_and_actor_room_delivery_boundaries():
+    async def run():
+        async with match() as (one, ids1, base1, room1):
+            async with match() as (two, ids2, base2, room2):
+                # Deliberately give B an extra private delivery. The joined
+                # source proof must use this actor's position, not a room head
+                # or another actor's receipt, even when reusing SQL templates.
+                await post(one[0], base1 + f'/game/players/{ids1[2]}/private-messages', command(text='B only before common'))
+                common1 = find(await catalog(one[0], base1), 'common')
+                common2 = find(await catalog(two[0], base2), 'common')
+                message1 = (await addressed(one[0], base1, common1, command(text='Room one prefix'))).json()
+                message2 = (await addressed(two[0], base2, common2, command(text='Room two prefix'))).json()
+                for client, uid, base, rid, ref, message in (
+                    (one[1], ids1[1], base1, room1, common1, message1),
+                    (one[2], ids1[2], base1, room1, common1, message1),
+                    (two[1], ids2[1], base2, room2, common2, message2),
+                    (one[1], ids1[1], base1, room1, common1, message1),
+                ):
+                    with sql_calls() as calls:
+                        response = await read(client, base, ref, 'chat:' + message['id'])
+                    assert response.status_code == 204, response.text
+                    # Includes auth, fresh access after upsert and the write.
+                    assert len(calls) <= 5, len(calls)
+                    async with session_factory()() as db:
+                        event_id = await db.scalar(select(ChatMessage.event_id).where(ChatMessage.id == UUID(message['id'])))
+                        expected = await db.scalar(select(RoomDelivery.position).where(RoomDelivery.room_id == rid,
+                            RoomDelivery.user_id == UUID(uid), RoomDelivery.source_event_id == event_id))
+                        saved = await db.get(ChannelRead, (rid, UUID(uid), UUID(ref['id'])))
+                        assert saved.position == expected
+                assert find(await catalog(one[2], base1), 'moderator_dm')['unread']
+                assert (await read(one[1], base1, common1, 'chat:' + message2['id'])).status_code == 404
+                assert (await read(two[1], base2, common2, 'chat:' + message1['id'])).status_code == 404
+    asyncio.run(run())
+
+
 def test_reads_persist_without_event_delivery_or_other_actor_change():
     async def run():
         async with match() as (clients, ids, base, room_id):
@@ -25,7 +61,16 @@ def test_reads_persist_without_event_delivery_or_other_actor_change():
             common = find(await catalog(a, base), 'common')
             assert not common['unread']
             ack = (await addressed(host, base, common, command(text='Incoming'))).json()
-            assert find(await catalog(a, base), 'common')['unread']
+            unread_channel = find(await catalog(a, base), 'common')
+            assert unread_channel['unread'] and unread_channel['last_activity_id'] == 'chat:' + ack['id']
+            path = v2(base) + '/' + common['id']
+            snapshot = await a.get(path + '/timeline')
+            assert snapshot.status_code == 200
+            changes = await a.get(path + '/changes', params={'cursor': snapshot.json()['next_changes']})
+            assert changes.status_code == 200
+            # Reading sources does not clear sidebar metadata. Only the explicit
+            # read ACK below moves the checkpoint; discovery keeps its activity.
+            assert find(await catalog(a, base), 'common') == unread_channel
             assert not find(await catalog(host, base), 'common')['unread']  # own message
             before_a, before_b, before_host = [await sync(c, base) for c in (a, b, host)]
             async with session_factory()() as db:
@@ -129,10 +174,12 @@ def test_team_history_rejects_new_member_ack_but_keeps_former_recipient():
             item = (await addressed(host, base, team, command(text='Before joining team'))).json()
             await post(host, base + f'/game/players/{villager}/actions', command(action='change_team', text='Wolf team'))
             assert not find(await catalog(actors[villager], base), 'team')['unread']
+            assert find(await catalog(actors[villager], base), 'team')['last_activity_id'] is None
             assert (await read(actors[villager], base, team, 'chat:' + item['id'])).status_code == 404
             await post(host, base + f'/game/players/{wolves[0]}/actions', command(action='change_team', text='Another team'))
             former = find(await catalog(actors[wolves[0]], base), 'team', team_label='Wolf team')
             assert former['unread']
+            assert former['last_activity_id'] == 'chat:' + item['id']
             assert (await read(actors[wolves[0]], base, former, 'chat:' + item['id'])).status_code == 204
             assert not find(await catalog(actors[wolves[0]], base), 'team', team_label='Wolf team')['unread']
     asyncio.run(run())

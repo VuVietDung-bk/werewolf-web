@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 24862,
+  "returncode": 0,
+  "report": "sql-7-pg1425-proof-20261210-recovery.json",
+  "elapsed_seconds": 48.866,
+  "argv_sha256": "4802c6aa625d6f0fe6f57e95d4ac282c85078aa62597cc54697628305138366b"
+}

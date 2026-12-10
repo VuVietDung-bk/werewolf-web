@@ -1,0 +1,689 @@
+[
+  {
+    "case": "known-common",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "common"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "reads",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "known-team",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "team"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "reads",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "DM",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "dm"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "announcement",
+    "scopes": [
+      "channels",
+      "announcements"
+    ],
+    "channel_ids": [
+      "notice"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "vote",
+    "scopes": [
+      "channels",
+      "vote"
+    ],
+    "channel_ids": [
+      "vote"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "unknown",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "unknown"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "mixedknown",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "team",
+      "common"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "reads",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "mixedunknown",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "team",
+      "unknown"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "roles",
+    "scopes": [
+      "channels",
+      "chat",
+      "roles"
+    ],
+    "channel_ids": [
+      "team"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": true,
+      "reset": false
+    }
+  },
+  {
+    "case": "room",
+    "scopes": [
+      "channels",
+      "room"
+    ],
+    "channel_ids": [
+      "common"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": true,
+      "reset": false
+    }
+  },
+  {
+    "case": "mute",
+    "scopes": [
+      "channels"
+    ],
+    "channel_ids": [],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": true,
+      "reset": false
+    }
+  },
+  {
+    "case": "request",
+    "scopes": [
+      "channels",
+      "role_requests"
+    ],
+    "channel_ids": [
+      "dm"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "slow2",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "common"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 2
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "slow10",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "team"
+    ],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 10
+        }
+      }
+    },
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  },
+  {
+    "case": "resync",
+    "scopes": [],
+    "channel_ids": [],
+    "knowledge": {
+      "channels": [
+        {
+          "id": "common",
+          "kind": "common"
+        },
+        {
+          "id": "team",
+          "kind": "team"
+        },
+        {
+          "id": "dm",
+          "kind": "moderator_dm"
+        },
+        {
+          "id": "notice",
+          "kind": "announcement"
+        },
+        {
+          "id": "vote",
+          "kind": "vote"
+        }
+      ],
+      "context": {
+        "policy": {
+          "slow_mode_seconds": 0
+        }
+      }
+    },
+    "resync": true,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": true,
+      "reset": true
+    }
+  },
+  {
+    "case": "missingknowledge",
+    "scopes": [
+      "channels",
+      "chat"
+    ],
+    "channel_ids": [
+      "common"
+    ],
+    "knowledge": null,
+    "resync": false,
+    "expected": {
+      "scope": "snapshot",
+      "urgent": false,
+      "reset": false
+    }
+  }
+]

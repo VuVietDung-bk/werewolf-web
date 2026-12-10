@@ -1,0 +1,1 @@
+{"stage": "normal100", "protocol": "pass", "checks": 12, "required_gate_pass": true, "render": {"n": 258, "p50_ms": 183.518, "p95_ms": 346.927, "p99_ms": 384.785, "max_ms": 495.386}, "host": {"n": 60, "p50_ms": 18.494, "p95_ms": 65.232, "p99_ms": 68.79, "max_ms": 71.753}, "queue": null}

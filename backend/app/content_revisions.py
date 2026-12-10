@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, now_utc, require_room_access
 from app.db.events import append_event
 from app.db.models import ChatMessage, ContentRevision, GameEvent, NoticeMessage, PlayerNote, PrivateMessage, Room, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.rooms import locked_host_room
 
 router = APIRouter(prefix="/api/rooms/{room_id}/game/content", tags=["game"])
@@ -63,7 +63,7 @@ async def content_history(room_id: UUID,
                           before_sequence: int | None = Query(default=None, ge=1),
                           limit: int = Query(default=30, ge=1, le=50),
                           user: User = Depends(current_user),
-                          db: AsyncSession = Depends(get_db)) -> ContentHistoryPage:
+                          db: AsyncSession = request_db) -> ContentHistoryPage:
     await require_room_access(db, room_id, user.id)
     room = await db.get(Room, room_id)
     if room.status != "finished":
@@ -89,7 +89,7 @@ async def content_history(room_id: UUID,
 @router.post("/{source_event_id}/revisions", response_model=ContentChangeOutput)
 async def change_content(room_id: UUID, source_event_id: UUID, body: ContentChangeInput,
                          user: User = Depends(current_user),
-                         db: AsyncSession = Depends(get_db)) -> ContentChangeOutput:
+                         db: AsyncSession = request_db) -> ContentChangeOutput:
     return await revise_content(room_id, source_event_id, body, user, db)
 
 
@@ -196,7 +196,7 @@ async def revise_content(room_id, source_event_id, body, user, db, *, full_notic
 @router.post("/notes/{note_id}/revisions", response_model=ContentChangeOutput)
 async def change_note(room_id: UUID, note_id: UUID, body: ContentChangeInput,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> ContentChangeOutput:
+                      db: AsyncSession = request_db) -> ContentChangeOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"note_id": str(note_id), "action": body.action, "text": body.text}
     prior = await db.scalar(select(GameEvent).where(

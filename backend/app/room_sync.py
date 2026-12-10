@@ -11,7 +11,7 @@ from app.auth import current_user, require_room_access
 from app.chat_cursors import cursor_codec, resync_required
 from app.chat_timeline import only_queries, utc
 from app.db.models import Room, RoomDelivery, RoomDeliveryStream, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 
 router = APIRouter(prefix='/api/v2/rooms/{room_id}', tags=['room sync'])
 LIVE_SCOPE = UUID(int=0)
@@ -48,7 +48,7 @@ def delivery_epoch(room: Room, member: RoomMember | None, stream: RoomDeliverySt
 @router.get('/sync', response_model=SyncPage)
 async def room_sync(room_id: UUID, request: Request, cursor: str | None = None,
                     limit: int = Query(default=50, ge=1, le=100),
-                    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+                    user: User = Depends(current_user), db: AsyncSession = request_db):
     only_queries(request, {'cursor', 'limit'})
     head, epoch = await delivery_scope(db, room_id, user)
     codec = cursor_codec()

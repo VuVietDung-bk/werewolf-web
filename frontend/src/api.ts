@@ -262,6 +262,8 @@ export type ChannelRef = {
   unread: boolean
 }
 export type ChannelCatalog = { channels: ChannelRef[] }
+export type ChannelSnapshot = ChannelCatalog & {context:ChatContext}
+export type ChannelReadState = {unread_channel_ids:string[]}
 export type ChatContext = {
   dm_participants: { user_id: string; display_name: string; departed: boolean }[]
   team_labels: string[]

@@ -1,0 +1,20 @@
+{
+  "result": "verified",
+  "package": "/root/ma-soi-bot/.venv/checkpoint-g-tools/postgresql-14_14.25-0ubuntu0.22.04.2_amd64.deb",
+  "apt_metadata": {
+    "Package": "postgresql-14",
+    "Architecture": "amd64",
+    "Version": "14.25-0ubuntu0.22.04.2",
+    "Filename": "pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_amd64.deb",
+    "Size": "16368406",
+    "SHA256": "41224c5aef6f8d7e923410d22ffc86a8e50fddc332663fe7dfc26395116c888f"
+  },
+  "source_URL": "https://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-14/postgresql-14_14.25-0ubuntu0.22.04.2_amd64.deb",
+  "installed_core_binaries_match_package": {
+    "postgres": "9d46deeaaf0382acabff7076105596e131df3558ae1e6a98cb7ea7610ed47596",
+    "initdb": "9827004501407ce81d948591a5da0bdc1626451388bfb7ececb682b03fffad0e",
+    "pg_ctl": "3fbd02db2f70b5af126194203feed93612a78f3da305da110bdbc453cb589da4"
+  },
+  "system_packages_modified": false,
+  "purpose": "Isolated reproducible benchmark restore only; no production version/default change."
+}

@@ -7,15 +7,23 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, Request, WebSocket
-from sqlalchemy import select
+from sqlalchemy import bindparam, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import Room, RoomMember, Session, User
-from app.db.session import get_db, session_factory
+from app.db.session import request_db, session_factory
 
 COOKIE_NAME = "ma_soi_session"
 SESSION_DAYS = 30
 POSTGAME_POLICY_VERSION = "postgame-full-v1"
+
+# The statement is shared, never its parameters or authenticated identity.
+# In particular, expiration is compared with a new clock value on every lookup.
+_SESSION_LOOKUP = select(User, Session).join(Session, Session.user_id == User.id).where(
+    Session.token_hash == bindparam('auth_token_hash', type_=Session.token_hash.type),
+    Session.expires_at > bindparam('auth_checked_at', type_=Session.expires_at.type),
+    Session.revoked_at.is_(None),
+)
 
 
 def now_utc() -> datetime:
@@ -35,18 +43,14 @@ def new_session(user_id: UUID) -> tuple[Session, str]:
 async def lookup_session(db: AsyncSession, token: str | None) -> tuple[User, Session] | None:
     if not token:
         return None
-    result = await db.execute(
-        select(User, Session).join(Session, Session.user_id == User.id).where(
-            Session.token_hash == token_hash(token),
-            Session.expires_at > now_utc(),
-            Session.revoked_at.is_(None),
-        )
-    )
+    result = await db.execute(_SESSION_LOOKUP, {
+        'auth_token_hash':token_hash(token), 'auth_checked_at':now_utc(),
+    })
     return result.one_or_none()
 
 
 async def current_identity(
-    request: Request, db: AsyncSession = Depends(get_db)
+    request: Request, db: AsyncSession = request_db
 ) -> tuple[User, Session]:
     identity = await lookup_session(db, request.cookies.get(COOKIE_NAME))
     if identity is None:

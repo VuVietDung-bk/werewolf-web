@@ -6,7 +6,7 @@ import re
 from uuid import UUID, uuid4
 
 import pytest
-from sqlalchemy import func, select, update
+from sqlalchemy import event, func, select, update
 
 from app import reactions
 from app.db.events import append_event
@@ -230,8 +230,7 @@ def test_private_source_collision_and_private_activity_stability():
     asyncio.run(run())
 
 
-def test_reaction_event_outbox_and_state_rollback_together(monkeypatch):
-    from app.db import events
+def test_reaction_event_outbox_and_state_rollback_together():
     async def run():
         async with match() as (clients, ids, base, room_id):
             host, a, *_ = clients
@@ -243,15 +242,22 @@ def test_reaction_event_outbox_and_state_rollback_together(monkeypatch):
                 version = (await db.get(Room, room_id)).version
                 sequence = (await db.get(ChatMessage, UUID(ack['id']))).updated_sequence
                 count = await db.scalar(select(func.count()).select_from(Outbox).join(GameEvent, GameEvent.id == Outbox.event_id).where(GameEvent.room_id == room_id))
-            original = events.record_deliveries
-            async def broken(db, room, event):
-                await original(db, room, event)
-                if event.kind == 'chat.reaction_changed': raise RuntimeError('Injected reaction failure')
+            # Fail after PostgreSQL executed the complete durable envelope.
+            # The old per-delivery helper is now part of this single statement.
+            fired = []
+            def broken(_conn, _cursor, statement, *_args):
+                if statement.lstrip().startswith('WITH updated_room AS'):
+                    fired.append(True)
+                    raise RuntimeError('Injected reaction failure')
             request_id = str(uuid4())
-            with monkeypatch.context() as patch:
-                patch.setattr(events, 'record_deliveries', broken)
+            engine = session_factory().kw['bind'].sync_engine
+            event.listen(engine, 'after_cursor_execute', broken)
+            try:
                 with pytest.raises(RuntimeError, match='Injected reaction failure'):
                     await react(a, base, channel, source, request_id=request_id)
+            finally:
+                event.remove(engine, 'after_cursor_execute', broken)
+            assert fired == [True]
             async with session_factory()() as db:
                 assert (await db.get(Room, room_id)).version == version
                 assert (await db.get(ChatMessage, UUID(ack['id']))).updated_sequence == sequence

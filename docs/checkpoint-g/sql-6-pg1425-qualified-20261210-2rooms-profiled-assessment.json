@@ -1,0 +1,5677 @@
+{
+  "label": "2rooms-profiled",
+  "raw": "sql-6-pg1425-qualified-20261210-2rooms-profiled.json",
+  "raw_SHA256": "af091f954966c04ecd69b5629b1ecb8a07f9e8e35ed2d803bd69ab14ea7a1669",
+  "result": "pass",
+  "api_profiler": true,
+  "returncode": 0,
+  "exit_evidence": "sql-6-pg1425-qualified-20261210-2rooms-profiled-exit.json",
+  "exit_evidence_sha256": "b3b6ac0378171261d68528684d79b8723e8fa8bdc1af65c0fe3a833ca21cbe1d",
+  "error": null,
+  "assessment": {
+    "label": "2rooms-profiled",
+    "api_profiler": true,
+    "workload": {
+      "rooms": 2,
+      "players_per_room": 6,
+      "player_sockets": 12,
+      "host_sockets": 2,
+      "actual_initial_sockets": 14,
+      "background": {
+        "offered": 34,
+        "schedule_seconds": 70.0,
+        "actual_seconds": 70.0,
+        "chat_per_second_target": 0.48,
+        "launch_schedule_lag": {
+          "n": 34,
+          "p50_ms": 0.708,
+          "p95_ms": 1.156,
+          "p99_ms": 1.207,
+          "max_ms": 1.224
+        }
+      },
+      "burst_commands": 0,
+      "profile": "realistic-v1",
+      "protocol_item_retention": "source-times-full-reactions-v1",
+      "human_activity": {
+        "manifest": {
+          "profile": "realistic-v1",
+          "rooms": 2,
+          "players_per_room": 6,
+          "duration_seconds": 70.0,
+          "chat_interval_seconds": 25,
+          "chat_per_second_target": 0.48,
+          "host_note_interval_seconds_per_room": 15,
+          "reaction_interval_seconds_per_room": 30,
+          "vote_round_interval_seconds_per_room": 120,
+          "vote_window_seconds": 30,
+          "vote_participation_fraction": 0.8,
+          "action_counts": {
+            "chat": 34,
+            "host_note": 9,
+            "reaction": 4,
+            "vote_open": 2,
+            "vote": 10,
+            "vote_change": 2,
+            "vote_close": 2
+          },
+          "schedule_sha256": "d61aa5932dab7b0a78757bd8e5acb9f609e3727f6f96fc61f47d50738ce8949c",
+          "limits": [
+            "Chat cadence comes from owner instruction; remaining cadences are explicit provisional assumptions.",
+            "Active daytime fixture; team chat is explicitly enabled. This is not a full day/night game simulation.",
+            "DM, role request permissions, edits, retries, reaction removal and vote withdrawal remain functional checks, not recurring traffic.",
+            "No injected host burst. Functional controls, recovery, privacy, audit and reconciliation are outside the steady activity window."
+          ]
+        },
+        "actions": [
+          {
+            "id": "chat:0:0:0",
+            "kind": "chat",
+            "scheduled_seconds": 1.041667,
+            "started_seconds": 1.0428912180000225,
+            "completed_seconds": 1.0717112880001878
+          },
+          {
+            "id": "chat:1:0:0",
+            "kind": "chat",
+            "scheduled_seconds": 3.125,
+            "started_seconds": 3.1250536140000804,
+            "completed_seconds": 3.152979004000372
+          },
+          {
+            "id": "host_note:0:0:0",
+            "kind": "host_note",
+            "scheduled_seconds": 3.75,
+            "started_seconds": 3.750356273000307,
+            "completed_seconds": 3.7698682919999555
+          },
+          {
+            "id": "chat:0:1:0",
+            "kind": "chat",
+            "scheduled_seconds": 5.208333,
+            "started_seconds": 5.208748365000247,
+            "completed_seconds": 5.255914655000197
+          },
+          {
+            "id": "chat:1:1:0",
+            "kind": "chat",
+            "scheduled_seconds": 7.291667,
+            "started_seconds": 7.291949087000376,
+            "completed_seconds": 7.312947264000286
+          },
+          {
+            "id": "chat:0:2:0",
+            "kind": "chat",
+            "scheduled_seconds": 9.375,
+            "started_seconds": 9.37571581300017,
+            "completed_seconds": 9.418707412999993
+          },
+          {
+            "id": "host_note:1:0:0",
+            "kind": "host_note",
+            "scheduled_seconds": 11.25,
+            "started_seconds": 11.251004219000151,
+            "completed_seconds": 11.269127978000142
+          },
+          {
+            "id": "chat:1:2:0",
+            "kind": "chat",
+            "scheduled_seconds": 11.458333,
+            "started_seconds": 11.459505718999935,
+            "completed_seconds": 11.495545050000146
+          },
+          {
+            "id": "chat:0:3:0",
+            "kind": "chat",
+            "scheduled_seconds": 13.541667,
+            "started_seconds": 13.54240817200025,
+            "completed_seconds": 13.584284151000247
+          },
+          {
+            "id": "chat:1:3:0",
+            "kind": "chat",
+            "scheduled_seconds": 15.625,
+            "started_seconds": 15.62569946800022,
+            "completed_seconds": 15.650713657000324
+          },
+          {
+            "id": "chat:0:4:0",
+            "kind": "chat",
+            "scheduled_seconds": 17.708333,
+            "started_seconds": 17.708432306000304,
+            "completed_seconds": 17.735867234000125
+          },
+          {
+            "id": "host_note:0:0:1",
+            "kind": "host_note",
+            "scheduled_seconds": 18.75,
+            "started_seconds": 18.750563645000057,
+            "completed_seconds": 18.769143891000112
+          },
+          {
+            "id": "reaction:0:0:0",
+            "kind": "reaction",
+            "scheduled_seconds": 18.75,
+            "started_seconds": 18.750762844000292,
+            "completed_seconds": 18.852662936000343
+          },
+          {
+            "id": "chat:1:4:0",
+            "kind": "chat",
+            "scheduled_seconds": 19.791667,
+            "started_seconds": 19.792724439000267,
+            "completed_seconds": 19.82310165600029
+          },
+          {
+            "id": "chat:0:5:0",
+            "kind": "chat",
+            "scheduled_seconds": 21.875,
+            "started_seconds": 21.87582866899993,
+            "completed_seconds": 21.89815114000021
+          },
+          {
+            "id": "chat:1:5:0",
+            "kind": "chat",
+            "scheduled_seconds": 23.958333,
+            "started_seconds": 23.958745674000056,
+            "completed_seconds": 23.980620228000134
+          },
+          {
+            "id": "chat:0:0:1",
+            "kind": "chat",
+            "scheduled_seconds": 26.041667,
+            "started_seconds": 26.04243570000017,
+            "completed_seconds": 26.065644305000205
+          },
+          {
+            "id": "host_note:1:0:1",
+            "kind": "host_note",
+            "scheduled_seconds": 26.25,
+            "started_seconds": 26.25062257200034,
+            "completed_seconds": 26.268610023000292
+          },
+          {
+            "id": "reaction:1:0:0",
+            "kind": "reaction",
+            "scheduled_seconds": 26.25,
+            "started_seconds": 26.250782151000294,
+            "completed_seconds": 26.453606099000353
+          },
+          {
+            "id": "chat:1:0:1",
+            "kind": "chat",
+            "scheduled_seconds": 28.125,
+            "started_seconds": 28.12518301800037,
+            "completed_seconds": 28.149394573000336
+          },
+          {
+            "id": "vote_open:0:0:0",
+            "kind": "vote_open",
+            "scheduled_seconds": 30.0,
+            "started_seconds": 30.000909694000256,
+            "completed_seconds": 30.021392086000105
+          },
+          {
+            "id": "chat:0:1:1",
+            "kind": "chat",
+            "scheduled_seconds": 30.208333,
+            "started_seconds": 30.20924069700004,
+            "completed_seconds": 30.230594724000184
+          },
+          {
+            "id": "chat:1:1:1",
+            "kind": "chat",
+            "scheduled_seconds": 32.291667,
+            "started_seconds": 32.29203600100027,
+            "completed_seconds": 32.31648618000008
+          },
+          {
+            "id": "vote:0:0:0",
+            "kind": "vote",
+            "scheduled_seconds": 32.5,
+            "started_seconds": 32.50022105100015,
+            "completed_seconds": 32.53214901499996
+          },
+          {
+            "id": "host_note:0:0:2",
+            "kind": "host_note",
+            "scheduled_seconds": 33.75,
+            "started_seconds": 33.75100523500032,
+            "completed_seconds": 33.77166992100001
+          },
+          {
+            "id": "chat:0:2:1",
+            "kind": "chat",
+            "scheduled_seconds": 34.375,
+            "started_seconds": 34.375221161000354,
+            "completed_seconds": 34.39551207500017
+          },
+          {
+            "id": "vote_open:1:0:0",
+            "kind": "vote_open",
+            "scheduled_seconds": 35.0,
+            "started_seconds": 35.00054714099997,
+            "completed_seconds": 35.01883527400014
+          },
+          {
+            "id": "vote_change:0:0:0",
+            "kind": "vote_change",
+            "scheduled_seconds": 35.5,
+            "started_seconds": 35.50110504700024,
+            "completed_seconds": 35.55214980200026
+          },
+          {
+            "id": "chat:1:2:1",
+            "kind": "chat",
+            "scheduled_seconds": 36.458333,
+            "started_seconds": 36.459480043999974,
+            "completed_seconds": 36.48918554000011
+          },
+          {
+            "id": "vote:0:1:0",
+            "kind": "vote",
+            "scheduled_seconds": 37.5,
+            "started_seconds": 37.5002182180001,
+            "completed_seconds": 37.531097714000225
+          },
+          {
+            "id": "vote:1:0:0",
+            "kind": "vote",
+            "scheduled_seconds": 37.5,
+            "started_seconds": 37.50042320800003,
+            "completed_seconds": 37.53387903800012
+          },
+          {
+            "id": "chat:0:3:1",
+            "kind": "chat",
+            "scheduled_seconds": 38.541667,
+            "started_seconds": 38.542534250000244,
+            "completed_seconds": 38.56386484800032
+          },
+          {
+            "id": "vote_change:1:0:0",
+            "kind": "vote_change",
+            "scheduled_seconds": 40.5,
+            "started_seconds": 40.50108107899996,
+            "completed_seconds": 40.528954928000076
+          },
+          {
+            "id": "chat:1:3:1",
+            "kind": "chat",
+            "scheduled_seconds": 40.625,
+            "started_seconds": 40.62543639200021,
+            "completed_seconds": 40.64646394900001
+          },
+          {
+            "id": "host_note:1:0:2",
+            "kind": "host_note",
+            "scheduled_seconds": 41.25,
+            "started_seconds": 41.250460209000266,
+            "completed_seconds": 41.266654345999996
+          },
+          {
+            "id": "vote:1:1:0",
+            "kind": "vote",
+            "scheduled_seconds": 42.5,
+            "started_seconds": 42.500648943000215,
+            "completed_seconds": 42.52879851500029
+          },
+          {
+            "id": "vote:0:2:0",
+            "kind": "vote",
+            "scheduled_seconds": 42.5,
+            "started_seconds": 42.500445586000296,
+            "completed_seconds": 42.53084348500033
+          },
+          {
+            "id": "chat:0:4:1",
+            "kind": "chat",
+            "scheduled_seconds": 42.708333,
+            "started_seconds": 42.70936745900008,
+            "completed_seconds": 42.73145334200035
+          },
+          {
+            "id": "chat:1:4:1",
+            "kind": "chat",
+            "scheduled_seconds": 44.791667,
+            "started_seconds": 44.792684056000326,
+            "completed_seconds": 44.81441147100031
+          },
+          {
+            "id": "chat:0:5:1",
+            "kind": "chat",
+            "scheduled_seconds": 46.875,
+            "started_seconds": 46.87551969700007,
+            "completed_seconds": 46.894603246000315
+          },
+          {
+            "id": "vote:0:3:0",
+            "kind": "vote",
+            "scheduled_seconds": 47.5,
+            "started_seconds": 47.5005578790001,
+            "completed_seconds": 47.533348432000366
+          },
+          {
+            "id": "vote:1:2:0",
+            "kind": "vote",
+            "scheduled_seconds": 47.5,
+            "started_seconds": 47.50077473200008,
+            "completed_seconds": 47.53828886700012
+          },
+          {
+            "id": "host_note:0:0:3",
+            "kind": "host_note",
+            "scheduled_seconds": 48.75,
+            "started_seconds": 48.75068018799993,
+            "completed_seconds": 48.772527296000135
+          },
+          {
+            "id": "reaction:0:0:1",
+            "kind": "reaction",
+            "scheduled_seconds": 48.75,
+            "started_seconds": 48.7509014430002,
+            "completed_seconds": 48.95901113400032
+          },
+          {
+            "id": "chat:1:5:1",
+            "kind": "chat",
+            "scheduled_seconds": 48.958333,
+            "started_seconds": 48.95867566600009,
+            "completed_seconds": 48.97788708200005
+          },
+          {
+            "id": "chat:0:0:2",
+            "kind": "chat",
+            "scheduled_seconds": 51.041667,
+            "started_seconds": 51.04173081599993,
+            "completed_seconds": 51.06518306800035
+          },
+          {
+            "id": "vote:1:3:0",
+            "kind": "vote",
+            "scheduled_seconds": 52.5,
+            "started_seconds": 52.50018865100037,
+            "completed_seconds": 52.52487269200037
+          },
+          {
+            "id": "chat:1:0:2",
+            "kind": "chat",
+            "scheduled_seconds": 53.125,
+            "started_seconds": 53.12558328000023,
+            "completed_seconds": 53.14800400000013
+          },
+          {
+            "id": "chat:0:1:2",
+            "kind": "chat",
+            "scheduled_seconds": 55.208333,
+            "started_seconds": 55.20909790199994,
+            "completed_seconds": 55.23015268900008
+          },
+          {
+            "id": "host_note:1:0:3",
+            "kind": "host_note",
+            "scheduled_seconds": 56.25,
+            "started_seconds": 56.25031946600029,
+            "completed_seconds": 56.27074367000023
+          },
+          {
+            "id": "reaction:1:0:1",
+            "kind": "reaction",
+            "scheduled_seconds": 56.25,
+            "started_seconds": 56.25052574400024,
+            "completed_seconds": 56.60869562100015
+          },
+          {
+            "id": "chat:1:1:2",
+            "kind": "chat",
+            "scheduled_seconds": 57.291667,
+            "started_seconds": 57.29238642700011,
+            "completed_seconds": 57.31571881800028
+          },
+          {
+            "id": "vote:0:5:0",
+            "kind": "vote",
+            "scheduled_seconds": 57.5,
+            "started_seconds": 57.500598233000346,
+            "completed_seconds": 57.53119957600029
+          },
+          {
+            "id": "chat:0:2:2",
+            "kind": "chat",
+            "scheduled_seconds": 59.375,
+            "started_seconds": 59.37540628900024,
+            "completed_seconds": 59.39834665300032
+          },
+          {
+            "id": "vote_close:0:0:0",
+            "kind": "vote_close",
+            "scheduled_seconds": 60.0,
+            "started_seconds": 60.00094241600027,
+            "completed_seconds": 60.01943170200002
+          },
+          {
+            "id": "chat:1:2:2",
+            "kind": "chat",
+            "scheduled_seconds": 61.458333,
+            "started_seconds": 61.45850826900005,
+            "completed_seconds": 61.47925401500015
+          },
+          {
+            "id": "vote:1:5:0",
+            "kind": "vote",
+            "scheduled_seconds": 62.5,
+            "started_seconds": 62.50059061799993,
+            "completed_seconds": 62.52877941099996
+          },
+          {
+            "id": "chat:0:3:2",
+            "kind": "chat",
+            "scheduled_seconds": 63.541667,
+            "started_seconds": 63.5424156680001,
+            "completed_seconds": 63.57694981500026
+          },
+          {
+            "id": "host_note:0:0:4",
+            "kind": "host_note",
+            "scheduled_seconds": 63.75,
+            "started_seconds": 63.75038836700014,
+            "completed_seconds": 63.76580498600015
+          },
+          {
+            "id": "vote_close:1:0:0",
+            "kind": "vote_close",
+            "scheduled_seconds": 65.0,
+            "started_seconds": 65.00047447700035,
+            "completed_seconds": 65.01866520900012
+          },
+          {
+            "id": "chat:1:3:2",
+            "kind": "chat",
+            "scheduled_seconds": 65.625,
+            "started_seconds": 65.62564527600034,
+            "completed_seconds": 65.65280401200016
+          },
+          {
+            "id": "chat:0:4:2",
+            "kind": "chat",
+            "scheduled_seconds": 67.708333,
+            "started_seconds": 67.70920698400005,
+            "completed_seconds": 67.735104417
+          },
+          {
+            "id": "chat:1:4:2",
+            "kind": "chat",
+            "scheduled_seconds": 69.791667,
+            "started_seconds": 69.79244266000023,
+            "completed_seconds": 69.8225150620001
+          }
+        ],
+        "other_action_launch_lag": {
+          "n": 29,
+          "p50_ms": 0.591,
+          "p95_ms": 1.051,
+          "p99_ms": 1.098,
+          "max_ms": 1.105
+        }
+      },
+      "extra_browser_sockets": 2,
+      "total_sockets_during_measurement": 16,
+      "burst": {
+        "executed": false,
+        "launch_to_complete_seconds": null,
+        "launch_span_seconds": null,
+        "host_launch_to_complete_seconds": null,
+        "includes_parallel_public_ballots": false
+      },
+      "team_send_in_day": true,
+      "pagination_limit": 30,
+      "recovery_pagination_limit": 2
+    },
+    "render": {
+      "n": 22,
+      "p50_ms": 218.296,
+      "p95_ms": 326.815,
+      "p99_ms": 365.985,
+      "max_ms": 376.394
+    },
+    "host": {
+      "n": 13,
+      "p50_ms": 18.428,
+      "p95_ms": 21.073,
+      "p99_ms": 21.633,
+      "max_ms": 21.774
+    },
+    "render_slo_pass": true,
+    "host_slo_pass": true,
+    "protocol_and_render_integrity": "pass",
+    "reconciliation": {
+      "schema": "0034_vote_visibility",
+      "database_bytes": 11480411,
+      "events": 118,
+      "acknowledged_intents": 92,
+      "chat_sources": 44,
+      "public_ballot_sources": 20,
+      "missing_acked_intents": 0,
+      "missing_recipient_pairs": 0,
+      "wrong_recipient_pairs": 0,
+      "missing_outbox": 0,
+      "pending_outbox": 0,
+      "chat_by_room": [
+        {
+          "common": 16,
+          "team": 6,
+          "dm": 1
+        },
+        {
+          "common": 15,
+          "team": 6,
+          "dm": 0
+        }
+      ],
+      "invalidation_from_intent": {
+        "n": 407,
+        "p50_ms": 118.622,
+        "p95_ms": 251.885,
+        "p99_ms": 305.839,
+        "max_ms": 306.77
+      },
+      "chat_timeline_loaded_from_intent": {
+        "n": 169,
+        "p50_ms": 130.597,
+        "p95_ms": 273.765,
+        "p99_ms": 316.041,
+        "max_ms": 316.248
+      },
+      "active_chat_loaded_by_phase": {
+        "controls": {
+          "n": 7,
+          "p50_ms": 192.326,
+          "p95_ms": 193.732,
+          "p99_ms": 193.783,
+          "max_ms": 193.795
+        },
+        "steady": {
+          "n": 122,
+          "p50_ms": 164.149,
+          "p95_ms": 274.335,
+          "p99_ms": 316.127,
+          "max_ms": 316.248
+        },
+        "recovery": {
+          "n": 40,
+          "p50_ms": 91.304,
+          "p95_ms": 132.413,
+          "p99_ms": 134.083,
+          "max_ms": 135.082
+        }
+      },
+      "inactive_history_included_in_latency": false
+    },
+    "checks": 12,
+    "render_by_phase": {
+      "controls": {
+        "n": 1,
+        "p50_ms": 246.344,
+        "p95_ms": 246.344,
+        "p99_ms": 246.344,
+        "max_ms": 246.344
+      },
+      "steady": {
+        "n": 22,
+        "p50_ms": 218.296,
+        "p95_ms": 326.815,
+        "p99_ms": 365.985,
+        "max_ms": 376.394
+      },
+      "recovery": {
+        "n": 8,
+        "p50_ms": 127.616,
+        "p95_ms": 183.316,
+        "p99_ms": 188.892,
+        "max_ms": 190.286
+      }
+    },
+    "http_latency_by_phase": {
+      "setup:read": {
+        "n": 42,
+        "p50_ms": 59.87,
+        "p95_ms": 144.672,
+        "p99_ms": 146.185,
+        "max_ms": 146.563
+      },
+      "controls:host": {
+        "n": 4,
+        "p50_ms": 29.929,
+        "p95_ms": 33.278,
+        "p99_ms": 33.298,
+        "max_ms": 33.302
+      },
+      "controls:chat": {
+        "n": 1,
+        "p50_ms": 39.412,
+        "p95_ms": 39.412,
+        "p99_ms": 39.412,
+        "max_ms": 39.412
+      },
+      "controls:retry": {
+        "n": 3,
+        "p50_ms": 15.352,
+        "p95_ms": 17.742,
+        "p99_ms": 17.955,
+        "max_ms": 18.008
+      },
+      "controls:read": {
+        "n": 66,
+        "p50_ms": 19.908,
+        "p95_ms": 36.971,
+        "p99_ms": 49.879,
+        "max_ms": 64.36
+      },
+      "controls:read_ack": {
+        "n": 8,
+        "p50_ms": 47.352,
+        "p95_ms": 52.134,
+        "p99_ms": 52.66,
+        "max_ms": 52.792
+      },
+      "controls:reaction": {
+        "n": 2,
+        "p50_ms": 55.017,
+        "p95_ms": 59.403,
+        "p99_ms": 59.792,
+        "max_ms": 59.89
+      },
+      "controls:vote": {
+        "n": 8,
+        "p50_ms": 37.996,
+        "p95_ms": 46.263,
+        "p99_ms": 47.265,
+        "max_ms": 47.516
+      },
+      "steady:read": {
+        "n": 967,
+        "p50_ms": 10.306,
+        "p95_ms": 18.759,
+        "p99_ms": 23.034,
+        "max_ms": 46.751
+      },
+      "steady:chat": {
+        "n": 34,
+        "p50_ms": 23.299,
+        "p95_ms": 42.134,
+        "p99_ms": 45.672,
+        "max_ms": 47.06
+      },
+      "steady:read_ack": {
+        "n": 125,
+        "p50_ms": 16.775,
+        "p95_ms": 22.634,
+        "p99_ms": 24.322,
+        "max_ms": 31.143
+      },
+      "steady:host_action": {
+        "n": 13,
+        "p50_ms": 18.429,
+        "p95_ms": 21.075,
+        "p99_ms": 21.635,
+        "max_ms": 21.775
+      },
+      "steady:reaction": {
+        "n": 4,
+        "p50_ms": 40.05,
+        "p95_ms": 45.977,
+        "p99_ms": 46.725,
+        "max_ms": 46.912
+      },
+      "steady:vote": {
+        "n": 12,
+        "p50_ms": 30.671,
+        "p95_ms": 43.543,
+        "p99_ms": 49.478,
+        "max_ms": 50.962
+      },
+      "drain:read": {
+        "n": 4,
+        "p50_ms": 7.102,
+        "p95_ms": 9.034,
+        "p99_ms": 9.296,
+        "max_ms": 9.361
+      },
+      "drain:read_ack": {
+        "n": 1,
+        "p50_ms": 13.171,
+        "p95_ms": 13.171,
+        "p99_ms": 13.171,
+        "max_ms": 13.171
+      },
+      "recovery:chat": {
+        "n": 8,
+        "p50_ms": 20.691,
+        "p95_ms": 35.783,
+        "p99_ms": 38.471,
+        "max_ms": 39.143
+      },
+      "recovery:read": {
+        "n": 51,
+        "p50_ms": 10.792,
+        "p95_ms": 18.569,
+        "p99_ms": 19.892,
+        "max_ms": 20.772
+      },
+      "recovery:read_ack": {
+        "n": 10,
+        "p50_ms": 17.844,
+        "p95_ms": 19.536,
+        "p99_ms": 19.879,
+        "max_ms": 19.965
+      },
+      "privacy:host": {
+        "n": 4,
+        "p50_ms": 15.022,
+        "p95_ms": 21.656,
+        "p99_ms": 22.578,
+        "max_ms": 22.809
+      },
+      "privacy:read": {
+        "n": 48,
+        "p50_ms": 15.856,
+        "p95_ms": 24.191,
+        "p99_ms": 25.706,
+        "max_ms": 26.503
+      },
+      "privacy:read_ack": {
+        "n": 14,
+        "p50_ms": 20.176,
+        "p95_ms": 22.968,
+        "p99_ms": 23.643,
+        "max_ms": 23.812
+      },
+      "privacy:privacy": {
+        "n": 7,
+        "p50_ms": 8.547,
+        "p95_ms": 10.604,
+        "p99_ms": 11.23,
+        "max_ms": 11.386
+      },
+      "privacy:secret_vote": {
+        "n": 1,
+        "p50_ms": 25.481,
+        "p95_ms": 25.481,
+        "p99_ms": 25.481,
+        "max_ms": 25.481
+      },
+      "privacy:dm": {
+        "n": 1,
+        "p50_ms": 31.702,
+        "p95_ms": 31.702,
+        "p99_ms": 31.702,
+        "max_ms": 31.702
+      },
+      "browser_report:read": {
+        "n": 2,
+        "p50_ms": 18.876,
+        "p95_ms": 22.002,
+        "p99_ms": 22.28,
+        "max_ms": 22.35
+      },
+      "browser_report:read_ack": {
+        "n": 2,
+        "p50_ms": 17.119,
+        "p95_ms": 17.941,
+        "p99_ms": 18.014,
+        "max_ms": 18.032
+      },
+      "audit:read": {
+        "n": 82,
+        "p50_ms": 13.584,
+        "p95_ms": 19.502,
+        "p99_ms": 25.747,
+        "max_ms": 27.16
+      }
+    },
+    "runner": {
+      "parent_event_loop": {
+        "implementation": "uvloop",
+        "class": "uvloop.Loop",
+        "uvloop_version": "0.23.0"
+      },
+      "runner_event_loop_lag": {
+        "n": 1515,
+        "p50_ms": 0.142,
+        "p95_ms": 0.788,
+        "p99_ms": 1.61,
+        "max_ms": 19.326,
+        "sampled": 1515,
+        "unit": "ms",
+        "retention_limit": 1000000,
+        "truncated": false,
+        "total": 409.952,
+        "maximum": 19.326
+      },
+      "fd_limit_soft": 1048576,
+      "fd_limit_hard": 1048576,
+      "sampled_peak_fds": 68,
+      "limits": [
+        "Private httpcore AsyncPoolRequest hook, scoped by an identity marker to this fixture client; validate self-check on dependency upgrades.",
+        "Client pool wait includes scheduling after wakeup, not API processing or server DB pool wait.",
+        "FD and event-loop samples can miss short peaks; CPU/RSS comes from the separate parent sampler.",
+        "HTTP queue distributions are exact raw-sample merges across transport children.",
+        "Parent loop/FD values remain parent-only; child loop/FD values and PID samples stay separate.",
+        "Summed child waiter peaks are an upper bound, not a simultaneous count."
+      ],
+      "http_actor_routing": "balanced",
+      "http_actor_registration_complete": true,
+      "http_registered_actors": 14,
+      "http_actor_shard_populations": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_local_HTTP_metrics": {
+        "client_pool_wait_all": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        },
+        "client_pool_wait_blocked": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "sampled": 0,
+          "unit": "ms",
+          "retention_limit": 1000000,
+          "truncated": false,
+          "total": 0.0,
+          "maximum": 0.0
+        },
+        "peak_client_pool_waiters": 0,
+        "current_client_pool_waiters": 0,
+        "pool_wait_errors": {}
+      },
+      "http_transport_processes": 8,
+      "http_transport_spawned_processes": 8,
+      "http_transport_pids": [
+        38685,
+        38686,
+        38687,
+        38688,
+        38689,
+        38690,
+        38691,
+        38692
+      ],
+      "http_transport_peak_pending_operations": 14,
+      "http_transport_current_pending_operations": 0,
+      "http_transport_pending_includes_control": true,
+      "http_transport_parent_IPC_write": {
+        "n": 1524,
+        "total_ms": 98.29197100134479,
+        "maximum_ms": 1.1765169997488556,
+        "cancelled": 0,
+        "kind": "all HTTP packet writes including lock/drain; counters only, no percentile"
+      },
+      "http_transport_metrics_complete": true,
+      "http_transport_cleanup": {
+        "all_children_exited": true,
+        "temporary_directory_removed": true,
+        "all_children_graceful": true,
+        "exit_codes": {
+          "38685": 0,
+          "38686": 0,
+          "38687": 0,
+          "38688": 0,
+          "38689": 0,
+          "38690": 0,
+          "38691": 0,
+          "38692": 0
+        }
+      },
+      "client_pool_wait_all": {
+        "n": 1525,
+        "p50_ms": 0.001,
+        "p95_ms": 0.002,
+        "p99_ms": 0.003,
+        "max_ms": 0.046,
+        "sampled": 1525,
+        "unit": "ms",
+        "total": 1.787,
+        "maximum": 0.046
+      },
+      "client_pool_wait_blocked": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null,
+        "sampled": 0,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "pool_wait_errors": {},
+      "current_client_pool_waiters": 0,
+      "peak_client_pool_waiters": 0,
+      "peak_client_pool_waiters_kind": "sum of child peaks, upper bound; not simultaneous occupancy",
+      "http_transport_children": [
+        {
+          "index": 0,
+          "pid": 38685,
+          "pools": [
+            {
+              "index": 0,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 8,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 16,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 229,
+          "requests_completed": 229,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 14,
+          "shard_requests": [
+            {
+              "index": 0,
+              "started": 109,
+              "entered": 109,
+              "completed": 109,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 8,
+              "started": 120,
+              "entered": 120,
+              "completed": 120,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 16,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.157,
+            "p95_ms": 0.602,
+            "p99_ms": 1.1,
+            "max_ms": 2.077,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 320.981,
+            "maximum": 2.077
+          }
+        },
+        {
+          "index": 1,
+          "pid": 38686,
+          "pools": [
+            {
+              "index": 1,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 9,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 17,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 187,
+          "requests_completed": 187,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 13,
+          "shard_requests": [
+            {
+              "index": 1,
+              "started": 105,
+              "entered": 105,
+              "completed": 105,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 9,
+              "started": 82,
+              "entered": 82,
+              "completed": 82,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 17,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.159,
+            "p95_ms": 0.512,
+            "p99_ms": 1.099,
+            "max_ms": 2.075,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 315.631,
+            "maximum": 2.075
+          }
+        },
+        {
+          "index": 2,
+          "pid": 38687,
+          "pools": [
+            {
+              "index": 2,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 10,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 18,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 197,
+          "requests_completed": 197,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 14,
+          "shard_requests": [
+            {
+              "index": 2,
+              "started": 90,
+              "entered": 90,
+              "completed": 90,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 10,
+              "started": 107,
+              "entered": 107,
+              "completed": 107,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 18,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.159,
+            "p95_ms": 0.638,
+            "p99_ms": 1.26,
+            "max_ms": 2.053,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 335.711,
+            "maximum": 2.053
+          }
+        },
+        {
+          "index": 3,
+          "pid": 38688,
+          "pools": [
+            {
+              "index": 3,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 11,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 19,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 221,
+          "requests_completed": 221,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 13,
+          "shard_requests": [
+            {
+              "index": 3,
+              "started": 118,
+              "entered": 118,
+              "completed": 118,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 11,
+              "started": 103,
+              "entered": 103,
+              "completed": 103,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 19,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1501,
+            "p50_ms": 0.161,
+            "p95_ms": 0.785,
+            "p99_ms": 1.137,
+            "max_ms": 2.249,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 351.768,
+            "maximum": 2.249
+          }
+        },
+        {
+          "index": 4,
+          "pid": 38689,
+          "pools": [
+            {
+              "index": 4,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 12,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 243,
+          "requests_completed": 243,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 14,
+          "shard_requests": [
+            {
+              "index": 4,
+              "started": 125,
+              "entered": 125,
+              "completed": 125,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 12,
+              "started": 118,
+              "entered": 118,
+              "completed": 118,
+              "current": 0,
+              "peak": 2
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.156,
+            "p95_ms": 0.655,
+            "p99_ms": 1.192,
+            "max_ms": 3.201,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 332.875,
+            "maximum": 3.201
+          }
+        },
+        {
+          "index": 5,
+          "pid": 38690,
+          "pools": [
+            {
+              "index": 5,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 13,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 218,
+          "requests_completed": 218,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 13,
+          "shard_requests": [
+            {
+              "index": 5,
+              "started": 73,
+              "entered": 73,
+              "completed": 73,
+              "current": 0,
+              "peak": 1
+            },
+            {
+              "index": 13,
+              "started": 145,
+              "entered": 145,
+              "completed": 145,
+              "current": 0,
+              "peak": 2
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1501,
+            "p50_ms": 0.159,
+            "p95_ms": 0.807,
+            "p99_ms": 1.196,
+            "max_ms": 2.172,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 355.246,
+            "maximum": 2.172
+          }
+        },
+        {
+          "index": 6,
+          "pid": 38691,
+          "pools": [
+            {
+              "index": 6,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 14,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 125,
+          "requests_completed": 125,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 12,
+          "shard_requests": [
+            {
+              "index": 6,
+              "started": 125,
+              "entered": 125,
+              "completed": 125,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 14,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.158,
+            "p95_ms": 0.57,
+            "p99_ms": 1.12,
+            "max_ms": 2.011,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 322.351,
+            "maximum": 2.011
+          }
+        },
+        {
+          "index": 7,
+          "pid": 38692,
+          "pools": [
+            {
+              "index": 7,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            },
+            {
+              "index": 15,
+              "max_connections": 40,
+              "max_keepalive_connections": 20,
+              "keepalive_expiry": 4.0
+            }
+          ],
+          "requests_started": 104,
+          "requests_completed": 104,
+          "request_errors": {},
+          "request_tasks_at_snapshot": 0,
+          "closed_clients": false,
+          "peak_fds": 12,
+          "shard_requests": [
+            {
+              "index": 7,
+              "started": 104,
+              "entered": 104,
+              "completed": 104,
+              "current": 0,
+              "peak": 2
+            },
+            {
+              "index": 15,
+              "started": 0,
+              "entered": 0,
+              "completed": 0,
+              "current": 0,
+              "peak": 0
+            }
+          ],
+          "event_loop": {
+            "implementation": "asyncio",
+            "class": "asyncio.unix_events._UnixSelectorEventLoop",
+            "uvloop_version": null
+          },
+          "event_loop_lag": {
+            "n": 1502,
+            "p50_ms": 0.15,
+            "p95_ms": 0.47,
+            "p99_ms": 1.14,
+            "max_ms": 2.163,
+            "sampled": 1502,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 307.231,
+            "maximum": 2.163
+          }
+        }
+      ],
+      "snapshot": "before intentional feed/client teardown",
+      "http_transport_exceptions": {},
+      "http_transport_failures": [],
+      "http_pool_max_connections": 800,
+      "http_client_pool_count": 20,
+      "http_pool_max_connections_each": 40,
+      "http_pool_keepalive_connections_each": 20,
+      "http_keepalive_expiry_seconds": 4.0,
+      "http_pool_keepalive_connections": 400,
+      "http_inflight_at_report": 0,
+      "http_transport_profiles": [
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38685.json",
+          "pid": 38685,
+          "index": 0,
+          "bytes": 57449,
+          "sha256": "c467b10fb5333d1be80f758e1aed4332a1bdd736f6ea185fe4d7104a0d194428"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38686.json",
+          "pid": 38686,
+          "index": 1,
+          "bytes": 56064,
+          "sha256": "2069fdde65db7446afb35a0215609f686a71f7fdab262e9b00af0dd94afff041"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38687.json",
+          "pid": 38687,
+          "index": 2,
+          "bytes": 56354,
+          "sha256": "aa6d91f9b948c996b93956379ef4a9786b7524b6e2a0ab8142874ca9c90bf6d6"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38688.json",
+          "pid": 38688,
+          "index": 3,
+          "bytes": 57115,
+          "sha256": "e4aab9c0fc6d538fd5416a66ce74bf51b7db5bcf9289044dfe6418ec126824af"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38689.json",
+          "pid": 38689,
+          "index": 4,
+          "bytes": 57588,
+          "sha256": "e3bbf1afea0174511f38338055d4743ec97b5e8326b7d77ddbafd3ed6f325441"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38690.json",
+          "pid": 38690,
+          "index": 5,
+          "bytes": 56703,
+          "sha256": "c023ac5193e6b8aa85a0bb8c06cfbeda60cb803e8a4255937ad2aaf5afe98c2e"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38691.json",
+          "pid": 38691,
+          "index": 6,
+          "bytes": 53740,
+          "sha256": "6f5c4ad6ece8f57d684b614f2133332cf4cfa05666dc89a0cace70aa94509119"
+        },
+        {
+          "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38692.json",
+          "pid": 38692,
+          "index": 7,
+          "bytes": 53053,
+          "sha256": "904f566395cadb31fdb6e86a107ee3495ea02060dd28fa196a1c2150f9d0e44e"
+        }
+      ]
+    },
+    "resources": {
+      "owned_PG_Redis_cost": {
+        "policy": "owned-pg-redis-processes-v1",
+        "sample_count": 152,
+        "redis_by_phase": {
+          "setup": {
+            "samples": 4,
+            "observed_seconds": 1.532,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "controls": {
+            "samples": 3,
+            "observed_seconds": 1.024,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "steady": {
+            "samples": 139,
+            "observed_seconds": 69.59,
+            "observed_cpu_delta_seconds": 0.23,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "drain": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "recovery": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "privacy": {
+            "samples": 2,
+            "observed_seconds": 0.505,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "audit": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          },
+          "reconcile": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 21811200,
+            "peak_fds": 22
+          }
+        },
+        "postmaster_by_phase": {
+          "setup": {
+            "samples": 4,
+            "observed_seconds": 1.532,
+            "observed_cpu_delta_seconds": 0.02,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "controls": {
+            "samples": 3,
+            "observed_seconds": 1.024,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "steady": {
+            "samples": 139,
+            "observed_seconds": 69.59,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "drain": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "recovery": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "privacy": {
+            "samples": 2,
+            "observed_seconds": 0.505,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "audit": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          "reconcile": {
+            "samples": 1,
+            "observed_seconds": 0.0,
+            "observed_cpu_delta_seconds": null,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          }
+        },
+        "postgres_family": [
+          {
+            "pid": 22186,
+            "start_time_ticks": 116930,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.02,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 33226752,
+            "peak_fds": 8
+          },
+          {
+            "pid": 22188,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 10522624,
+            "peak_fds": 8
+          },
+          {
+            "pid": 22189,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.01,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 9453568,
+            "peak_fds": 7
+          },
+          {
+            "pid": 22190,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 11673600,
+            "peak_fds": 8
+          },
+          {
+            "pid": 22191,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 9482240,
+            "peak_fds": 8
+          },
+          {
+            "pid": 22192,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.05,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 7106560,
+            "peak_fds": 8
+          },
+          {
+            "pid": 22193,
+            "start_time_ticks": 116935,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.0,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 7630848,
+            "peak_fds": 8
+          },
+          {
+            "pid": 38652,
+            "start_time_ticks": 217610,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.13,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 23085056,
+            "peak_fds": 27
+          },
+          {
+            "pid": 38680,
+            "start_time_ticks": 217788,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.06,
+            "cpu_accounting": "observed_endpoint_span",
+            "peak_rss_bytes": 20578304,
+            "peak_fds": 26
+          },
+          {
+            "pid": 38681,
+            "start_time_ticks": 217789,
+            "samples": 152,
+            "observed_seconds": 76.187,
+            "observed_cpu_delta_seconds": 0.01,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 24739840,
+            "peak_fds": 68
+          },
+          {
+            "pid": 38704,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.12,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31031296,
+            "peak_fds": 92
+          },
+          {
+            "pid": 38705,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.44,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32514048,
+            "peak_fds": 107
+          },
+          {
+            "pid": 38706,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.46,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31735808,
+            "peak_fds": 110
+          },
+          {
+            "pid": 38707,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.42,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 33263616,
+            "peak_fds": 103
+          },
+          {
+            "pid": 38708,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.45,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31944704,
+            "peak_fds": 106
+          },
+          {
+            "pid": 38709,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.42,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 33583104,
+            "peak_fds": 107
+          },
+          {
+            "pid": 38710,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.42,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32006144,
+            "peak_fds": 103
+          },
+          {
+            "pid": 38711,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.46,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 33415168,
+            "peak_fds": 106
+          },
+          {
+            "pid": 38712,
+            "start_time_ticks": 217823,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.46,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31989760,
+            "peak_fds": 108
+          },
+          {
+            "pid": 38713,
+            "start_time_ticks": 217824,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.45,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32833536,
+            "peak_fds": 104
+          },
+          {
+            "pid": 38714,
+            "start_time_ticks": 217824,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.42,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32702464,
+            "peak_fds": 103
+          },
+          {
+            "pid": 38715,
+            "start_time_ticks": 217824,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.46,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31604736,
+            "peak_fds": 102
+          },
+          {
+            "pid": 38716,
+            "start_time_ticks": 217835,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.45,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32063488,
+            "peak_fds": 102
+          },
+          {
+            "pid": 38717,
+            "start_time_ticks": 217835,
+            "samples": 151,
+            "observed_seconds": 75.668,
+            "observed_cpu_delta_seconds": 0.43,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31600640,
+            "peak_fds": 103
+          },
+          {
+            "pid": 38718,
+            "start_time_ticks": 217842,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.46,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32518144,
+            "peak_fds": 103
+          },
+          {
+            "pid": 38719,
+            "start_time_ticks": 217845,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.09,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 27865088,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38720,
+            "start_time_ticks": 217845,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.09,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 28880896,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38721,
+            "start_time_ticks": 217845,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.1,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29614080,
+            "peak_fds": 89
+          },
+          {
+            "pid": 38722,
+            "start_time_ticks": 217845,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.1,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 30699520,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38723,
+            "start_time_ticks": 217846,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.1,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29466624,
+            "peak_fds": 92
+          },
+          {
+            "pid": 38724,
+            "start_time_ticks": 217846,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.09,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29536256,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38725,
+            "start_time_ticks": 217846,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.11,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 31219712,
+            "peak_fds": 95
+          },
+          {
+            "pid": 38726,
+            "start_time_ticks": 217847,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.11,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 30449664,
+            "peak_fds": 95
+          },
+          {
+            "pid": 38727,
+            "start_time_ticks": 217847,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.12,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29601792,
+            "peak_fds": 93
+          },
+          {
+            "pid": 38728,
+            "start_time_ticks": 217847,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.09,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 32665600,
+            "peak_fds": 92
+          },
+          {
+            "pid": 38729,
+            "start_time_ticks": 217848,
+            "samples": 150,
+            "observed_seconds": 75.16,
+            "observed_cpu_delta_seconds": 0.1,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29282304,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38846,
+            "start_time_ticks": 218015,
+            "samples": 147,
+            "observed_seconds": 73.63,
+            "observed_cpu_delta_seconds": 0.08,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 26963968,
+            "peak_fds": 89
+          },
+          {
+            "pid": 38847,
+            "start_time_ticks": 218015,
+            "samples": 147,
+            "observed_seconds": 73.63,
+            "observed_cpu_delta_seconds": 0.08,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 30253056,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38848,
+            "start_time_ticks": 218015,
+            "samples": 147,
+            "observed_seconds": 73.63,
+            "observed_cpu_delta_seconds": 0.09,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 29200384,
+            "peak_fds": 88
+          },
+          {
+            "pid": 38849,
+            "start_time_ticks": 218015,
+            "samples": 147,
+            "observed_seconds": 73.63,
+            "observed_cpu_delta_seconds": 0.11,
+            "cpu_accounting": "lifetime_inside_sampler_window",
+            "peak_rss_bytes": 30027776,
+            "peak_fds": 89
+          }
+        ],
+        "postgres_known_observed_CPU_delta_lower_bound_seconds": 8.06,
+        "postgres_single_sample_processes": 0,
+        "postgres_vanished_during_sampling": 0,
+        "postgres_peak_sampled_family_rss_sum_bytes": 1076101120,
+        "postgres_peak_sampled_family_fd_sum": 3062,
+        "limits": [
+          "Process counters are sampled; CPU after last observation and unsampled short-lived processes are not inferred.",
+          "CPU before first sample counted only for /proc start ticks proven inside sampler CLOCK_BOOTTIME window.",
+          "PostgreSQL CPU sum is an observed lower bound; preexisting single-sample processes have unknown delta, not zero.",
+          "PostgreSQL family includes background and monitor work in the dedicated fixture; RSS sums double-count shared pages.",
+          "FD/RSS peaks are sampled snapshots, not unique physical RAM or exact continuous peaks."
+        ]
+      },
+      "edge_process": {
+        "cpu_delta_seconds": 0.39,
+        "peak_rss_bytes": 8884224,
+        "peak_fds": 77
+      },
+      "api_processes": {
+        "api": {
+          "pid": 38571,
+          "cpu_delta_seconds": 1.94,
+          "peak_rss_bytes": 114540544,
+          "peak_fds": 19,
+          "protocol_http": 190,
+          "protocol_ws_handshakes": 0
+        },
+        "api_2": {
+          "pid": 38572,
+          "cpu_delta_seconds": 1.89,
+          "peak_rss_bytes": 114274304,
+          "peak_fds": 19,
+          "protocol_http": 195,
+          "protocol_ws_handshakes": 0
+        },
+        "api_3": {
+          "pid": 38573,
+          "cpu_delta_seconds": 3.7,
+          "peak_rss_bytes": 116154368,
+          "peak_fds": 50,
+          "protocol_http": 182,
+          "protocol_ws_handshakes": 16
+        },
+        "api_4": {
+          "pid": 38574,
+          "cpu_delta_seconds": 1.89,
+          "peak_rss_bytes": 114212864,
+          "peak_fds": 19,
+          "protocol_http": 191,
+          "protocol_ws_handshakes": 0
+        },
+        "api_5": {
+          "pid": 38575,
+          "cpu_delta_seconds": 2.03,
+          "peak_rss_bytes": 115048448,
+          "peak_fds": 20,
+          "protocol_http": 197,
+          "protocol_ws_handshakes": 0
+        },
+        "api_6": {
+          "pid": 38576,
+          "cpu_delta_seconds": 1.89,
+          "peak_rss_bytes": 113844224,
+          "peak_fds": 19,
+          "protocol_http": 193,
+          "protocol_ws_handshakes": 0
+        },
+        "api_7": {
+          "pid": 38577,
+          "cpu_delta_seconds": 1.87,
+          "peak_rss_bytes": 114446336,
+          "peak_fds": 19,
+          "protocol_http": 189,
+          "protocol_ws_handshakes": 0
+        },
+        "api_8": {
+          "pid": 38578,
+          "cpu_delta_seconds": 2.01,
+          "peak_rss_bytes": 114323456,
+          "peak_fds": 19,
+          "protocol_http": 187,
+          "protocol_ws_handshakes": 0
+        }
+      },
+      "api_cpu_delta_sum_seconds": 17.22,
+      "HTTP_transport_processes": {
+        "runner_http_1": {
+          "pid": 38685,
+          "cpu_delta_seconds": 1.09,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 68411392,
+          "peak_fds": 13
+        },
+        "runner_http_2": {
+          "pid": 38686,
+          "cpu_delta_seconds": 1.04,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 67788800,
+          "peak_fds": 12
+        },
+        "runner_http_3": {
+          "pid": 38687,
+          "cpu_delta_seconds": 1.04,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 68780032,
+          "peak_fds": 13
+        },
+        "runner_http_4": {
+          "pid": 38688,
+          "cpu_delta_seconds": 1.12,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 66928640,
+          "peak_fds": 12
+        },
+        "runner_http_5": {
+          "pid": 38689,
+          "cpu_delta_seconds": 1.1,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 67682304,
+          "peak_fds": 13
+        },
+        "runner_http_6": {
+          "pid": 38690,
+          "cpu_delta_seconds": 1.09,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 68521984,
+          "peak_fds": 12
+        },
+        "runner_http_7": {
+          "pid": 38691,
+          "cpu_delta_seconds": 0.92,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 66813952,
+          "peak_fds": 11
+        },
+        "runner_http_8": {
+          "pid": 38692,
+          "cpu_delta_seconds": 0.85,
+          "sampled_seconds": 75.668,
+          "peak_rss_bytes": 68431872,
+          "peak_fds": 11
+        }
+      },
+      "HTTP_transport_cpu_delta_sum_seconds": 8.25,
+      "sampled_peak_HTTP_transport_rss_sum_bytes": 543358976,
+      "sampled_peak_api_rss_sum_bytes": 916844544,
+      "window_seconds": 76.187,
+      "pages": {
+        "desktop": {
+          "samples": 73,
+          "peak_dom_elements": 309,
+          "peak_message_rows": 16,
+          "first_heap_bytes": 3710028,
+          "last_heap_bytes": 4209432,
+          "peak_heap_bytes": 5064540,
+          "peak_cdp_nodes": 523,
+          "sampled_open_sockets": [
+            1
+          ]
+        },
+        "mobile": {
+          "samples": 73,
+          "peak_dom_elements": 300,
+          "peak_message_rows": 15,
+          "first_heap_bytes": 3443144,
+          "last_heap_bytes": 4298904,
+          "peak_heap_bytes": 4810488,
+          "peak_cdp_nodes": 503,
+          "sampled_open_sockets": [
+            1
+          ]
+        }
+      },
+      "limits": [
+        "CPU covers the entire sampler window; RSS sums include shared pages.",
+        "Short growing-history smoke cannot prove absence of a long-term memory leak; heap may grow between GC cycles."
+      ]
+    },
+    "connection_budget": {
+      "result": "pass",
+      "limits": {
+        "max_connections": 200,
+        "superuser_reserved_connections": 3,
+        "reserved_connections": 0,
+        "role_connection_limit": -1,
+        "database_connection_limit": -1
+      },
+      "capacity_constraints": {
+        "ordinary_server_slots": 197
+      },
+      "effective_capacity": 197,
+      "components": [
+        {
+          "name": "api",
+          "processes": 8,
+          "pool_size": 20,
+          "max_overflow": 0,
+          "timeout_seconds": 30
+        },
+        {
+          "name": "outbox",
+          "processes": 1,
+          "pool_size": 1,
+          "max_overflow": 0,
+          "timeout_seconds": 30
+        },
+        {
+          "name": "load-runner",
+          "processes": 1,
+          "pool_size": 1,
+          "max_overflow": 0,
+          "timeout_seconds": 30
+        },
+        {
+          "name": "maintenance/migration/backup",
+          "processes": 2,
+          "pool_size": 1,
+          "max_overflow": 0
+        },
+        {
+          "name": "monitor",
+          "processes": 1,
+          "pool_size": 1,
+          "max_overflow": 0
+        },
+        {
+          "name": "admin/preflight",
+          "processes": 1,
+          "pool_size": 1,
+          "max_overflow": 0
+        }
+      ],
+      "configured_connection_ceiling": 166,
+      "headroom": 10,
+      "other_allocated_connections": 0,
+      "required_total": 176,
+      "unallocated_slots": 21,
+      "limits_of_estimate": [
+        "Ceilings include size +overflow for every process, not only observed checkouts.",
+        "All clients are conservatively charged to the same database/role; privileged reserved slots are not used.",
+        "Other services sharing PostgreSQL need an explicit allocation; live occupancy is not a substitute for a budget."
+      ]
+    },
+    "HTTP_transport_validation": {
+      "processes": 8,
+      "pids": [
+        38685,
+        38686,
+        38687,
+        38688,
+        38689,
+        38690,
+        38691,
+        38692
+      ],
+      "global_shards": 20,
+      "DB_engines": 0,
+      "raw_sidecar_sha256": {
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38685.json": "c467b10fb5333d1be80f758e1aed4332a1bdd736f6ea185fe4d7104a0d194428",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38686.json": "2069fdde65db7446afb35a0215609f686a71f7fdab262e9b00af0dd94afff041",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38687.json": "aa6d91f9b948c996b93956379ef4a9786b7524b6e2a0ab8142874ca9c90bf6d6",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38688.json": "e4aab9c0fc6d538fd5416a66ce74bf51b7db5bcf9289044dfe6418ec126824af",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38689.json": "e3bbf1afea0174511f38338055d4743ec97b5e8326b7d77ddbafd3ed6f325441",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38690.json": "c023ac5193e6b8aa85a0bb8c06cfbeda60cb803e8a4255937ad2aaf5afe98c2e",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38691.json": "6f5c4ad6ece8f57d684b614f2133332cf4cfa05666dc89a0cace70aa94509119",
+        "sql-6-pg1425-qualified-20261210-2rooms-profiled-http-38692.json": "904f566395cadb31fdb6e86a107ee3495ea02060dd28fa196a1c2150f9d0e44e"
+      },
+      "complete_weighted_queue_merge": true,
+      "all_children_exit0": true
+    },
+    "execution_evidence": {
+      "file": "sql-6-pg1425-qualified-20261210-2rooms-profiled-exit.json",
+      "sha256": "b3b6ac0378171261d68528684d79b8723e8fa8bdc1af65c0fe3a833ca21cbe1d",
+      "returncode": 0,
+      "pid": 38283,
+      "elapsed_seconds": 86.835
+    },
+    "workload_profile": "realistic-v1",
+    "human_activity_validation": {
+      "planned_actions": 63,
+      "action_counts": {
+        "chat": 34,
+        "host_note": 9,
+        "reaction": 4,
+        "vote_open": 2,
+        "vote": 10,
+        "vote_change": 2,
+        "vote_close": 2
+      },
+      "schedule_sha256": "d61aa5932dab7b0a78757bd8e5acb9f609e3727f6f96fc61f47d50738ce8949c",
+      "http_actions": {
+        "chat": 34,
+        "vote": 12,
+        "host_action": 13,
+        "reaction": 4
+      }
+    },
+    "diagnostic_error_counts": {
+      "sql": {},
+      "pool": {}
+    },
+    "pool_metrics": {
+      "acquire_core": {
+        "n": 3081,
+        "p50_ms": 0.008,
+        "p95_ms": 0.013,
+        "p99_ms": 0.231,
+        "max_ms": 80.626,
+        "sampled": 3081,
+        "unit": "ms",
+        "total": 516.825,
+        "maximum": 80.626
+      },
+      "blocked_queue_get": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null,
+        "sampled": 0,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "checkout_total": {
+        "n": 3081,
+        "p50_ms": 0.453,
+        "p95_ms": 2.105,
+        "p99_ms": 8.584,
+        "max_ms": 80.669,
+        "sampled": 3081,
+        "unit": "ms",
+        "total": 2858.692,
+        "maximum": 80.669
+      },
+      "hold": {
+        "n": 3081,
+        "p50_ms": 4.827,
+        "p95_ms": 17.275,
+        "p99_ms": 39.956,
+        "max_ms": 108.446,
+        "sampled": 3081,
+        "unit": "ms",
+        "total": 20632.723,
+        "maximum": 108.446
+      },
+      "hold_non_sql": {
+        "n": 3081,
+        "p50_ms": 1.558,
+        "p95_ms": 10.238,
+        "p99_ms": 23.961,
+        "max_ms": 95.123,
+        "sampled": 3081,
+        "unit": "ms",
+        "total": 9624.885,
+        "maximum": 95.123
+      },
+      "hold_sql": {
+        "n": 3081,
+        "p50_ms": 3.037,
+        "p95_ms": 8.486,
+        "p99_ms": 16.555,
+        "max_ms": 88.776,
+        "sampled": 3081,
+        "unit": "ms",
+        "total": 11007.84,
+        "maximum": 88.776
+      },
+      "physical_connect": {
+        "n": 30,
+        "p50_ms": 8.281,
+        "p95_ms": 30.657,
+        "p99_ms": 39.234,
+        "max_ms": 39.528,
+        "sampled": 30,
+        "unit": "ms",
+        "total": 340.804,
+        "maximum": 39.528
+      }
+    },
+    "diagnostic_conditional_queue_target_pass": true,
+    "total_sql": 6763,
+    "HTTP_request_cumulative_pool_queue_by_phase": {
+      "audit": {
+        "n": 82,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 82,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "browser_report": {
+        "n": 4,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 4,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "controls": {
+        "n": 92,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 92,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "drain": {
+        "n": 5,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 5,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "privacy": {
+        "n": 75,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 75,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "recovery": {
+        "n": 69,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 69,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "setup": {
+        "n": 42,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 42,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "steady": {
+        "n": 1155,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 1155,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      },
+      "unknown": {
+        "n": 237,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0,
+        "sampled": 237,
+        "unit": "ms",
+        "total": 0.0,
+        "maximum": 0.0
+      }
+    },
+    "HTTP_query_budget": {
+      "audit GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [announcement]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 14,
+          "unit": "count",
+          "total": 28.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 10.243,
+          "p95_ms": 13.564,
+          "p99_ms": 13.761,
+          "max_ms": 13.81,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 147.459,
+          "maximum": 13.81
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "audit GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [common]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 14,
+          "unit": "count",
+          "total": 42.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 10.13,
+          "p95_ms": 12.891,
+          "p99_ms": 13.404,
+          "max_ms": 13.533,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 143.22,
+          "maximum": 13.533
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "audit GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [moderator_dm]": {
+        "requests": 24,
+        "queries": {
+          "n": 24,
+          "p50": 3.5,
+          "p95": 4.0,
+          "p99": 4.77,
+          "max": 5,
+          "sampled": 24,
+          "unit": "count",
+          "total": 74.0,
+          "maximum": 5
+        },
+        "service": {
+          "n": 24,
+          "p50_ms": 11.834,
+          "p95_ms": 21.985,
+          "p99_ms": 23.894,
+          "max_ms": 24.317,
+          "sampled": 24,
+          "unit": "ms",
+          "total": 299.984,
+          "maximum": 24.317
+        },
+        "cumulative_queue": {
+          "n": 24,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 24,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "audit GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [team]": {
+        "requests": 16,
+        "queries": {
+          "n": 16,
+          "p50": 3.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "max": 4,
+          "sampled": 16,
+          "unit": "count",
+          "total": 52.0,
+          "maximum": 4
+        },
+        "service": {
+          "n": 16,
+          "p50_ms": 10.488,
+          "p95_ms": 17.043,
+          "p99_ms": 17.504,
+          "max_ms": 17.619,
+          "sampled": 16,
+          "unit": "ms",
+          "total": 189.033,
+          "maximum": 17.619
+        },
+        "cumulative_queue": {
+          "n": 16,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 16,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "audit GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [vote]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 14,
+          "unit": "count",
+          "total": 42.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 10.647,
+          "p95_ms": 11.675,
+          "p99_ms": 11.995,
+          "max_ms": 12.075,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 143.115,
+          "maximum": 12.075
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "browser_report GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 4.0,
+          "p95": 5.8,
+          "p99": 5.96,
+          "max": 6,
+          "sampled": 2,
+          "unit": "count",
+          "total": 8.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 16.408,
+          "p95_ms": 19.456,
+          "p99_ms": 19.727,
+          "max_ms": 19.795,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 32.817,
+          "maximum": 19.795
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "browser_report POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 3.5,
+          "p95": 3.95,
+          "p99": 3.99,
+          "max": 4,
+          "sampled": 2,
+          "unit": "count",
+          "total": 7.0,
+          "maximum": 4
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 14.224,
+          "p95_ms": 15.411,
+          "p99_ms": 15.516,
+          "max_ms": 15.543,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 28.449,
+          "maximum": 15.543
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls DELETE /api/v2/rooms/{room_id}/channels/{channel_id}/items/{source_kind}/{source_id}/reactions [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 28.0,
+          "p95": 28.0,
+          "p99": 28.0,
+          "max": 28,
+          "sampled": 1,
+          "unit": "count",
+          "total": 28.0,
+          "maximum": 28
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 57.522,
+          "p95_ms": 57.522,
+          "p99_ms": 57.522,
+          "max_ms": 57.522,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 57.522,
+          "maximum": 57.522
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 11,
+        "queries": {
+          "n": 11,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 11,
+          "unit": "count",
+          "total": 11.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 11,
+          "p50_ms": 16.096,
+          "p95_ms": 27.849,
+          "p99_ms": 27.921,
+          "max_ms": 27.939,
+          "sampled": 11,
+          "unit": "ms",
+          "total": 185.301,
+          "maximum": 27.939
+        },
+        "cumulative_queue": {
+          "n": 11,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 11,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 23,
+        "queries": {
+          "n": 23,
+          "p50": 2.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 23,
+          "unit": "count",
+          "total": 66.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 23,
+          "p50_ms": 15.11,
+          "p95_ms": 38.856,
+          "p99_ms": 40.151,
+          "max_ms": 40.335,
+          "sampled": 23,
+          "unit": "ms",
+          "total": 420.139,
+          "maximum": 40.335
+        },
+        "cumulative_queue": {
+          "n": 23,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 23,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [common]": {
+        "requests": 28,
+        "queries": {
+          "n": 28,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 28,
+          "unit": "count",
+          "total": 56.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 28,
+          "p50_ms": 16.445,
+          "p95_ms": 29.884,
+          "p99_ms": 30.991,
+          "max_ms": 31.29,
+          "sampled": 28,
+          "unit": "ms",
+          "total": 505.689,
+          "maximum": 31.29
+        },
+        "cumulative_queue": {
+          "n": 28,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 28,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [team]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 4,
+          "unit": "count",
+          "total": 8.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 11.053,
+          "p95_ms": 14.464,
+          "p99_ms": 14.924,
+          "max_ms": 15.039,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 47.88,
+          "maximum": 15.039
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls POST /api/rooms/{room_id}/votes [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 27.529,
+          "p95_ms": 30.186,
+          "p99_ms": 30.422,
+          "max_ms": 30.481,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 55.058,
+          "maximum": 30.481
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls POST /api/rooms/{room_id}/votes/{vote_id}/close [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 23.573,
+          "p95_ms": 29.929,
+          "p99_ms": 30.494,
+          "max_ms": 30.636,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 47.147,
+          "maximum": 30.636
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls POST /api/v2/rooms/{room_id}/channels/{channel_id}/messages [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 15.6,
+          "p99": 15.92,
+          "max": 16,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 16
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 26.421,
+          "p95_ms": 35.849,
+          "p99_ms": 36.687,
+          "max_ms": 36.896,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 52.842,
+          "maximum": 36.896
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 8,
+        "queries": {
+          "n": 8,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 8,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 8,
+          "p50_ms": 43.948,
+          "p95_ms": 49.544,
+          "p99_ms": 50.252,
+          "max_ms": 50.428,
+          "sampled": 8,
+          "unit": "ms",
+          "total": 350.816,
+          "maximum": 50.428
+        },
+        "cumulative_queue": {
+          "n": 8,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 8,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls POST /api/v2/rooms/{room_id}/votes/{vote_id}/ballots [none]": {
+        "requests": 10,
+        "queries": {
+          "n": 10,
+          "p50": 25.0,
+          "p95": 27.0,
+          "p99": 27.0,
+          "max": 27,
+          "sampled": 10,
+          "unit": "count",
+          "total": 222.0,
+          "maximum": 27
+        },
+        "service": {
+          "n": 10,
+          "p50_ms": 33.604,
+          "p95_ms": 43.382,
+          "p99_ms": 44.543,
+          "max_ms": 44.834,
+          "sampled": 10,
+          "unit": "ms",
+          "total": 300.901,
+          "maximum": 44.834
+        },
+        "cumulative_queue": {
+          "n": 10,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 10,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "controls PUT /api/v2/rooms/{room_id}/channels/{channel_id}/items/{source_kind}/{source_id}/reactions [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 31.0,
+          "p95": 31.0,
+          "p99": 31.0,
+          "max": 31,
+          "sampled": 1,
+          "unit": "count",
+          "total": 31.0,
+          "maximum": 31
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 48.064,
+          "p95_ms": 48.064,
+          "p99_ms": 48.064,
+          "max_ms": 48.064,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 48.064,
+          "maximum": 48.064
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "drain GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 4,
+          "unit": "count",
+          "total": 4.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 5.059,
+          "p95_ms": 7.099,
+          "p99_ms": 7.368,
+          "max_ms": 7.435,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 22.191,
+          "maximum": 7.435
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "drain POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 1,
+          "unit": "count",
+          "total": 3.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 11.029,
+          "p95_ms": 11.029,
+          "p99_ms": 11.029,
+          "max_ms": 11.029,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 11.029,
+          "maximum": 11.029
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 2,
+          "unit": "count",
+          "total": 2.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 5.398,
+          "p95_ms": 5.736,
+          "p99_ms": 5.766,
+          "max_ms": 5.774,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 10.796,
+          "maximum": 5.774
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 16,
+        "queries": {
+          "n": 16,
+          "p50": 2.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 16,
+          "unit": "count",
+          "total": 40.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 16,
+          "p50_ms": 9.629,
+          "p95_ms": 13.694,
+          "p99_ms": 14.47,
+          "max_ms": 14.664,
+          "sampled": 16,
+          "unit": "ms",
+          "total": 156.327,
+          "maximum": 14.664
+        },
+        "cumulative_queue": {
+          "n": 16,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 16,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [moderator_dm]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 3.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "max": 4,
+          "sampled": 4,
+          "unit": "count",
+          "total": 12.0,
+          "maximum": 4
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 22.392,
+          "p95_ms": 24.425,
+          "p99_ms": 24.695,
+          "max_ms": 24.762,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 91.287,
+          "maximum": 24.762
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [vote]": {
+        "requests": 21,
+        "queries": {
+          "n": 21,
+          "p50": 3.0,
+          "p95": 4.0,
+          "p99": 4.0,
+          "max": 4,
+          "sampled": 21,
+          "unit": "count",
+          "total": 70.0,
+          "maximum": 4
+        },
+        "service": {
+          "n": 21,
+          "p50_ms": 13.307,
+          "p95_ms": 18.912,
+          "p99_ms": 19.954,
+          "max_ms": 20.214,
+          "sampled": 21,
+          "unit": "ms",
+          "total": 282.305,
+          "maximum": 20.214
+        },
+        "cumulative_queue": {
+          "n": 21,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 21,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [moderator_dm]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 3.0,
+          "p95": 3.9,
+          "p99": 3.98,
+          "max": 4,
+          "sampled": 2,
+          "unit": "count",
+          "total": 6.0,
+          "maximum": 4
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 20.263,
+          "p95_ms": 20.777,
+          "p99_ms": 20.823,
+          "max_ms": 20.835,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 40.527,
+          "maximum": 20.835
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [vote]": {
+        "requests": 7,
+        "queries": {
+          "n": 7,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 7,
+          "unit": "count",
+          "total": 21.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 7,
+          "p50_ms": 15.088,
+          "p95_ms": 16.2,
+          "p99_ms": 16.252,
+          "max_ms": 16.265,
+          "sampled": 7,
+          "unit": "ms",
+          "total": 104.271,
+          "maximum": 16.265
+        },
+        "cumulative_queue": {
+          "n": 7,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 7,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/sync [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 6.5,
+          "p95": 6.95,
+          "p99": 6.99,
+          "max": 7,
+          "sampled": 2,
+          "unit": "count",
+          "total": 13.0,
+          "maximum": 7
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 6.52,
+          "p95_ms": 6.831,
+          "p99_ms": 6.859,
+          "max_ms": 6.866,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 13.04,
+          "maximum": 6.866
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy GET /api/v2/rooms/{room_id}/votes/{vote_id} [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 11.0,
+          "p95": 11.0,
+          "p99": 11.0,
+          "max": 11,
+          "sampled": 1,
+          "unit": "count",
+          "total": 11.0,
+          "maximum": 11
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 9.654,
+          "p95_ms": 9.654,
+          "p99_ms": 9.654,
+          "max_ms": 9.654,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 9.654,
+          "maximum": 9.654
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/rooms/{room_id}/game/players/{player_id}/actions [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 10.0,
+          "p95": 10.0,
+          "p99": 10.0,
+          "max": 10,
+          "sampled": 1,
+          "unit": "count",
+          "total": 10.0,
+          "maximum": 10
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 11.541,
+          "p95_ms": 11.541,
+          "p99_ms": 11.541,
+          "max_ms": 11.541,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 11.541,
+          "maximum": 11.541
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/rooms/{room_id}/votes [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 16.792,
+          "p95_ms": 20.167,
+          "p99_ms": 20.467,
+          "max_ms": 20.542,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 33.584,
+          "maximum": 20.542
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/rooms/{room_id}/votes/{vote_id}/close [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 1,
+          "unit": "count",
+          "total": 12.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 13.121,
+          "p95_ms": 13.121,
+          "p99_ms": 13.121,
+          "max_ms": 13.121,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 13.121,
+          "maximum": 13.121
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/v2/rooms/{room_id}/channels/{channel_id}/messages [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 16.0,
+          "p95": 16.0,
+          "p99": 16.0,
+          "max": 16,
+          "sampled": 1,
+          "unit": "count",
+          "total": 16.0,
+          "maximum": 16
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 26.289,
+          "p95_ms": 26.289,
+          "p99_ms": 26.289,
+          "max_ms": 26.289,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 26.289,
+          "maximum": 26.289
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 14,
+          "unit": "count",
+          "total": 42.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 17.902,
+          "p95_ms": 20.391,
+          "p99_ms": 20.751,
+          "max_ms": 20.841,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 232.792,
+          "maximum": 20.841
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "privacy POST /api/v2/rooms/{room_id}/votes/{vote_id}/ballots [none]": {
+        "requests": 1,
+        "queries": {
+          "n": 1,
+          "p50": 19.0,
+          "p95": 19.0,
+          "p99": 19.0,
+          "max": 19,
+          "sampled": 1,
+          "unit": "count",
+          "total": 19.0,
+          "maximum": 19
+        },
+        "service": {
+          "n": 1,
+          "p50_ms": 23.363,
+          "p95_ms": 23.363,
+          "p99_ms": 23.363,
+          "max_ms": 23.363,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 23.363,
+          "maximum": 23.363
+        },
+        "cumulative_queue": {
+          "n": 1,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 1,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "recovery GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 14,
+          "unit": "count",
+          "total": 14.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 5.01,
+          "p95_ms": 7.031,
+          "p99_ms": 7.101,
+          "max_ms": 7.118,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 75.763,
+          "maximum": 7.118
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "recovery GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [common]": {
+        "requests": 33,
+        "queries": {
+          "n": 33,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 33,
+          "unit": "count",
+          "total": 66.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 33,
+          "p50_ms": 8.175,
+          "p95_ms": 11.522,
+          "p99_ms": 12.249,
+          "max_ms": 12.282,
+          "sampled": 33,
+          "unit": "ms",
+          "total": 278.289,
+          "maximum": 12.282
+        },
+        "cumulative_queue": {
+          "n": 33,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 33,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "recovery GET /api/v2/rooms/{room_id}/sync [none]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7,
+          "sampled": 4,
+          "unit": "count",
+          "total": 28.0,
+          "maximum": 7
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 15.346,
+          "p95_ms": 17.66,
+          "p99_ms": 17.955,
+          "max_ms": 18.029,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 63.729,
+          "maximum": 18.029
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "recovery POST /api/v2/rooms/{room_id}/channels/{channel_id}/messages [none]": {
+        "requests": 8,
+        "queries": {
+          "n": 8,
+          "p50": 15.0,
+          "p95": 15.0,
+          "p99": 15.0,
+          "max": 15,
+          "sampled": 8,
+          "unit": "count",
+          "total": 120.0,
+          "maximum": 15
+        },
+        "service": {
+          "n": 8,
+          "p50_ms": 18.717,
+          "p95_ms": 32.943,
+          "p99_ms": 35.542,
+          "max_ms": 36.191,
+          "sampled": 8,
+          "unit": "ms",
+          "total": 172.782,
+          "maximum": 36.191
+        },
+        "cumulative_queue": {
+          "n": 8,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 8,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "recovery POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 10,
+        "queries": {
+          "n": 10,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 10,
+          "unit": "count",
+          "total": 30.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 10,
+          "p50_ms": 14.533,
+          "p95_ms": 16.285,
+          "p99_ms": 16.653,
+          "max_ms": 16.745,
+          "sampled": 10,
+          "unit": "ms",
+          "total": 145.225,
+          "maximum": 16.745
+        },
+        "cumulative_queue": {
+          "n": 10,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 10,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "setup GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 2.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 14,
+          "unit": "count",
+          "total": 36.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 61.308,
+          "p95_ms": 94.287,
+          "p99_ms": 107.769,
+          "max_ms": 111.14,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 842.789,
+          "maximum": 111.14
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "setup GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [common]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 14,
+          "unit": "count",
+          "total": 28.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 22.417,
+          "p95_ms": 35.326,
+          "p99_ms": 45.141,
+          "max_ms": 47.594,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 307.966,
+          "maximum": 47.594
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "setup GET /api/v2/rooms/{room_id}/sync [none]": {
+        "requests": 14,
+        "queries": {
+          "n": 14,
+          "p50": 6.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 14,
+          "unit": "count",
+          "total": 80.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 14,
+          "p50_ms": 110.553,
+          "p95_ms": 116.527,
+          "p99_ms": 116.792,
+          "max_ms": 116.858,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 1342.0,
+          "maximum": 116.858
+        },
+        "cumulative_queue": {
+          "n": 14,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 14,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 209,
+        "queries": {
+          "n": 209,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 209,
+          "unit": "count",
+          "total": 209.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 209,
+          "p50_ms": 5.478,
+          "p95_ms": 8.636,
+          "p99_ms": 13.663,
+          "max_ms": 14.839,
+          "sampled": 209,
+          "unit": "ms",
+          "total": 1225.271,
+          "maximum": 14.839
+        },
+        "cumulative_queue": {
+          "n": 209,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 209,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 298,
+        "queries": {
+          "n": 298,
+          "p50": 2.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 298,
+          "unit": "count",
+          "total": 780.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 298,
+          "p50_ms": 10.318,
+          "p95_ms": 17.446,
+          "p99_ms": 27.065,
+          "max_ms": 42.581,
+          "sampled": 298,
+          "unit": "ms",
+          "total": 3403.056,
+          "maximum": 42.581
+        },
+        "cumulative_queue": {
+          "n": 298,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 298,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [common]": {
+        "requests": 380,
+        "queries": {
+          "n": 380,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 380,
+          "unit": "count",
+          "total": 760.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 380,
+          "p50_ms": 7.262,
+          "p95_ms": 11.809,
+          "p99_ms": 13.914,
+          "max_ms": 18.887,
+          "sampled": 380,
+          "unit": "ms",
+          "total": 2937.165,
+          "maximum": 18.887
+        },
+        "cumulative_queue": {
+          "n": 380,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 380,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [team]": {
+        "requests": 80,
+        "queries": {
+          "n": 80,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 80,
+          "unit": "count",
+          "total": 160.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 80,
+          "p50_ms": 6.822,
+          "p95_ms": 17.375,
+          "p99_ms": 20.675,
+          "max_ms": 27.719,
+          "sampled": 80,
+          "unit": "ms",
+          "total": 666.986,
+          "maximum": 27.719
+        },
+        "cumulative_queue": {
+          "n": 80,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 80,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/rooms/{room_id}/game/players/{player_id}/actions [none]": {
+        "requests": 9,
+        "queries": {
+          "n": 9,
+          "p50": 10.0,
+          "p95": 10.0,
+          "p99": 10.0,
+          "max": 10,
+          "sampled": 9,
+          "unit": "count",
+          "total": 90.0,
+          "maximum": 10
+        },
+        "service": {
+          "n": 9,
+          "p50_ms": 16.217,
+          "p95_ms": 19.037,
+          "p99_ms": 19.418,
+          "max_ms": 19.514,
+          "sampled": 9,
+          "unit": "ms",
+          "total": 145.826,
+          "maximum": 19.514
+        },
+        "cumulative_queue": {
+          "n": 9,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 9,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/rooms/{room_id}/votes [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 17.131,
+          "p95_ms": 18.1,
+          "p99_ms": 18.186,
+          "max_ms": 18.208,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 34.262,
+          "maximum": 18.208
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/rooms/{room_id}/votes/{vote_id}/close [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 12.0,
+          "p95": 12.0,
+          "p99": 12.0,
+          "max": 12,
+          "sampled": 2,
+          "unit": "count",
+          "total": 24.0,
+          "maximum": 12
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 16.083,
+          "p95_ms": 16.348,
+          "p99_ms": 16.372,
+          "max_ms": 16.377,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 32.165,
+          "maximum": 16.377
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/v2/rooms/{room_id}/channels/{channel_id}/messages [none]": {
+        "requests": 34,
+        "queries": {
+          "n": 34,
+          "p50": 16.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18,
+          "sampled": 34,
+          "unit": "count",
+          "total": 568.0,
+          "maximum": 18
+        },
+        "service": {
+          "n": 34,
+          "p50_ms": 21.075,
+          "p95_ms": 38.419,
+          "p99_ms": 41.561,
+          "max_ms": 43.026,
+          "sampled": 34,
+          "unit": "ms",
+          "total": 803.296,
+          "maximum": 43.026
+        },
+        "cumulative_queue": {
+          "n": 34,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 34,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 125,
+        "queries": {
+          "n": 125,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 125,
+          "unit": "count",
+          "total": 375.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 125,
+          "p50_ms": 14.084,
+          "p95_ms": 18.691,
+          "p99_ms": 20.487,
+          "max_ms": 29.145,
+          "sampled": 125,
+          "unit": "ms",
+          "total": 1792.209,
+          "maximum": 29.145
+        },
+        "cumulative_queue": {
+          "n": 125,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 125,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady POST /api/v2/rooms/{room_id}/votes/{vote_id}/ballots [none]": {
+        "requests": 12,
+        "queries": {
+          "n": 12,
+          "p50": 27.0,
+          "p95": 27.0,
+          "p99": 27.0,
+          "max": 27,
+          "sampled": 12,
+          "unit": "count",
+          "total": 320.0,
+          "maximum": 27
+        },
+        "service": {
+          "n": 12,
+          "p50_ms": 28.396,
+          "p95_ms": 41.036,
+          "p99_ms": 46.641,
+          "max_ms": 48.042,
+          "sampled": 12,
+          "unit": "ms",
+          "total": 358.932,
+          "maximum": 48.042
+        },
+        "cumulative_queue": {
+          "n": 12,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 12,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "steady PUT /api/v2/rooms/{room_id}/channels/{channel_id}/items/{source_kind}/{source_id}/reactions [none]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 31.0,
+          "p95": 31.0,
+          "p99": 31.0,
+          "max": 31,
+          "sampled": 4,
+          "unit": "count",
+          "total": 124.0,
+          "maximum": 31
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 37.836,
+          "p95_ms": 43.689,
+          "p99_ms": 44.393,
+          "max_ms": 44.569,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 157.194,
+          "maximum": 44.569
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/auth/me [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 2,
+          "unit": "count",
+          "total": 2.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 4.427,
+          "p95_ms": 4.718,
+          "p99_ms": 4.744,
+          "max_ms": 4.751,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 8.855,
+          "maximum": 4.751
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/health/live [none]": {
+        "requests": 12,
+        "queries": {
+          "n": 12,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0,
+          "sampled": 12,
+          "unit": "count",
+          "total": 0.0,
+          "maximum": 0.0
+        },
+        "service": {
+          "n": 12,
+          "p50_ms": 83.494,
+          "p95_ms": 114.578,
+          "p99_ms": 116.327,
+          "max_ms": 116.764,
+          "sampled": 12,
+          "unit": "ms",
+          "total": 748.961,
+          "maximum": 116.764
+        },
+        "cumulative_queue": {
+          "n": 12,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 12,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/rooms/mine [none]": {
+        "requests": 2,
+        "queries": {
+          "n": 2,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 2,
+          "unit": "count",
+          "total": 4.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 2,
+          "p50_ms": 7.393,
+          "p95_ms": 7.466,
+          "p99_ms": 7.472,
+          "max_ms": 7.474,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 14.786,
+          "maximum": 7.474
+        },
+        "cumulative_queue": {
+          "n": 2,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 2,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/rooms/{room_id} [none]": {
+        "requests": 22,
+        "queries": {
+          "n": 22,
+          "p50": 6.0,
+          "p95": 6.0,
+          "p99": 6.0,
+          "max": 6,
+          "sampled": 22,
+          "unit": "count",
+          "total": 132.0,
+          "maximum": 6
+        },
+        "service": {
+          "n": 22,
+          "p50_ms": 8.081,
+          "p95_ms": 13.055,
+          "p99_ms": 14.093,
+          "max_ms": 14.359,
+          "sampled": 22,
+          "unit": "ms",
+          "total": 195.649,
+          "maximum": 14.359
+        },
+        "cumulative_queue": {
+          "n": 22,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 22,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/v2/rooms/{room_id}/channels/read-state [none]": {
+        "requests": 34,
+        "queries": {
+          "n": 34,
+          "p50": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1,
+          "sampled": 34,
+          "unit": "count",
+          "total": 34.0,
+          "maximum": 1
+        },
+        "service": {
+          "n": 34,
+          "p50_ms": 4.541,
+          "p95_ms": 6.719,
+          "p99_ms": 7.783,
+          "max_ms": 7.926,
+          "sampled": 34,
+          "unit": "ms",
+          "total": 166.021,
+          "maximum": 7.926
+        },
+        "cumulative_queue": {
+          "n": 34,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 34,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/v2/rooms/{room_id}/channels/snapshot [none]": {
+        "requests": 50,
+        "queries": {
+          "n": 50,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 50,
+          "unit": "count",
+          "total": 100.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 50,
+          "p50_ms": 8.342,
+          "p95_ms": 13.403,
+          "p99_ms": 20.439,
+          "max_ms": 21.15,
+          "sampled": 50,
+          "unit": "ms",
+          "total": 460.882,
+          "maximum": 21.15
+        },
+        "cumulative_queue": {
+          "n": 50,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 50,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/v2/rooms/{room_id}/channels/{channel_id}/changes [none]": {
+        "requests": 86,
+        "queries": {
+          "n": 86,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 86,
+          "unit": "count",
+          "total": 172.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 86,
+          "p50_ms": 6.482,
+          "p95_ms": 9.449,
+          "p99_ms": 10.455,
+          "max_ms": 11.019,
+          "sampled": 86,
+          "unit": "ms",
+          "total": 587.225,
+          "maximum": 11.019
+        },
+        "cumulative_queue": {
+          "n": 86,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 86,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown GET /api/v2/rooms/{room_id}/channels/{channel_id}/timeline [none]": {
+        "requests": 4,
+        "queries": {
+          "n": 4,
+          "p50": 2.0,
+          "p95": 2.0,
+          "p99": 2.0,
+          "max": 2,
+          "sampled": 4,
+          "unit": "count",
+          "total": 8.0,
+          "maximum": 2
+        },
+        "service": {
+          "n": 4,
+          "p50_ms": 6.56,
+          "p95_ms": 6.934,
+          "p99_ms": 6.952,
+          "max_ms": 6.956,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 25.456,
+          "maximum": 6.956
+        },
+        "cumulative_queue": {
+          "n": 4,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 4,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "unknown POST /api/v2/rooms/{room_id}/channels/{channel_id}/read [none]": {
+        "requests": 25,
+        "queries": {
+          "n": 25,
+          "p50": 3.0,
+          "p95": 3.0,
+          "p99": 3.0,
+          "max": 3,
+          "sampled": 25,
+          "unit": "count",
+          "total": 75.0,
+          "maximum": 3
+        },
+        "service": {
+          "n": 25,
+          "p50_ms": 11.503,
+          "p95_ms": 15.415,
+          "p99_ms": 18.359,
+          "max_ms": 19.257,
+          "sampled": 25,
+          "unit": "ms",
+          "total": 306.554,
+          "maximum": 19.257
+        },
+        "cumulative_queue": {
+          "n": 25,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0,
+          "max_ms": 0.0,
+          "sampled": 25,
+          "unit": "ms",
+          "total": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "per_worker_pool": {
+      "api": {
+        "pid": 38571,
+        "metrics": {
+          "acquire_core": {
+            "n": 217,
+            "p50_ms": 0.009,
+            "p95_ms": 0.015,
+            "p99_ms": 0.028,
+            "max_ms": 11.28,
+            "sampled": 217,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 23.215,
+            "maximum": 11.28
+          },
+          "checkout_total": {
+            "n": 217,
+            "p50_ms": 0.435,
+            "p95_ms": 0.735,
+            "p99_ms": 8.533,
+            "max_ms": 17.01,
+            "sampled": 217,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 137.089,
+            "maximum": 17.01
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 4.031,
+            "p95_ms": 4.831,
+            "p99_ms": 4.902,
+            "max_ms": 4.92,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 8.062,
+            "maximum": 4.92
+          },
+          "hold": {
+            "n": 217,
+            "p50_ms": 7.496,
+            "p95_ms": 21.458,
+            "p99_ms": 79.117,
+            "max_ms": 97.42,
+            "sampled": 217,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2282.885,
+            "maximum": 97.42
+          },
+          "hold_sql": {
+            "n": 217,
+            "p50_ms": 4.34,
+            "p95_ms": 9.38,
+            "p99_ms": 37.374,
+            "max_ms": 82.364,
+            "sampled": 217,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1197.971,
+            "maximum": 82.364
+          },
+          "hold_non_sql": {
+            "n": 217,
+            "p50_ms": 2.732,
+            "p95_ms": 15.136,
+            "p99_ms": 30.882,
+            "max_ms": 77.112,
+            "sampled": 217,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1084.914,
+            "maximum": 77.112
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_2": {
+        "pid": 38572,
+        "metrics": {
+          "acquire_core": {
+            "n": 227,
+            "p50_ms": 0.009,
+            "p95_ms": 0.014,
+            "p99_ms": 0.027,
+            "max_ms": 8.508,
+            "sampled": 227,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 15.191,
+            "maximum": 8.508
+          },
+          "checkout_total": {
+            "n": 227,
+            "p50_ms": 0.417,
+            "p95_ms": 0.812,
+            "p99_ms": 2.077,
+            "max_ms": 8.571,
+            "sampled": 227,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 118.409,
+            "maximum": 8.571
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 3.988,
+            "p95_ms": 4.44,
+            "p99_ms": 4.48,
+            "max_ms": 4.49,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 7.976,
+            "maximum": 4.49
+          },
+          "hold": {
+            "n": 227,
+            "p50_ms": 7.273,
+            "p95_ms": 22.592,
+            "p99_ms": 38.334,
+            "max_ms": 94.626,
+            "sampled": 227,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2183.514,
+            "maximum": 94.626
+          },
+          "hold_sql": {
+            "n": 227,
+            "p50_ms": 4.284,
+            "p95_ms": 10.69,
+            "p99_ms": 16.494,
+            "max_ms": 23.494,
+            "sampled": 227,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1117.862,
+            "maximum": 23.494
+          },
+          "hold_non_sql": {
+            "n": 227,
+            "p50_ms": 2.599,
+            "p95_ms": 12.156,
+            "p99_ms": 30.395,
+            "max_ms": 88.033,
+            "sampled": 227,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1065.652,
+            "maximum": 88.033
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_3": {
+        "pid": 38573,
+        "metrics": {
+          "acquire_core": {
+            "n": 1501,
+            "p50_ms": 0.006,
+            "p95_ms": 0.011,
+            "p99_ms": 7.375,
+            "max_ms": 21.09,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 235.675,
+            "maximum": 21.09
+          },
+          "checkout_total": {
+            "n": 1501,
+            "p50_ms": 0.531,
+            "p95_ms": 2.913,
+            "p99_ms": 10.026,
+            "max_ms": 54.653,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1849.521,
+            "maximum": 54.653
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 16,
+            "p50_ms": 15.126,
+            "p95_ms": 20.053,
+            "p99_ms": 20.855,
+            "max_ms": 21.056,
+            "sampled": 16,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 219.08,
+            "maximum": 21.056
+          },
+          "hold": {
+            "n": 1501,
+            "p50_ms": 1.846,
+            "p95_ms": 10.899,
+            "p99_ms": 24.295,
+            "max_ms": 100.325,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 4973.463,
+            "maximum": 100.325
+          },
+          "hold_sql": {
+            "n": 1501,
+            "p50_ms": 1.15,
+            "p95_ms": 6.261,
+            "p99_ms": 14.991,
+            "max_ms": 28.734,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 3022.778,
+            "maximum": 28.734
+          },
+          "hold_non_sql": {
+            "n": 1501,
+            "p50_ms": 0.6,
+            "p95_ms": 3.916,
+            "p99_ms": 9.73,
+            "max_ms": 95.123,
+            "sampled": 1501,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1950.686,
+            "maximum": 95.123
+          }
+        },
+        "peak_checked_out": 16,
+        "peak_waiting": 0
+      },
+      "api_4": {
+        "pid": 38574,
+        "metrics": {
+          "acquire_core": {
+            "n": 218,
+            "p50_ms": 0.01,
+            "p95_ms": 0.015,
+            "p99_ms": 0.071,
+            "max_ms": 39.586,
+            "sampled": 218,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 51.089,
+            "maximum": 39.586
+          },
+          "checkout_total": {
+            "n": 218,
+            "p50_ms": 0.429,
+            "p95_ms": 0.697,
+            "p99_ms": 1.43,
+            "max_ms": 39.619,
+            "sampled": 218,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 146.98,
+            "maximum": 39.619
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 21.309,
+            "p95_ms": 37.706,
+            "p99_ms": 39.164,
+            "max_ms": 39.528,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 42.618,
+            "maximum": 39.528
+          },
+          "hold": {
+            "n": 218,
+            "p50_ms": 7.392,
+            "p95_ms": 20.885,
+            "p99_ms": 54.215,
+            "max_ms": 98.107,
+            "sampled": 218,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2153.959,
+            "maximum": 98.107
+          },
+          "hold_sql": {
+            "n": 218,
+            "p50_ms": 4.127,
+            "p95_ms": 9.027,
+            "p99_ms": 13.757,
+            "max_ms": 18.7,
+            "sampled": 218,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1062.285,
+            "maximum": 18.7
+          },
+          "hold_non_sql": {
+            "n": 218,
+            "p50_ms": 2.834,
+            "p95_ms": 14.118,
+            "p99_ms": 40.669,
+            "max_ms": 92.645,
+            "sampled": 218,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1091.674,
+            "maximum": 92.645
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_5": {
+        "pid": 38575,
+        "metrics": {
+          "acquire_core": {
+            "n": 234,
+            "p50_ms": 0.009,
+            "p95_ms": 0.014,
+            "p99_ms": 0.057,
+            "max_ms": 38.575,
+            "sampled": 234,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 50.367,
+            "maximum": 38.575
+          },
+          "checkout_total": {
+            "n": 234,
+            "p50_ms": 0.413,
+            "p95_ms": 0.66,
+            "p99_ms": 1.296,
+            "max_ms": 38.609,
+            "sampled": 234,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 151.729,
+            "maximum": 38.609
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 21.257,
+            "p95_ms": 36.788,
+            "p99_ms": 38.168,
+            "max_ms": 38.513,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 42.514,
+            "maximum": 38.513
+          },
+          "hold": {
+            "n": 234,
+            "p50_ms": 6.753,
+            "p95_ms": 21.492,
+            "p99_ms": 41.553,
+            "max_ms": 93.111,
+            "sampled": 234,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2206.82,
+            "maximum": 93.111
+          },
+          "hold_sql": {
+            "n": 234,
+            "p50_ms": 3.837,
+            "p95_ms": 9.116,
+            "p99_ms": 16.069,
+            "max_ms": 18.684,
+            "sampled": 234,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1060.047,
+            "maximum": 18.684
+          },
+          "hold_non_sql": {
+            "n": 234,
+            "p50_ms": 2.707,
+            "p95_ms": 15.338,
+            "p99_ms": 28.486,
+            "max_ms": 87.578,
+            "sampled": 234,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1146.773,
+            "maximum": 87.578
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_6": {
+        "pid": 38576,
+        "metrics": {
+          "acquire_core": {
+            "n": 228,
+            "p50_ms": 0.009,
+            "p95_ms": 0.014,
+            "p99_ms": 0.043,
+            "max_ms": 80.626,
+            "sampled": 228,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 93.105,
+            "maximum": 80.626
+          },
+          "checkout_total": {
+            "n": 228,
+            "p50_ms": 0.416,
+            "p95_ms": 0.733,
+            "p99_ms": 5.495,
+            "max_ms": 80.669,
+            "sampled": 228,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 198.679,
+            "maximum": 80.669
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 3.931,
+            "p95_ms": 3.995,
+            "p99_ms": 4.001,
+            "max_ms": 4.003,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 7.862,
+            "maximum": 4.003
+          },
+          "hold": {
+            "n": 228,
+            "p50_ms": 7.354,
+            "p95_ms": 20.135,
+            "p99_ms": 73.854,
+            "max_ms": 108.446,
+            "sampled": 228,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2277.532,
+            "maximum": 108.446
+          },
+          "hold_sql": {
+            "n": 228,
+            "p50_ms": 4.336,
+            "p95_ms": 9.011,
+            "p99_ms": 18.603,
+            "max_ms": 85.804,
+            "sampled": 228,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1222.081,
+            "maximum": 85.804
+          },
+          "hold_non_sql": {
+            "n": 228,
+            "p50_ms": 2.69,
+            "p95_ms": 12.633,
+            "p99_ms": 29.728,
+            "max_ms": 64.743,
+            "sampled": 228,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1055.451,
+            "maximum": 64.743
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_7": {
+        "pid": 38577,
+        "metrics": {
+          "acquire_core": {
+            "n": 226,
+            "p50_ms": 0.009,
+            "p95_ms": 0.013,
+            "p99_ms": 0.069,
+            "max_ms": 12.255,
+            "sampled": 226,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 24.348,
+            "maximum": 12.255
+          },
+          "checkout_total": {
+            "n": 226,
+            "p50_ms": 0.408,
+            "p95_ms": 0.67,
+            "p99_ms": 5.995,
+            "max_ms": 12.302,
+            "sampled": 226,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 129.401,
+            "maximum": 12.302
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 2.972,
+            "p95_ms": 3.342,
+            "p99_ms": 3.375,
+            "max_ms": 3.383,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 5.944,
+            "maximum": 3.383
+          },
+          "hold": {
+            "n": 226,
+            "p50_ms": 7.276,
+            "p95_ms": 21.231,
+            "p99_ms": 49.966,
+            "max_ms": 104.424,
+            "sampled": 226,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2208.577,
+            "maximum": 104.424
+          },
+          "hold_sql": {
+            "n": 226,
+            "p50_ms": 3.941,
+            "p95_ms": 9.127,
+            "p99_ms": 16.708,
+            "max_ms": 88.776,
+            "sampled": 226,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1122.486,
+            "maximum": 88.776
+          },
+          "hold_non_sql": {
+            "n": 226,
+            "p50_ms": 2.751,
+            "p95_ms": 11.39,
+            "p99_ms": 31.453,
+            "max_ms": 82.887,
+            "sampled": 226,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1086.091,
+            "maximum": 82.887
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      },
+      "api_8": {
+        "pid": 38578,
+        "metrics": {
+          "acquire_core": {
+            "n": 230,
+            "p50_ms": 0.009,
+            "p95_ms": 0.014,
+            "p99_ms": 0.038,
+            "max_ms": 11.541,
+            "sampled": 230,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 23.835,
+            "maximum": 11.541
+          },
+          "checkout_total": {
+            "n": 230,
+            "p50_ms": 0.429,
+            "p95_ms": 0.657,
+            "p99_ms": 2.153,
+            "max_ms": 11.583,
+            "sampled": 230,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 126.884,
+            "maximum": 11.583
+          },
+          "blocked_queue_get": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "max_ms": null,
+            "sampled": 0,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 0.0,
+            "maximum": 0.0
+          },
+          "physical_connect": {
+            "n": 2,
+            "p50_ms": 3.374,
+            "p95_ms": 3.912,
+            "p99_ms": 3.96,
+            "max_ms": 3.972,
+            "sampled": 2,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 6.748,
+            "maximum": 3.972
+          },
+          "hold": {
+            "n": 230,
+            "p50_ms": 7.396,
+            "p95_ms": 24.342,
+            "p99_ms": 50.229,
+            "max_ms": 103.889,
+            "sampled": 230,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 2345.973,
+            "maximum": 103.889
+          },
+          "hold_sql": {
+            "n": 230,
+            "p50_ms": 4.268,
+            "p95_ms": 10.713,
+            "p99_ms": 18.168,
+            "max_ms": 87.109,
+            "sampled": 230,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1202.33,
+            "maximum": 87.109
+          },
+          "hold_non_sql": {
+            "n": 230,
+            "p50_ms": 2.728,
+            "p95_ms": 15.434,
+            "p99_ms": 29.756,
+            "max_ms": 81.577,
+            "sampled": 230,
+            "unit": "ms",
+            "retention_limit": 1000000,
+            "truncated": false,
+            "total": 1143.644,
+            "maximum": 81.577
+          }
+        },
+        "peak_checked_out": 2,
+        "peak_waiting": 0
+      }
+    }
+  },
+  "generator": {
+    "required": true,
+    "reference": "sql-6-pg1425-qualified-20261210-2rooms-profiled.json",
+    "ready": true,
+    "checks": {
+      "complete_protocol": true,
+      "parent_CPU_lt_0_80": true,
+      "all_HTTP_children_present": true,
+      "each_HTTP_child_CPU_lt_0_80": true,
+      "parent_loop_p95_le_50ms": true,
+      "each_child_loop_p95_le_50ms": true,
+      "client_blocked_p95_le_50ms": true,
+      "launch_lag_p99_le_half_interval": true,
+      "all_HTTP_child_CPU_coverage_ge90pct": true,
+      "projection_same_room_size_and_per_room_rate": true,
+      "human_schedule_exact": true,
+      "human_action_launch_p95_le_500ms": true,
+      "projected_parent_CPU_lt_0_80": true,
+      "projected_each_HTTP_child_CPU_lt_0_80": true
+    },
+    "projection": {
+      "actor_room_multiplier": 1.0,
+      "parent_mean_cores": 0.026009484121281796,
+      "HTTP_children_mean_cores": {
+        "runner_http_1": 0.007903434401494469,
+        "runner_http_2": 0.007472337979594771,
+        "runner_http_3": 0.006610145135795374,
+        "runner_http_4": 0.008478229630694067,
+        "runner_http_5": 0.00775973559419457,
+        "runner_http_6": 0.007472337979594771,
+        "runner_http_7": 0.0058916510992958766,
+        "runner_http_8": 0.005460554677396179
+      },
+      "API_mean_cores_sum": 0.1623796522488862
+    },
+    "next_workload": {
+      "rooms": 2,
+      "players_each": 6,
+      "rate": 0.48
+    },
+    "limits": [
+      "Conservative generator fidelity guard, never application SLO/SQLpool/error approval.",
+      "CPU projection assumes same room size/per-room rate; actual higher-level cadence/queue/loop/CPU and retained samples must still be reviewed.",
+      "API CPU projection is diagnostic only, not a throughput guarantee. ChildCPU is separate from the parent; coverage and sampled peak limits remain."
+    ]
+  }
+}

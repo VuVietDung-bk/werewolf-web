@@ -1,0 +1,1 @@
+{"step": "SQL.7.2", "behavior_result": "pass", "normal_run_latency_gate_pass": true, "diagnostic_queue_gate_pass": true, "ready_for_next_level": true}

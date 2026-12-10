@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 23731,
+  "returncode": 0,
+  "report": "sql-7-pg1425-validation-20261210.json",
+  "elapsed_seconds": 74.85,
+  "argv_sha256": "0904c0573b0175d6fc10eea10bb47222712127941cbb3141183fb481d5bb53ed"
+}

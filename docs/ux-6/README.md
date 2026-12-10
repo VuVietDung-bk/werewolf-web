@@ -58,4 +58,4 @@ npm test --prefix frontend
 npm run build --prefix frontend
 ```
 
-[G.1 đã đạt trong lượt G đầu tiên](../checkpoint-g/README.md); tiếp tục các phần G.2–G.6 còn lại trước pilot. [UX6.5–UX6.6 đã hoàn tất](lifecycle.md). [Bằng chứng UX6.3](queue-verification-results.json) ghi đợt kiểm tra hàng đợi và hồi quy mới. Kết quả 59 nhóm phía trên ghi nhận riêng đợt UX6.2; [đợt UX6.1/UX6.4](tools-verification-results.json) có bằng chứng hồi quy mới.
+[G.1, G.3 và G.4 đã đạt](../checkpoint-g/README.md); tiếp tục G.2, G.5–G.6 trước pilot. [UX6.5–UX6.6 đã hoàn tất](lifecycle.md). [Bằng chứng UX6.3](queue-verification-results.json) ghi đợt kiểm tra hàng đợi và hồi quy mới. Kết quả 59 nhóm phía trên ghi nhận riêng đợt UX6.2; [đợt UX6.1/UX6.4](tools-verification-results.json) có bằng chứng hồi quy mới.

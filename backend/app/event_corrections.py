@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, require_room_access, require_room_host
 from app.db.events import append_event
 from app.db.models import ContentRevision, GameEvent, Room, RoomMember, ScheduledAnnouncement, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.rooms import locked_host_room
 from app.scheduled_announcements import cancel_scheduled
 
@@ -167,7 +167,7 @@ class CorrectionOutput(BaseModel):
 
 @router.get("/scheduled", response_model=list[ScheduledAnnouncementOutput])
 async def pending_announcements(room_id: UUID, user: User = Depends(current_user),
-                                db: AsyncSession = Depends(get_db)) -> list[ScheduledAnnouncementOutput]:
+                                db: AsyncSession = request_db) -> list[ScheduledAnnouncementOutput]:
     await require_room_host(db, room_id, user.id)
     room = await db.get(Room, room_id)
     if room.status != "playing":
@@ -192,7 +192,7 @@ async def pending_announcements(room_id: UUID, user: User = Depends(current_user
 async def cancel_pending_announcement(room_id: UUID, scheduled_id: UUID,
                                       body: CancelScheduledInput,
                                       user: User = Depends(current_user),
-                                      db: AsyncSession = Depends(get_db)) -> AnnouncementOutput:
+                                      db: AsyncSession = request_db) -> AnnouncementOutput:
     room = await locked_host_room(db, room_id, user.id)
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id,
@@ -221,7 +221,7 @@ async def cancel_pending_announcement(room_id: UUID, scheduled_id: UUID,
 
 @router.patch("/scheduled/{scheduled_id}", response_model=AnnouncementOutput)
 async def edit_pending_announcement(room_id: UUID, scheduled_id: UUID, body: EditScheduledInput,
-                                    user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+                                    user: User = Depends(current_user), db: AsyncSession = request_db):
     room = await locked_host_room(db,room_id,user.id)
     request = {"scheduled_id":str(scheduled_id), "expected_version":body.expected_version, "text":body.text.strip()}
     prior = await db.scalar(select(GameEvent).where(GameEvent.room_id==room_id,GameEvent.client_request_id==body.client_request_id))
@@ -253,7 +253,7 @@ async def edit_pending_announcement(room_id: UUID, scheduled_id: UUID, body: Edi
 
 @router.get("/announcements", response_model=list[PublicAnnouncement])
 async def public_announcements(room_id: UUID, user: User = Depends(current_user),
-                               db: AsyncSession = Depends(get_db)) -> list[PublicAnnouncement]:
+                               db: AsyncSession = request_db) -> list[PublicAnnouncement]:
     host=await require_room_access(db, room_id, user.id)
     room=await db.get(Room,room_id)
     show_position=host or room.status=='finished'
@@ -281,7 +281,7 @@ async def public_announcements(room_id: UUID, user: User = Depends(current_user)
 
 @router.get("/announcements/linkable-events", response_model=list[LinkableAnnouncementEvent])
 async def linkable_announcement_events(room_id: UUID, user: User = Depends(current_user),
-                                       db: AsyncSession = Depends(get_db)) -> list[LinkableAnnouncementEvent]:
+                                       db: AsyncSession = request_db) -> list[LinkableAnnouncementEvent]:
     await require_room_host(db, room_id, user.id)
     events = (await db.scalars(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.actor_user_id == user.id,
@@ -304,7 +304,7 @@ async def linkable_announcement_events(room_id: UUID, user: User = Depends(curre
 @router.post("/announcements", response_model=AnnouncementOutput)
 async def publish_announcement(room_id: UUID, body: AnnouncementInput,
                                user: User = Depends(current_user),
-                               db: AsyncSession = Depends(get_db)) -> AnnouncementOutput:
+                               db: AsyncSession = request_db) -> AnnouncementOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"text": body.text, "kind": body.kind,
                "related_user_id": str(body.related_user_id) if body.related_user_id else None,
@@ -360,7 +360,7 @@ async def publish_announcement(room_id: UUID, body: AnnouncementInput,
 
 @router.get("/host", response_model=list[HostEvent])
 async def host_events(room_id: UUID, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> list[HostEvent]:
+                      db: AsyncSession = request_db) -> list[HostEvent]:
     await require_room_host(db, room_id, user.id)
     room = await db.get(Room, room_id)
     if room.status not in {"playing", "finished"}:
@@ -374,7 +374,7 @@ async def host_events(room_id: UUID, user: User = Depends(current_user),
 
 @router.get("/public-corrections", response_model=list[PublicCorrection])
 async def public_corrections(room_id: UUID, user: User = Depends(current_user),
-                             db: AsyncSession = Depends(get_db)) -> list[PublicCorrection]:
+                             db: AsyncSession = request_db) -> list[PublicCorrection]:
     host=await require_room_access(db, room_id, user.id)
     room=await db.get(Room,room_id)
     show_position=host or room.status=='finished'
@@ -401,7 +401,7 @@ async def public_corrections(room_id: UUID, user: User = Depends(current_user),
 @router.post("/corrections", response_model=CorrectionOutput)
 async def correct_event(room_id: UUID, body: CorrectionInput,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> CorrectionOutput:
+                        db: AsyncSession = request_db) -> CorrectionOutput:
     await require_room_host(db, room_id, user.id)
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
     if room.status not in {"playing", "finished"}:

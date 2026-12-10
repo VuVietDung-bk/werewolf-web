@@ -88,15 +88,14 @@ def test_outbox_retries_and_websocket_reconciles_without_worker(monkeypatch) -> 
                     retriable = (await db.scalars(select(Outbox).join(
                         GameEvent, GameEvent.id == Outbox.event_id).where(
                         GameEvent.room_id == UUID(room_id)).order_by(GameEvent.sequence))).all()
-                    assert [item.attempts for item in retriable] == [1, 0]
+                    assert [item.attempts for item in retriable] == [1, 1]
                     assert all(item.published_at is None for item in retriable)
 
                 publisher.fail = False
                 async with session_factory()() as db:
                     assert await publish_batch(db, publisher, UUID(room_id)) == (2, False)
-                assert [channel for channel, _ in publisher.messages] == [CHANNEL, CHANNEL]
+                assert [channel for channel, _ in publisher.messages] == [CHANNEL]
                 assert [json.loads(value) for _, value in publisher.messages] == [
-                    {"room_id": room_id, "sequence": first_sequence},
                     {"room_id": room_id, "sequence": expected_sequence},
                 ]
                 async with session_factory()() as db:
@@ -104,7 +103,7 @@ def test_outbox_retries_and_websocket_reconciles_without_worker(monkeypatch) -> 
                     published = (await db.scalars(select(Outbox).join(
                         GameEvent, GameEvent.id == Outbox.event_id).where(
                         GameEvent.room_id == UUID(room_id)).order_by(GameEvent.sequence))).all()
-                    assert [item.attempts for item in published] == [2, 1]
+                    assert [item.attempts for item in published] == [2, 2]
                     assert all(item.published_at is not None for item in published)
                 assert await feed.poll_once() == 0  # Redis hint cannot duplicate a DB event.
 
@@ -149,8 +148,25 @@ def test_outbox_retries_and_websocket_reconciles_without_worker(monkeypatch) -> 
                 results = await asyncio.gather(drain(), drain())
                 assert sum(published for published, _ in results) == 3
                 assert all(not failed for _, failed in results)
-                assert len(slow.messages) == 3
-                assert len({json.loads(value)["sequence"] for _, value in slow.messages}) == 3
+                # SKIP LOCKED may split one room across the competing batches.
+                # Coalescing promises one hint per nonempty batch, not one
+                # globally; the hint sequence is never a replay checkpoint.
+                hints = [json.loads(value) for _, value in slow.messages]
+                assert len(hints) == sum(published > 0 for published, _ in results)
+                assert all(channel == CHANNEL for channel, _ in slow.messages)
+                assert all(hint["room_id"] == room_id for hint in hints)
+                assert len({hint["sequence"] for hint in hints}) == len(hints)
+                assert max(hint["sequence"] for hint in hints) == newer.json()["version"] + 2
+                assert all(newer.json()["version"] <= hint["sequence"] <= newer.json()["version"] + 2 for hint in hints)
+                async with session_factory()() as db:
+                    covered = (await db.execute(select(Outbox.attempts, Outbox.published_at).join(
+                        GameEvent, GameEvent.id == Outbox.event_id).where(GameEvent.room_id == UUID(room_id),
+                            GameEvent.sequence >= newer.json()["version"]))).all()
+                    assert len(covered) == 3 and all(attempts == 1 and stamp is not None for attempts, stamp in covered)
+                assert await feed.poll_once() == 2
+                assert [frame["sequence"] for frame in socket.messages[-2:]] == [
+                    newer.json()["version"] + 1, newer.json()["version"] + 2]
+                assert await feed.poll_once() == 0
             finally:
                 if room_id:
                     async with session_factory()() as db:

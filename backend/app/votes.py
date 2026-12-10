@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import current_user, now_utc, require_room_access
 from app.db.events import append_event
 from app.db.models import ContentRevision, GameEvent, PlayerState, Room, RoomMember, User, VoteBallot, VoteRound
-from app.db.session import get_db
+from app.db.session import request_db
 from app.rooms import locked_host_room
 
 router = APIRouter(prefix="/api/rooms/{room_id}/votes", tags=["votes"])
@@ -232,7 +232,7 @@ async def current_round_output(db: AsyncSession, room: Room, vote: VoteRound,
 
 @router.get("/latest", response_model=VoteRoundOutput | None)
 async def latest_vote(room_id: UUID, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> VoteRoundOutput | None:
+                      db: AsyncSession = request_db) -> VoteRoundOutput | None:
     await require_room_access(db, room_id, user.id)
     await close_expired_vote(db, room_id)
     room = await db.get(Room, room_id)
@@ -247,7 +247,7 @@ async def latest_vote(room_id: UUID, user: User = Depends(current_user),
 
 @router.get("/rounds", response_model=list[VoteHostRoundOutput])
 async def host_vote_rounds(room_id: UUID, user: User = Depends(current_user),
-                           db: AsyncSession = Depends(get_db)) -> list[VoteHostRoundOutput]:
+                           db: AsyncSession = request_db) -> list[VoteHostRoundOutput]:
     if not await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Chỉ quản trò được xem các vòng vote")
     await close_expired_vote(db, room_id)
@@ -272,7 +272,7 @@ async def host_vote_rounds(room_id: UUID, user: User = Depends(current_user),
 @router.get("/{vote_id}/review", response_model=VoteReviewOutput)
 async def review_vote(room_id: UUID, vote_id: UUID,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> VoteReviewOutput:
+                      db: AsyncSession = request_db) -> VoteReviewOutput:
     if not await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Chỉ quản trò được xem phiếu")
     await close_expired_vote(db, room_id)
@@ -284,7 +284,7 @@ async def review_vote(room_id: UUID, vote_id: UUID,
 
 @router.get("/publications", response_model=list[PublicVoteNotice])
 async def public_vote_notices(room_id: UUID, user: User = Depends(current_user),
-                              db: AsyncSession = Depends(get_db)) -> list[PublicVoteNotice]:
+                              db: AsyncSession = request_db) -> list[PublicVoteNotice]:
     await require_room_access(db, room_id, user.id)
     events = (await db.scalars(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.visibility == "room",
@@ -306,7 +306,7 @@ async def public_vote_notices(room_id: UUID, user: User = Depends(current_user),
 
 @router.post("", response_model=VoteMutationOutput)
 async def open_vote(room_id: UUID, body: VoteOpenInput, user: User = Depends(current_user),
-                    db: AsyncSession = Depends(get_db)) -> VoteMutationOutput:
+                    db: AsyncSession = request_db) -> VoteMutationOutput:
     room = await locked_host_room(db, room_id, user.id)
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
@@ -343,7 +343,7 @@ async def open_vote(room_id: UUID, body: VoteOpenInput, user: User = Depends(cur
 @router.post("/{vote_id}/close", response_model=VoteMutationOutput)
 async def close_vote(room_id: UUID, vote_id: UUID, body: VoteCommand,
                      user: User = Depends(current_user),
-                     db: AsyncSession = Depends(get_db)) -> VoteMutationOutput:
+                     db: AsyncSession = request_db) -> VoteMutationOutput:
     room = await locked_host_room(db, room_id, user.id)
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
@@ -370,7 +370,7 @@ async def close_vote(room_id: UUID, vote_id: UUID, body: VoteCommand,
 @router.post("/{vote_id}/ballots", response_model=VoteMutationOutput)
 async def submit_ballot(room_id: UUID, vote_id: UUID, body: BallotInput,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> VoteMutationOutput:
+                        db: AsyncSession = request_db) -> VoteMutationOutput:
     return await submit_ballot_command(room_id,vote_id,body,user,db)
 
 
@@ -461,7 +461,7 @@ async def submit_ballot_command(room_id,vote_id,body,user,db,*,expected_visibili
 @router.post("/{vote_id}/decision", response_model=VoteMutationOutput)
 async def decide_vote(room_id: UUID, vote_id: UUID, body: VoteDecisionInput,
                       user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> VoteMutationOutput:
+                      db: AsyncSession = request_db) -> VoteMutationOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"vote_round_id": str(vote_id), "decision_text": body.decision_text,
                "reason": body.reason,
@@ -504,7 +504,7 @@ async def decide_vote(room_id: UUID, vote_id: UUID, body: VoteDecisionInput,
 @router.post("/{vote_id}/publication", response_model=VotePublicationOutput)
 async def publish_vote_result(room_id: UUID, vote_id: UUID, body: VotePublicationInput,
                               user: User = Depends(current_user),
-                              db: AsyncSession = Depends(get_db)) -> VotePublicationOutput:
+                              db: AsyncSession = request_db) -> VotePublicationOutput:
     room = await locked_host_room(db, room_id, user.id)
     request = {"vote_round_id": str(vote_id), "include_result": body.include_result,
                "include_voter_names": body.include_voter_names,

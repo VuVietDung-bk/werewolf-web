@@ -1,0 +1,22 @@
+Workers passed: two-independent-server-pids-and-two-auth-sessions-for-one-actor
+Workers passed: KT3-outbox-SIGKILL-live-polling-on-both-API-workers-and-restart-drain-exact-audience
+Workers passed: KT3-Redis-down-live-DB-reconciliation-and-failed-publish-keeps-pending-row
+Workers passed: KT3-all-API-SIGKILL-with-Redis-down-lost-ACK-retry-cursor-phase-vote-schedule-and-monotonic-read
+Workers passed: KT3-Redis-restart-resubscribes-all-workers-drains-outbox-and-duplicate-hints-create-no-delivery
+Workers passed: KT3-real-SQL-error-rolls-back-source-event-outbox-and-stream-position-retry-on-other-worker-succeeds
+Workers passed: KT3-Chromium-two-auth-sessions-render-once-with-Redis-and-outbox-offline
+Workers passed: KT3-Chromium-retains-draft-and-intent-after-lost-ACK-all-API-restart-retry-renders-once
+Workers passed: KT3-Chromium-recovered-services-drain-outbox-no-JS-errors-and-one-open-socket-per-session
+Workers passed: same-request-id-retry-on-another-worker-returns-one-source
+Workers passed: cursor-timeline-delivery-and-read-ack-handoff-across-workers-and-sessions
+Workers passed: all-eight-pinned-pids-share-opaque-cursors-and-read-receipts-without-outsider-access
+Workers passed: worker-sigkill-survivor-recovery-and-restart-preserve-old-opaque-cursor-key-ring
+Workers passed: secret-vote-dm-note-and-unpublished-death-stay-private-on-both-workers
+Workers passed: KT3-scheduled-notice-survives-outages-and-is-released-once-on-explicit-phase-change
+Workers passed: cross-worker-team-policy-resync-keeps-old-history-without-new-audience-leak
+Workers passed: revoking-one-session-on-worker1-closes-worker2-socket-only
+Workers passed: dm-already-waiting-on-worker1-rechecks-worker2-kick-and-creates-no-source
+Workers passed: worker2-kick-revokes-worker1-socket-and-blocks-stale-replay
+Workers passed: postgame-consenting-history-expands-readonly-and-outsider-remains-blocked
+Workers passed: KT3-final-audit-every-event-has-one-published-outbox-no-idle-transaction-and-all-services-live
+{"result": "pass", "checks": 21, "report": "/root/ma-soi-bot/docs/checkpoint-g/sql-7-pg1425-proof-20261210-recovery.json"}

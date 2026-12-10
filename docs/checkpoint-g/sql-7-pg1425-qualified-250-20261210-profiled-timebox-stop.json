@@ -1,0 +1,9 @@
+{
+  "result": "stopped_before_case_for_user_timebox",
+  "remaining_seconds": 162.3445920944214,
+  "required_measurement_seconds": 300,
+  "cleanup_and_report_reserve_seconds": 180,
+  "deadline_UTC": "2026-12-10T08:30:34+00:00",
+  "measured_child_started": false,
+  "capacity_qualified": false
+}

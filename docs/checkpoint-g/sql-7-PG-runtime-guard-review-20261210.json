@@ -1,0 +1,55 @@
+{
+  "result": "pass",
+  "files": [
+    {
+      "file": "scripts/assess_checkpoint_sql6.py",
+      "before_sha256": "b9ed012d881600355b0bbeecbd00503360af5ad5d324042b0671a8e08d838b09",
+      "after_sha256": "0d5df3b94bd87dab1ff30b4722ffa0099d23515ed34e75fa96839c66b4cca580",
+      "only_added_runtime_guards": 3,
+      "all_original_AST_preserved": true
+    },
+    {
+      "file": "scripts/checkpoint_g_preflight.py",
+      "before_sha256": "f18f5ffd8fd678f7bb8ff49e5e6f8759824de4fa8e71bcf36967a217720a88c3",
+      "after_sha256": "c2f6da1e6bee0729b343a515b3ef5db6954011dd8c820b68183ff08bb781f5ea",
+      "only_added_runtime_guards": 1,
+      "all_original_AST_preserved": true
+    }
+  ],
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "app_SDK_UI_unchanged": true,
+  "evidence": "sql-7-pg-offline-guard-gap-20261210.json",
+  "guards": "sql-7-pg-runtime-guard-tests-20261210.json",
+  "actual_raw_exit_guard_tests": "sql-7-pg1425-required-exit-gate-tests-20261210.json",
+  "limits": [
+    "Add version/settings rejection only; all prior latency/queue/fidelity/raw/execution arithmetic and checks unchanged.",
+    "Applied after diagnostic child/controller exited0, never edited during measurement.",
+    "New epoch uses14.25 proof and100normal reference, then freshsix;14.24 qualification is not a prerequisite."
+  ]
+}

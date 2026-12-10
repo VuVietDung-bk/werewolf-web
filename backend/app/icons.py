@@ -7,12 +7,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel
 from sqlalchemy import func, select
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import current_user, require_room_access
+from app.auth import current_identity, current_user, require_room_access
 from app.db.events import append_event
 from app.db.models import RoleIcon, User
-from app.db.session import get_db
+from app.db.session import request_db
 from app.roles import locked_host_room
 
 router = APIRouter(prefix="/api/rooms/{room_id}/icons", tags=["roles"])
@@ -54,8 +55,12 @@ def normalize_icon(raw: bytes, declared_type: str) -> tuple[bytes, int, int]:
 
 @router.post("", response_model=IconOutput, status_code=201)
 async def upload_icon(room_id: UUID, request: Request, user: User = Depends(current_user),
-                      db: AsyncSession = Depends(get_db)) -> IconOutput:
-    await locked_host_room(db, room_id, user.id)
+                      db: AsyncSession = request_db) -> IconOutput:
+    actor_id = user.id
+    await locked_host_room(db, room_id, actor_id)
+    # Upload bytes and image decoding can be slow. Release the initial auth/room
+    # transaction, then recheck all mutable conditions under a new room lock.
+    await db.close()
     declared_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if declared_type not in ACCEPTED_FORMATS:
         raise HTTPException(status_code=415, detail="Chỉ nhận PNG, WebP hoặc JPEG")
@@ -66,9 +71,13 @@ async def upload_icon(room_id: UUID, request: Request, user: User = Depends(curr
             raise HTTPException(status_code=413, detail="Icon tối đa 1 MiB")
     if not payload:
         raise HTTPException(status_code=422, detail="Tệp ảnh rỗng")
-    image_bytes, width, height = normalize_icon(bytes(payload), declared_type)
+    image_bytes, width, height = await run_in_threadpool(normalize_icon, bytes(payload), declared_type)
     if len(image_bytes) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Icon sau xử lý vượt quá 1 MiB")
+    await locked_host_room(db, room_id, actor_id)
+    identity = await current_identity(request, db)
+    if identity[0].id != actor_id:
+        raise HTTPException(status_code=401, detail="Phiên tải icon đã thay đổi")
     count, stored_bytes = (await db.execute(select(
         func.count(RoleIcon.id), func.coalesce(func.sum(func.octet_length(RoleIcon.image_bytes)), 0)
     ).where(RoleIcon.room_id == room_id))).one()
@@ -77,7 +86,7 @@ async def upload_icon(room_id: UUID, request: Request, user: User = Depends(curr
     icon = RoleIcon(room_id=room_id, image_bytes=image_bytes, width=width, height=height)
     db.add(icon)
     await db.flush()
-    await append_event(db, room_id, user.id, "role.icon_uploaded", "host",
+    await append_event(db, room_id, actor_id, "role.icon_uploaded", "host",
                        {"icon_id": str(icon.id), "width": width, "height": height})
     await db.commit()
     return IconOutput(id=icon.id, url=f"/api/rooms/{room_id}/icons/{icon.id}",
@@ -86,7 +95,7 @@ async def upload_icon(room_id: UUID, request: Request, user: User = Depends(curr
 
 @router.get("/{icon_id}")
 async def get_icon(room_id: UUID, icon_id: UUID, user: User = Depends(current_user),
-                   db: AsyncSession = Depends(get_db)) -> Response:
+                   db: AsyncSession = request_db) -> Response:
     await require_room_access(db, room_id, user.id)
     icon = await db.get(RoleIcon, icon_id)
     if icon is None or icon.room_id != room_id:

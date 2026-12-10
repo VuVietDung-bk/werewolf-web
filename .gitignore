@@ -16,3 +16,4 @@ dist/
 .coverage
 .env.local
 .env.staging
+/.local/checkpoint-history/

@@ -1,0 +1,36 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_foundation, Create users, sessions, rooms, and room members.
+INFO  [alembic.runtime.migration] Running upgrade 0001_foundation -> 0002_event_journal, Add ordered game event journal and transactional outbox.
+INFO  [alembic.runtime.migration] Running upgrade 0002_event_journal -> 0003_room_seats, Allow an empty seat to be reused while preserving departed members.
+INFO  [alembic.runtime.migration] Running upgrade 0003_room_seats -> 0004_roles, Room role templates, immutable distribution snapshot, and private assignments.
+INFO  [alembic.runtime.migration] Running upgrade 0004_roles -> 0005_role_seer_result, Store the moderator's Seer result for each role.
+INFO  [alembic.runtime.migration] Running upgrade 0005_role_seer_result -> 0006_role_draft, Persist 1-of-3 draft configuration, turn order, offers, and choices.
+INFO  [alembic.runtime.migration] Running upgrade 0006_role_draft -> 0007_role_icons, Add built-in icon choices and persistent room-owned uploaded images.
+INFO  [alembic.runtime.migration] Running upgrade 0007_role_icons -> 0008_game_flow, Store paused state and the moderator's final result.
+INFO  [alembic.runtime.migration] Running upgrade 0008_game_flow -> 0009_player_state, Private per-player state and moderator notes.
+INFO  [alembic.runtime.migration] Running upgrade 0009_player_state -> 0010_public_announcements, Separate public player status and public change counter from private events.
+INFO  [alembic.runtime.migration] Running upgrade 0010_public_announcements -> 0011_role_private, Mutable current role/team and durable one-to-one moderator messages.
+INFO  [alembic.runtime.migration] Running upgrade 0011_role_private -> 0012_content_revisions, Editable presentation of moderator messages and public notices.
+INFO  [alembic.runtime.migration] Running upgrade 0012_content_revisions -> 0013_note_revisions, Keep moderator note presentation separate from its original text.
+INFO  [alembic.runtime.migration] Running upgrade 0013_note_revisions -> 0014_vote_rounds, Manual daytime vote rounds and current ballots.
+INFO  [alembic.runtime.migration] Running upgrade 0014_vote_rounds -> 0015_vote_decisions, Keep moderator vote decisions private until explicit publication.
+INFO  [alembic.runtime.migration] Running upgrade 0015_vote_decisions -> 0016_vote_publications, Publish only moderator-selected vote details.
+INFO  [alembic.runtime.migration] Running upgrade 0016_vote_publications -> 0017_chat_messages, Durable, paginated room chat with recipient snapshots for team history.
+INFO  [alembic.runtime.migration] Running upgrade 0017_chat_messages -> 0018_chat_lookup_indexes, Index moderator team and one-to-one chat history lookups.
+INFO  [alembic.runtime.migration] Running upgrade 0018_chat_lookup_indexes -> 0019_chat_policy, Moderator chat permission overrides, defaulting to the approved matrix.
+INFO  [alembic.runtime.migration] Running upgrade 0019_chat_policy -> 0020_chat_mutes, Chat moderation state and sender rate lookup.
+INFO  [alembic.runtime.migration] Running upgrade 0020_chat_mutes -> 0021_role_requests, Player role requests with private event references.
+INFO  [alembic.runtime.migration] Running upgrade 0021_role_requests -> 0022_role_request_reviews, Moderator replies and review history for role requests.
+INFO  [alembic.runtime.migration] Running upgrade 0022_role_request_reviews -> 0023_publication_disposition, Track moderator choice to hold or skip a status announcement.
+INFO  [alembic.runtime.migration] Running upgrade 0023_publication_disposition -> 0024_chat_revisions, Track changes to old chat messages for cursor based synchronization.
+INFO  [alembic.runtime.migration] Running upgrade 0024_chat_revisions -> 0025_room_replay, Link finished games to the next lobby while keeping each game's journal intact.
+INFO  [alembic.runtime.migration] Running upgrade 0025_room_replay -> 0026_scheduled_announcements, Queue private moderator notices until the next phase transition.
+INFO  [alembic.runtime.migration] Running upgrade 0026_scheduled_announcements -> 0027_vote_countdown, Optional vote deadline.
+INFO  [alembic.runtime.migration] Running upgrade 0027_vote_countdown -> 0028_private_message_positions, Indexed positions for one timeline containing both chat message sources.
+INFO  [alembic.runtime.migration] Running upgrade 0028_private_message_positions -> 0029_room_channels, Stable channel identities, independent of current audience or display name.
+INFO  [alembic.runtime.migration] Running upgrade 0029_room_channels -> 0030_room_deliveries, Recipient-scoped invalidations and private replay positions.
+INFO  [alembic.runtime.migration] Running upgrade 0030_room_deliveries -> 0031_channel_reads, Private monotonic read positions; historical backfill starts without new badges.
+INFO  [alembic.runtime.migration] Running upgrade 0031_channel_reads -> 0032_message_reactions, Current Unicode reactions; history remains in the append-only event journal.
+INFO  [alembic.runtime.migration] Running upgrade 0032_message_reactions -> 0033_notice_timeline, Text announcements and optimistic pending edits, preserving legacy events.
+INFO  [alembic.runtime.migration] Running upgrade 0033_notice_timeline -> 0034_vote_visibility, Immutable per-round visibility and public vote activity.

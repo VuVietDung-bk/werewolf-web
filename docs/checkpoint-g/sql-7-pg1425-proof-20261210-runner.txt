@@ -1,0 +1,1 @@
+{"result": "pass", "stages": [{"label": "recovery", "checks": 21}, {"label": "browser", "checks": 19}, {"label": "negative", "checks": 30}]}

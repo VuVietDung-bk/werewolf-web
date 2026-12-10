@@ -1,0 +1,8 @@
+{
+  "state": "exited",
+  "pid": 49551,
+  "returncode": 0,
+  "report": "sql-7-pg1425-qualified-100-20261210-profiled.json",
+  "elapsed_seconds": 204.642,
+  "argv_sha256": "4586b41cc53bcdbcca567ae4ad2d3f24174e7ea24d1df0a191ae2d6822bd5588"
+}

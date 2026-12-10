@@ -13,7 +13,7 @@ from app.auth import current_user, now_utc, require_room_access, require_room_ho
 from app.db.events import append_event
 from app.db.models import (GameEvent, PlayerState, RoleAssignment, RoleRequest,
                            RoleSnapshot, Room, RoomMember, User)
-from app.db.session import get_db
+from app.db.session import request_db
 from app.roles import effective_role_data
 
 router = APIRouter(prefix="/api/rooms/{room_id}/role-requests", tags=["role-requests"])
@@ -165,7 +165,7 @@ async def lock_request_room(db,room_id,user):
 
 @router.get("/context", response_model=RoleRequestContext)
 async def role_request_context(room_id: UUID, user: User = Depends(current_user),
-                               db: AsyncSession = Depends(get_db)) -> RoleRequestContext:
+                               db: AsyncSession = request_db) -> RoleRequestContext:
     is_host = await require_room_access(db, room_id, user.id)
     room = await db.get(Room, room_id)
     role_state = None if is_host else await current_role(db, room_id, user.id)
@@ -181,7 +181,7 @@ async def role_request_context(room_id: UUID, user: User = Depends(current_user)
 @router.get('',response_model=RoleRequestPage)
 async def list_role_requests(room_id:UUID,before_sequence:int|None=Query(default=None,ge=1),
     after_sequence:int|None=Query(default=None,ge=0),after_updated_sequence:int|None=Query(default=None,ge=0),
-    limit:int=Query(default=30,ge=1,le=50),user:User=Depends(current_user),db:AsyncSession=Depends(get_db)):
+    limit:int=Query(default=30,ge=1,le=50),user:User=Depends(current_user),db:AsyncSession=request_db):
     from app.legacy_protocol import require_legacy_reader
     await require_legacy_reader(db,room_id,user)
     return await read_role_requests(room_id,before_sequence,after_sequence,after_updated_sequence,limit,user,db)
@@ -193,7 +193,7 @@ async def read_role_requests(room_id: UUID,
                              after_updated_sequence: int | None = Query(default=None, ge=0),
                              limit: int = Query(default=30, ge=1, le=50),
                              user: User = Depends(current_user),
-                             db: AsyncSession = Depends(get_db)) -> RoleRequestPage:
+                             db: AsyncSession = request_db) -> RoleRequestPage:
     is_host = await require_room_access(db,room_id,user.id)
     if sum(value is not None for value in (before_sequence, after_sequence, after_updated_sequence)) > 1:
         raise HTTPException(status_code=422, detail="Chỉ dùng một hướng phân trang")
@@ -238,7 +238,7 @@ async def read_role_requests(room_id: UUID,
 @router.post("", response_model=RoleRequestSendOutput)
 async def submit_role_request(room_id: UUID, body: RoleRequestInput,
                               user: User = Depends(current_user),
-                              db: AsyncSession = Depends(get_db)) -> RoleRequestSendOutput:
+                              db: AsyncSession = request_db) -> RoleRequestSendOutput:
     if await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Quản trò không gửi yêu cầu role")
     room = await lock_request_room(db,room_id,user)
@@ -273,7 +273,7 @@ async def submit_role_request(room_id: UUID, body: RoleRequestInput,
 
 
 @router.get('/{request_id}',response_model=RoleRequestOutput)
-async def host_request(room_id:UUID,request_id:UUID,user:User=Depends(current_user),db:AsyncSession=Depends(get_db)):
+async def host_request(room_id:UUID,request_id:UUID,user:User=Depends(current_user),db:AsyncSession=request_db):
     await require_room_host(db,room_id,user.id)
     saved=await db.get(RoleRequest,request_id)
     if saved is None or saved.room_id!=room_id:raise HTTPException(status_code=404,detail='Không có yêu cầu này')
@@ -284,7 +284,7 @@ async def host_request(room_id:UUID,request_id:UUID,user:User=Depends(current_us
 @router.get("/{request_id}/linkable-actions", response_model=list[LinkableAction])
 async def list_linkable_actions(room_id: UUID, request_id: UUID,
                                 user: User = Depends(current_user),
-                                db: AsyncSession = Depends(get_db)) -> list[LinkableAction]:
+                                db: AsyncSession = request_db) -> list[LinkableAction]:
     await require_room_host(db, room_id, user.id)
     saved = await db.get(RoleRequest, request_id)
     if saved is None or saved.room_id != room_id:
@@ -303,7 +303,7 @@ async def list_linkable_actions(room_id: UUID, request_id: UUID,
 @router.post("/{request_id}/review", response_model=RoleRequestSendOutput)
 async def review_role_request(room_id: UUID, request_id: UUID, body: RoleRequestReviewInput,
                               user: User = Depends(current_user),
-                              db: AsyncSession = Depends(get_db)) -> RoleRequestSendOutput:
+                              db: AsyncSession = request_db) -> RoleRequestSendOutput:
     await require_room_host(db, room_id, user.id)
     room = await lock_request_room(db,room_id,user)
     request = {"user_id": None, "request_id": str(request_id), "status": body.status,
@@ -346,7 +346,7 @@ async def review_role_request(room_id: UUID, request_id: UUID, body: RoleRequest
 @router.post("/{request_id}/withdraw", response_model=RoleRequestSendOutput)
 async def withdraw_role_request(room_id: UUID, request_id: UUID, body: RoleRequestWithdrawInput,
                                 user: User = Depends(current_user),
-                                db: AsyncSession = Depends(get_db)) -> RoleRequestSendOutput:
+                                db: AsyncSession = request_db) -> RoleRequestSendOutput:
     if await require_room_access(db, room_id, user.id):
         raise HTTPException(status_code=403, detail="Quản trò không thể rút yêu cầu")
     room = await lock_request_room(db,room_id,user)

@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "owned_PG_data": "/tmp/ma-soi-sql7-restored-8a3nj3ep/data",
+  "postmaster_identity_verified": true,
+  "no_other_clients_before_stop": true,
+  "owned_PG_stopped": true,
+  "all_benchmark_ports_closed": true,
+  "cached_packages_and_raw_preserved": true,
+  "other_services_touched": false
+}

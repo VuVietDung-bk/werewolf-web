@@ -6,15 +6,18 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 from sqlalchemy import String, and_, cast, func, literal, null, or_, select, true, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, now_utc, require_room_access, require_room_host
+from app.chat_access import ChatAccess, load_chat_access
+from app.chat_activity import channel_activity
+from app.chat_page_sql import page_statement, page_parameters
 from app.db.events import append_event
 from app.db.models import (ChatMessage, ChatMute, ContentRevision, GameEvent, PlayerState, PrivateMessage,
                            RoleAssignment, RoleRequest, RoleSnapshot, Room, RoomMember, User)
-from app.db.session import get_db
+from app.db.session import request_db
 from app.roles import effective_role_data
 
 router = APIRouter(prefix="/api/rooms/{room_id}/chat", tags=["chat"])
@@ -99,9 +102,13 @@ class ChatPage(BaseModel):
     next_after_sequence: int | None = None
     next_after_updated_sequence: int | None = None
     room_cursor: int
+    # Server-only branch marker; absent from response bodies and OpenAPI.
+    _changes_are_arrivals: bool = PrivateAttr(default=False)
+    _reaction_summaries: dict[UUID, list[dict]] | None = PrivateAttr(default=None)
 
 
 class ChatActivity(BaseModel):
+    source_key: str | None = Field(default=None, exclude=True)
     channel: Channel
     team_label: str | None
     participant_user_id: UUID | None
@@ -154,7 +161,7 @@ class ChatMuteInput(BaseModel):
 @router.patch("/players/{player_id}/mute", response_model=ChatSendOutput)
 async def change_chat_mute(room_id: UUID, player_id: UUID, body: ChatMuteInput,
                            user: User = Depends(current_user),
-                           db: AsyncSession = Depends(get_db)) -> ChatSendOutput:
+                           db: AsyncSession = request_db) -> ChatSendOutput:
     await require_room_host(db, room_id, user.id)
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
     request = {**body.model_dump(mode="json", exclude={"client_request_id"}),
@@ -214,7 +221,7 @@ async def check_chat_rate(db: AsyncSession, room_id: UUID, user_id: UUID,
 @router.patch("/policy", response_model=ChatSendOutput)
 async def update_chat_policy(room_id: UUID, body: ChatPolicyInput,
                              user: User = Depends(current_user),
-                             db: AsyncSession = Depends(get_db)) -> ChatSendOutput:
+                             db: AsyncSession = request_db) -> ChatSendOutput:
     await require_room_host(db, room_id, user.id)
     room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
     request = body.model_dump(mode="json", exclude={"client_request_id"})
@@ -294,20 +301,18 @@ async def host_writable(db: AsyncSession, room: Room, user_id: UUID,
         return True
     if not contact.get("reply_allowed", True):
         return False
-    opened = await db.scalar(select(ChatMessage.id).where(
+    opened = select(ChatMessage.id).where(
         ChatMessage.room_id == room.id, ChatMessage.channel == "host",
         ChatMessage.participant_user_id == user_id,
-        ChatMessage.sender_user_id == room.owner_user_id).limit(1))
-    if opened is not None:
-        return True
-    legacy = await db.scalar(select(PrivateMessage.id).where(
+        ChatMessage.sender_user_id == room.owner_user_id).exists()
+    legacy = select(PrivateMessage.id).where(
         PrivateMessage.room_id == room.id, PrivateMessage.user_id == user_id,
-        PrivateMessage.sender_user_id == room.owner_user_id).limit(1))
-    return legacy is not None
+        PrivateMessage.sender_user_id == room.owner_user_id).exists()
+    return bool(await db.scalar(select(or_(opened, legacy))))
 
 
-async def team_roster(db: AsyncSession, room: Room) -> dict[str, list[str]]:
-    snapshot = await db.get(RoleSnapshot, room.id)
+async def team_roster(db: AsyncSession, room: Room, *, access: ChatAccess | None = None) -> dict[str, list[str]]:
+    snapshot = access.snapshot if access is not None else await db.get(RoleSnapshot, room.id)
     if snapshot is None:
         return {}
     definitions = {item["id"]: item for item in snapshot.definitions}
@@ -327,55 +332,56 @@ async def team_roster(db: AsyncSession, room: Room) -> dict[str, list[str]]:
     return teams
 
 
+async def team_has_members(db: AsyncSession, access: ChatAccess, label: str) -> bool:
+    """Targeted host capability check; do not load other teams or a roster."""
+    if access.snapshot is None:
+        return False
+    role_ids = [UUID(role['id']) for role in access.snapshot.definitions if role.get('team_chat_label') == label]
+    effective_team = or_(
+        and_(PlayerState.team_chat_override_set.is_(True), PlayerState.team_chat_label_override == label),
+        and_(PlayerState.team_chat_override_set.is_(False),
+             func.coalesce(PlayerState.current_role_id, RoleAssignment.role_id).in_(role_ids)))
+    query = select(literal(1)).select_from(RoleAssignment).join(PlayerState,
+        and_(PlayerState.room_id == RoleAssignment.room_id, PlayerState.user_id == RoleAssignment.user_id)
+    ).join(RoomMember,
+        and_(RoomMember.room_id == RoleAssignment.room_id, RoomMember.user_id == RoleAssignment.user_id)
+    ).where(RoleAssignment.room_id == access.room.id, RoomMember.left_at.is_(None), effective_team)
+    if not policy_for(access.room)['dead_team_send']:
+        query = query.where(PlayerState.is_alive.is_(True), PlayerState.public_is_alive.is_(True))
+    return bool(await db.scalar(select(query.exists())))
+
+
 async def read_chat_context(room_id: UUID, user: User = Depends(current_user),
-                       db: AsyncSession = Depends(get_db)) -> ChatContext:
-    is_host = await require_room_access(db, room_id, user.id)
-    room = await db.get(Room, room_id)
-    role_state = None if is_host else await role_for(db, room_id, user.id)
-    mute = None if is_host else await db.get(ChatMute, (room_id, user.id))
-    is_muted = bool(mute and mute.is_muted)
+                       db: AsyncSession = request_db, *, include_activity: bool = True,
+                       access: ChatAccess | None = None, defer_team_history: bool = False) -> ChatContext:
+    access = access or await load_chat_access(db, room_id, user.id)
+    is_host, room = access.is_host, access.room
+    role_state, mute, is_muted = access.role_state, access.mute, access.is_muted
     muted_players = []
     if is_host:
         muted_players = [{"user_id": str(muted.user_id), "reason": muted.reason}
                          for muted in (await db.scalars(select(ChatMute).where(
                              ChatMute.room_id == room_id, ChatMute.is_muted.is_(True)))).all()]
     current_team = role_state[0].get("team_chat_label") if role_state else None
-    host_roster = await team_roster(db, room) if is_host else {}
+    host_roster = await team_roster(db, room, access=access) if is_host else {}
     writable_teams = (sorted(host_roster) if room.status == "playing" and (
         room.phase_type == "night" or policy_for(room)["team_send_in_day"])
                       and not room.is_paused else []) if is_host else (
         [current_team] if team_writable(room, role_state) and current_team else [])
-    if is_host or room.status == "finished":
-        teams = set(host_roster)
-        teams.update((await db.scalars(select(ChatMessage.team_label).where(
-            ChatMessage.room_id == room_id, ChatMessage.channel == "team").distinct())).all())
+    if defer_team_history:
+        teams = set(host_roster) if is_host or room.status == 'finished' else ({current_team} if current_team else set())
     else:
-        teams = set((await db.scalars(select(ChatMessage.team_label).where(
-            ChatMessage.room_id == room_id, ChatMessage.channel == "team",
-            ChatMessage.recipient_ids.contains([str(user.id)])).distinct())).all())
-        if current_team:
-            teams.add(current_team)
-    incoming_filters = [ChatMessage.room_id == room_id, ChatMessage.sender_user_id != user.id]
-    if not is_host and room.status != "finished":
-        incoming_filters.append(or_(
-            ChatMessage.channel == "common",
-            and_(ChatMessage.channel == "team", ChatMessage.recipient_ids.contains([str(user.id)])),
-            and_(ChatMessage.channel == "host", ChatMessage.participant_user_id == user.id),
-        ))
-    private_filters = [PrivateMessage.room_id == room_id, PrivateMessage.sender_user_id != user.id]
-    if not is_host and room.status != "finished":
-        private_filters.append(PrivateMessage.user_id == user.id)
-    incoming = union_all(select(
-        ChatMessage.channel.label("channel"), ChatMessage.team_label.label("team_label"),
-        ChatMessage.participant_user_id.label("participant"), ChatMessage.sequence.label("sequence")
-    ).outerjoin(ContentRevision, ContentRevision.source_event_id == ChatMessage.event_id)
-        .where(*incoming_filters, ContentRevision.deleted_at.is_(None)), select(
-        literal("host"), cast(null(), String), PrivateMessage.user_id, PrivateMessage.sequence
-    ).outerjoin(ContentRevision, ContentRevision.source_event_id == PrivateMessage.event_id)
-        .where(*private_filters, ContentRevision.deleted_at.is_(None))).subquery()
-    activity_rows = (await db.execute(select(incoming.c.channel, incoming.c.team_label,
-        incoming.c.participant, func.max(incoming.c.sequence)).group_by(
-            incoming.c.channel, incoming.c.team_label, incoming.c.participant))).all()
+        if is_host or room.status == "finished":
+            teams = set(host_roster)
+            teams.update((await db.scalars(select(ChatMessage.team_label).where(
+                ChatMessage.room_id == room_id, ChatMessage.channel == "team").distinct())).all())
+        else:
+            teams = set((await db.scalars(select(ChatMessage.team_label).where(
+                ChatMessage.room_id == room_id, ChatMessage.channel == "team",
+                ChatMessage.recipient_ids.contains([str(user.id)])).distinct())).all())
+            if current_team:
+                teams.add(current_team)
+    activity_rows = await channel_activity(db, room, user.id, team_labels=teams) if include_activity else []
     participants = []
     if (is_host or room.status == "finished") and room.status in {"playing", "finished"}:
         participants = [ChatParticipant(user_id=person.id, display_name=person.display_name,
@@ -406,14 +412,14 @@ async def read_chat_context(room_id: UUID, user: User = Depends(current_user),
                        dm_participants=participants,
                        activity=[ChatActivity(channel=channel, team_label=label,
                                               participant_user_id=participant,
-                                              sequence=sequence)
-                                 for channel, label, participant, sequence in activity_rows])
-
+                                              sequence=sequence, source_key=source_key)
+                                 for channel, label, participant, sequence, source_key in activity_rows])
 
 @router.get("/context", response_model=ChatContext)
-async def chat_context(room_id: UUID, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
-    context=await read_chat_context(room_id,user,db)
-    room=await db.get(Room,room_id)
+async def chat_context(room_id: UUID, user: User = Depends(current_user), db: AsyncSession = request_db):
+    access = await load_chat_access(db, room_id, user.id)
+    context=await read_chat_context(room_id,user,db,access=access)
+    room=access.room
     if user.id!=room.owner_user_id and room.status!='finished':
         context=context.model_copy(update={'activity':[]})
     return context
@@ -428,7 +434,7 @@ async def chat_messages(room_id: UUID, channel: Channel,
                         team_label: str | None = Query(default=None, max_length=80),
                         participant_user_id: UUID | None = None,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> ChatPage:
+                        db: AsyncSession = request_db) -> ChatPage:
     from app.legacy_protocol import require_legacy_reader
     await require_legacy_reader(db,room_id,user)
     # Compatibility for existing clients: this endpoint still contains ChatMessage only.
@@ -447,7 +453,7 @@ async def chat_timeline(room_id: UUID, channel: Channel,
                         participant_user_id: UUID | None = None,
                         channel_id: UUID | None = None,
                         user: User = Depends(current_user),
-                        db: AsyncSession = Depends(get_db)) -> ChatPage:
+                        db: AsyncSession = request_db) -> ChatPage:
     from app.legacy_protocol import require_legacy_reader
     await require_legacy_reader(db,room_id,user)
     if channel_id is not None:
@@ -472,94 +478,48 @@ async def read_chat_page(db: AsyncSession, user: User, room_id: UUID, channel: C
                          after_updated_sequence: int | None, limit: int,
                          team_label: str | None, participant_user_id: UUID | None,
                          *, include_private: bool, include_tombstones: bool = False,
-                         anchor_item: tuple[str, UUID] | None = None, include_requests: bool = False) -> ChatPage:
-    is_host = await require_room_access(db, room_id, user.id)
+                         anchor_item: tuple[str, UUID] | None = None, include_requests: bool = False,
+                         access: ChatAccess | None = None,
+                         changes_after_sequence: int | None = None,
+                         include_reactions: bool = False) -> ChatPage:
+    access = access or await load_chat_access(db, room_id, user.id)
+    is_host = access.is_host
     if sum(value is not None for value in (before_sequence, after_sequence, after_updated_sequence)) > 1:
         raise HTTPException(status_code=422, detail="Chỉ dùng một hướng phân trang")
     if (team_label is not None and channel != "team") or (participant_user_id is not None and channel != "host"):
         raise HTTPException(status_code=422, detail="Bộ lọc không thuộc kênh này")
-    room = await db.get(Room, room_id)
+    room = access.room
     finished = room.status == "finished"
     if not is_host and not finished and participant_user_id is not None:
         raise HTTPException(status_code=403, detail="Không được chọn cuộc trò chuyện của người khác")
-    filters = [ChatMessage.room_id == room_id, ChatMessage.channel == channel]
-    private_filters = [PrivateMessage.room_id == room_id]
-    if channel == "team":
-        if not is_host and not finished:
-            filters.append(ChatMessage.recipient_ids.contains([str(user.id)]))
-        if team_label is not None:
-            filters.append(ChatMessage.team_label == team_label)
-    elif channel == "host":
-        if is_host and not finished:
-            if participant_user_id is None or await db.get(PlayerState, (room_id, participant_user_id)) is None:
-                raise HTTPException(status_code=422, detail="Chọn người chơi trong trận")
-        participant = participant_user_id if is_host or finished else user.id
-        if participant is not None:
-            filters.append(ChatMessage.participant_user_id == participant)
-            private_filters.append(PrivateMessage.user_id == participant)
-
-    # Union before applying limit: sources interleave by their committed event position,
-    # even when timestamps or UUIDs collide. Reads never copy or create messages.
-    chats = select(
-        ChatMessage.id, ChatMessage.event_id, ChatMessage.sequence, ChatMessage.updated_sequence,
-        ChatMessage.channel, ChatMessage.team_label, ChatMessage.participant_user_id,
-        ChatMessage.sender_user_id, ChatMessage.text, ChatMessage.created_at,
-        literal("chat").label("source_kind")).where(*filters)
-    if include_private and channel == "host":
-        privates = select(
-            PrivateMessage.id, PrivateMessage.event_id, PrivateMessage.sequence, PrivateMessage.updated_sequence,
-            literal("host"), cast(null(), String), PrivateMessage.user_id,
-            PrivateMessage.sender_user_id, PrivateMessage.text, PrivateMessage.created_at,
-            literal("private_message")).where(*private_filters)
-        sources = [chats, privates]
-        if include_requests:
-            request_filters = [RoleRequest.room_id == room_id]
-            if participant is not None:
-                request_filters.append(RoleRequest.user_id == participant)
-            sources.append(select(RoleRequest.id, RoleRequest.event_id, RoleRequest.sequence, RoleRequest.updated_sequence,
-                literal('host'), cast(null(), String), RoleRequest.user_id, RoleRequest.user_id,
-                RoleRequest.text, RoleRequest.created_at, literal('role_request')).where(*request_filters))
-        source = union_all(*sources).subquery()
-    else:
-        source = chats.subquery()
-
-    # Compute a scoped high-water mark and page in one database snapshot. Revisions and
-    # source rows commit together; a racing edit/create is either here or in changes.
-    visible_cursor = select(func.coalesce(func.max(source.c.updated_sequence), 0)).scalar_subquery()
-    anchor_sequence = None
-    if anchor_item is not None:
-        anchor_query = select(source.c.sequence).outerjoin(
-            ContentRevision, ContentRevision.source_event_id == source.c.event_id).where(
-                source.c.source_kind == anchor_item[0], source.c.id == anchor_item[1])
-        if not finished:
-            anchor_query = anchor_query.where(ContentRevision.deleted_at.is_(None))
-        anchor_sequence = anchor_query.correlate(None).scalar_subquery()
-    page_filters = []
-    if anchor_sequence is not None:
-        page_filters.append(source.c.sequence >= anchor_sequence)
-    if before_sequence is not None:
-        page_filters.append(source.c.sequence < before_sequence)
-    if after_sequence is not None:
-        page_filters.append(source.c.sequence > after_sequence)
-    if after_updated_sequence is not None:
-        page_filters.append(source.c.updated_sequence > after_updated_sequence)
-    if after_updated_sequence is None and not finished and not include_tombstones:
-        page_filters.append(ContentRevision.deleted_at.is_(None))
+    participant = participant_user_id if is_host or finished else user.id
+    if channel == "host" and is_host and not finished:
+        if participant_user_id is None or await db.get(PlayerState, (room_id, participant_user_id)) is None:
+            raise HTTPException(status_code=422, detail="Chọn người chơi trong trận")
+    # Only the v2 changes service supplies both internal boundaries. Public
+    # legacy pagination retains its original validation and SQL expressions.
+    merged_changes = changes_after_sequence is not None
+    if merged_changes and (after_updated_sequence is None or before_sequence is not None
+            or after_sequence is not None or anchor_item is not None):
+        raise ValueError("Merged changes requires creation/update boundaries only")
+    mode = 'changes' if merged_changes else ('before' if before_sequence is not None else
+        'after' if after_sequence is not None else 'updates' if after_updated_sequence is not None else 'initial')
+    query = page_statement(channel, not is_host and not finished,
+        team_label is not None, participant is not None if channel == 'host' else False,
+        include_private, include_requests, finished, mode, anchor_item is not None, include_tombstones,
+        include_reactions=include_reactions)
+    parameters = page_parameters(room_id, user.id, team_label, participant,
+        before_sequence, changes_after_sequence if merged_changes else after_sequence, after_updated_sequence, limit, anchor_item)
+    if include_reactions:
+        if not merged_changes:
+            raise ValueError("Reaction summaries require merged changes")
+        parameters["reaction_actor"] = user.id
+    rows = (await db.execute(query, parameters)).mappings().all()
+    is_arrival = merged_changes and bool(rows[0]["is_arrival"])
+    if merged_changes:
+        after_sequence = changes_after_sequence if is_arrival else None
+        after_updated_sequence = None if is_arrival else after_updated_sequence
     ascending = after_sequence is not None or after_updated_sequence is not None or anchor_item is not None
-    sort_column = source.c.updated_sequence if after_updated_sequence is not None else source.c.sequence
-    page = select(source, User.display_name.label("sender_name"),
-                  ContentRevision.current_text, ContentRevision.edited_at, ContentRevision.deleted_at,
-                  GameEvent.payload["phase_type"].as_string().label("phase_type"),
-                  GameEvent.payload["round_number"].as_integer().label("round_number"))\
-        .join(User, User.id == source.c.sender_user_id).join(GameEvent, GameEvent.id == source.c.event_id)\
-        .outerjoin(ContentRevision, ContentRevision.source_event_id == source.c.event_id)\
-        .where(*page_filters).order_by(sort_column.asc() if ascending else sort_column.desc()).limit(limit + 1).cte("timeline_page")
-    # OUTER JOIN retains the cursor for an empty page (including all-deleted channels).
-    boundary = select(visible_cursor.label("cursor"),
-        (anchor_sequence if anchor_sequence is not None else literal(0)).label("anchor_sequence")).cte("timeline_boundary")
-    page_sort = page.c.updated_sequence if after_updated_sequence is not None else page.c.sequence
-    rows = (await db.execute(select(page, boundary.c.cursor, boundary.c.anchor_sequence).select_from(
-        boundary.outerjoin(page, true())).order_by(page_sort.asc() if ascending else page_sort.desc()))).mappings().all()
     cursor = rows[0]["cursor"]
     if anchor_item is not None and rows[0]["anchor_sequence"] is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy tin được phép xem trong kênh")
@@ -590,20 +550,34 @@ async def read_chat_page(db: AsyncSession, user: User, room_id: UUID, channel: C
         history=([{"sequence": item["sequence"], "action": "send", "text": item["text"],
                    "created_at": item["created_at"].isoformat()},
                   *history_by_source.get(str(item["event_id"]), [])] if finished else None)) for item in ordered]
-    return ChatPage(messages=messages,
+    page = ChatPage(messages=messages,
                     next_before_sequence=(page_rows[0]["sequence"] if anchor_item is not None and page_rows else
                         page_rows[-1]["sequence"] if has_more and not ascending else None),
                     next_after_sequence=page_rows[-1]["sequence"] if has_more and (after_sequence is not None or anchor_item is not None) else None,
                     next_after_updated_sequence=page_rows[-1]["updated_sequence"] if has_more and after_updated_sequence is not None else None,
                     room_cursor=cursor)
-
+    page._changes_are_arrivals = is_arrival
+    if include_reactions:
+        page._reaction_summaries = {row["event_id"]: row["reaction_summaries"] for row in ordered}
+    return page
 
 @router.post("/messages", response_model=ChatSendOutput)
 async def send_chat(room_id: UUID, body: ChatSendInput,
                     user: User = Depends(current_user),
-                    db: AsyncSession = Depends(get_db)) -> ChatSendOutput:
-    is_host = await require_room_access(db, room_id, user.id)
-    room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update())).one()
+                    db: AsyncSession = request_db) -> ChatSendOutput:
+    await require_room_access(db, room_id, user.id)
+    room = (await db.scalars(select(Room).where(Room.id == room_id).with_for_update()
+                            .execution_options(populate_existing=True))).one()
+    # Legacy callers also reach this service directly. Membership may have been
+    # revoked while the send waited behind a moderator command on the room lock.
+    access = await load_chat_access(db, room_id, user.id, fresh=True)
+    return await send_chat_locked(room_id, body, user, db, access)
+
+
+async def send_chat_locked(room_id: UUID, body: ChatSendInput, user: User,
+                           db: AsyncSession, access: ChatAccess) -> ChatSendOutput:
+    """Called only with a room lock and context loaded after that lock."""
+    room, is_host = access.room, access.is_host
     request = body.model_dump(mode="json", exclude={"client_request_id"})
     prior = await db.scalar(select(GameEvent).where(
         GameEvent.room_id == room_id, GameEvent.client_request_id == body.client_request_id))
@@ -613,22 +587,20 @@ async def send_chat(room_id: UUID, body: ChatSendInput,
         return ChatSendOutput(event_id=prior.id, repeated=True)
     if room.status == "finished" or room.is_paused:
         raise HTTPException(status_code=409, detail="Không thể gửi chat lúc này")
-    if not is_host:
-        mute = await db.get(ChatMute, (room_id, user.id))
-        if mute and mute.is_muted:
-            raise HTTPException(status_code=403, detail="Quản trò đã tạm chặn quyền gửi chat")
+    if access.is_muted:
+        raise HTTPException(status_code=403, detail="Quản trò đã tạm chặn quyền gửi chat")
     await check_chat_rate(db, room_id, user.id, 0 if is_host else int(policy_for(room)["slow_mode_seconds"]))
     team_label = None
     participant_id = None
     recipients: list[str] = []
     if body.channel == "common":
-        role_state = None if is_host else await role_for(db, room_id, user.id)
+        role_state = access.role_state
         if not (common_writable(room) if is_host else player_common_writable(room, role_state)):
             raise HTTPException(status_code=403, detail="Không có quyền gửi chat chung lúc này")
     elif body.channel == "team":
         if room.status != "playing" or not (room.phase_type == "night" or policy_for(room)["team_send_in_day"]):
             raise HTTPException(status_code=403, detail="Chat đội chưa mở ở pha này")
-        roster = await team_roster(db, room)
+        roster = await team_roster(db, room, access=access)
         if is_host:
             team_label = body.team_label
             if not team_label or team_label not in roster:
@@ -636,7 +608,7 @@ async def send_chat(room_id: UUID, body: ChatSendInput,
         else:
             if body.team_label is not None:
                 raise HTTPException(status_code=403, detail="Không được chọn đội chat")
-            role_state = await role_for(db, room_id, user.id)
+            role_state = access.role_state
             if not team_writable(room, role_state):
                 raise HTTPException(status_code=403, detail="Không có quyền gửi chat đội")
             team_label = role_state[0]["team_chat_label"]
@@ -654,7 +626,7 @@ async def send_chat(room_id: UUID, body: ChatSendInput,
         else:
             if body.participant_user_id is not None:
                 raise HTTPException(status_code=403, detail="Không được chọn cuộc trò chuyện của người khác")
-            role_state = await role_for(db, room_id, user.id)
+            role_state = access.role_state
             if not await host_writable(db, room, user.id, role_state):
                 raise HTTPException(status_code=403, detail="Role không được nhắn quản trò lúc này")
             participant_id = user.id

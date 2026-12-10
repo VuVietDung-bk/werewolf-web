@@ -1,0 +1,90 @@
+{
+  "result": "pass",
+  "provenance": {
+    "backend_source_sha256": "e962f3894518ce74726d067bf0bb9046865649cd217f8bc1d9c6842c2e196b0b",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "stages": [
+    {
+      "stage": "policy",
+      "report": "sql-7-canonical-policy-native-tests-v3-20261207-policy.json",
+      "sha256": "096777fc3d914bfdd368259cd02a188930917ff3a51025d3f9e1e19cac218d23",
+      "execution": {
+        "state": "exited",
+        "pid": 36456,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-native-tests-v3-20261207-policy.json",
+        "elapsed_seconds": 2.691,
+        "argv_sha256": "339234ab3514c8aba8171e4c0788968eb02ca314b4077b9153b9679f4c3268e1"
+      },
+      "checks": 24
+    },
+    {
+      "stage": "proxy-RR",
+      "report": "sql-7-canonical-policy-native-tests-v3-20261207-proxy-RR.json",
+      "sha256": "fd76e300570ef9e0ddcafd5b0c663d40d359c3611deed36c379429c2679de209",
+      "execution": {
+        "state": "exited",
+        "pid": 36499,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-native-tests-v3-20261207-proxy-RR.json",
+        "elapsed_seconds": 4.68,
+        "argv_sha256": "7e09442e4db41722e97dcf9450c24a687727296f9df77f3fa231145249530f03"
+      },
+      "checks": 7
+    },
+    {
+      "stage": "proxy-room",
+      "report": "sql-7-canonical-policy-native-tests-v3-20261207-proxy-room.json",
+      "sha256": "89d623385400add215768f8e1d3885d2896b3f0c56f9d634957466ef6713cbfe",
+      "execution": {
+        "state": "exited",
+        "pid": 36540,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-native-tests-v3-20261207-proxy-room.json",
+        "elapsed_seconds": 9.27,
+        "argv_sha256": "f89c41d81fa5783efd5b8799585d7e9931d75c54a85594c5c88c3b4ac32f5a7b"
+      },
+      "checks": 10
+    },
+    {
+      "stage": "extra",
+      "report": "sql-7-canonical-policy-native-tests-v3-20261207-extra.json",
+      "sha256": "15ed58b39e84734a587b561b7dd08375fff05f8a764545993ab75e939649eb3f",
+      "execution": {
+        "state": "exited",
+        "pid": 36623,
+        "returncode": 0,
+        "report": "sql-7-canonical-policy-native-tests-v3-20261207-extra.json",
+        "elapsed_seconds": 0.219,
+        "argv_sha256": "fb27bde63190e7c03a86f1134575d8f3cdffc9ed60f630c1d004b3c2958cf482"
+      },
+      "checks": 6
+    }
+  ],
+  "source_unchanged": true,
+  "capacity_qualified": false
+}

@@ -1,0 +1,60 @@
+{
+  "result": "pass",
+  "checks": [
+    "full assessment accepts actual normal2 exit0 bound to its case and records exit-artifact SHA",
+    "full assessment rejects missing exit despite complete healthy raw and8valid sidecars",
+    "full assessment rejects actual case context with exit7 despite green raw",
+    "reject unknown exit in formal exit evidence",
+    "reject boolean false in formal exit evidence",
+    "reject running process in formal exit evidence",
+    "reject wrong report in formal exit evidence",
+    "reject invalid PID in formal exit evidence",
+    "reject too short in formal exit evidence",
+    "reject bad argv digest in formal exit evidence",
+    "reject symlinked exit artifact",
+    "legacy contracts keep their historical scope, new required policy is explicit",
+    "actual raw and observed-exit artifacts remain byte-identical"
+  ],
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "original_artifact_sha256": {
+    "sql-7-pg1425-diagnostic-20261210-normal100-normal.json": "8c20dce2f38c595293e985bc84ba2988dda99c301fb7c732730e634cb26d30e9",
+    "sql-7-pg1425-diagnostic-20261210-normal100-normal-exit.json": "79170ca360b35fb4584b3b36c21a32b13a39435fbd687443af67134ed2a4b432"
+  },
+  "sources_sha256": {
+    "checkpoint_g_execution.py": "1a5d6a27d7e6c248531e8ff9b2908aa1cb8f769b9838cd0a59d4f317e8a09584",
+    "assess_checkpoint_sql6.py": "0d5df3b94bd87dab1ff30b4722ffa0099d23515ed34e75fa96839c66b4cca580",
+    "assess_checkpoint_scale.py": "4dbb18bbdde729fa6055b15833ee9d5ce9a0a173ca1f730d0fab65fed1a49421",
+    "check_checkpoint_execution_gate.py": "8e59b79b503762e2638bcb995d90dc1a1d4620100a339ddae9af9058c1832596"
+  },
+  "guard_controller_sha256": "4f7f3951f93ce21a1322be59c7dd816b21c9dde5c8737b84d8d65e592a80739d",
+  "actual_case_input": "PG14.25 current normal100,241db6/SDK8fb1/API8x20; original guard logic unchanged, only artifact binding/path/metadata adapted",
+  "limits": [
+    "Offline formal-gate regression; no measured workload, API, DB, UI or numeric threshold changed."
+  ]
+}

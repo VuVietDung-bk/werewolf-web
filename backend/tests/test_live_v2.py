@@ -162,7 +162,7 @@ def test_policy_epoch_only_resyncs_affected_actor():
     asyncio.run(run())
 
 
-@pytest.mark.parametrize('revoke', ['kick', 'team'])
+@pytest.mark.parametrize('revoke', ['kick', 'team', 'role', 'logout'])
 def test_pending_frame_is_rechecked_after_loading_before_send(monkeypatch, revoke):
     async def run():
         async with match() as (clients, ids, base, _room_id):
@@ -183,13 +183,20 @@ def test_pending_frame_is_rechecked_after_loading_before_send(monkeypatch, revok
                     await asyncio.wait_for(loaded.wait(), timeout=2)
                     if revoke == 'kick':
                         await post(host, base + f'/players/{ids[1]}/kick', command(reason='Queued revoke'))
+                    elif revoke == 'logout':
+                        assert (await a.post('/api/auth/logout', headers={'Origin': ORIGIN})).status_code == 204
+                    elif revoke == 'role':
+                        assignment = (await a.get(base+'/roles/my-assignment')).json()
+                        roles = (await host.get(base+'/role-catalog')).json()['roles']
+                        target = next(role for role in roles if role['id'] != assignment['role']['id'])
+                        await post(host, base + f'/game/players/{ids[1]}/actions', command(action='change_role', role_id=target['id']))
                     else:
                         await post(host, base + f'/game/players/{ids[1]}/actions', command(action='change_team', text='Changed before send'))
                     release.set()
                     frame = await socket.frame()
-                    if revoke == 'team':
+                    if revoke in ('team', 'role'):
                         assert frame == {'type': 'resync_required'};frame = await socket.frame()
-                    assert frame['code'] == (4403 if revoke == 'kick' else 4409)
+                    assert frame['code'] == {'kick':4403, 'team':4409, 'role':4409, 'logout':4401}[revoke]
             finally:
                 release.set();await socket.close()
     asyncio.run(run())

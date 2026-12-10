@@ -3,6 +3,8 @@
 import os
 from collections.abc import AsyncIterator
 
+from app.db.pool_config import PoolSettings
+from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 
@@ -19,8 +21,7 @@ _session_factory: async_sessionmaker[AsyncSession] | None = None
 def session_factory() -> async_sessionmaker[AsyncSession]:
     global _session_factory
     if _session_factory is None:
-        engine = create_async_engine(database_url(), pool_pre_ping=True, pool_size=10,
-                                     max_overflow=10, hide_parameters=True)
+        engine = create_async_engine(database_url(), **PoolSettings.from_env().engine_options())
         _session_factory = async_sessionmaker(engine, expire_on_commit=False)
     return _session_factory
 
@@ -28,3 +29,9 @@ def session_factory() -> async_sessionmaker[AsyncSession]:
 async def get_db() -> AsyncIterator[AsyncSession]:
     async with session_factory()() as db:
         yield db
+
+
+# All HTTP consumers share one function-scoped session. FastAPI completes
+# response serialization before closing it, then sends bytes without a DB lease.
+# Streams/background jobs must open their own bounded session if added later.
+request_db = Depends(get_db, scope="function")

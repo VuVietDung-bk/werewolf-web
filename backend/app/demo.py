@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import COOKIE_NAME, SESSION_DAYS, new_session, secure_cookie
 from app.db.models import Room, RoomMember, User
-from app.db.session import get_db
+from app.db.session import request_db
 
 router = APIRouter(prefix="/api/dev/demo", tags=["local demo"])
 MANIFEST = Path(__file__).resolve().parents[2] / ".local-demo.json"
@@ -78,14 +78,14 @@ async def demo_info(db: AsyncSession, manifest: dict) -> DemoInfo:
 
 @router.get("", response_model=DemoInfo)
 async def get_demo(x_demo_key: str | None = Header(default=None),
-                   db: AsyncSession = Depends(get_db)) -> DemoInfo:
+                   db: AsyncSession = request_db) -> DemoInfo:
     return await demo_info(db, read_demo(x_demo_key))
 
 
 @router.post("/switch", response_model=DemoActor)
 async def switch_demo(body: SwitchInput, response: Response,
                       x_demo_key: str | None = Header(default=None),
-                      db: AsyncSession = Depends(get_db)) -> DemoActor:
+                      db: AsyncSession = request_db) -> DemoActor:
     info = await demo_info(db, read_demo(x_demo_key))
     actor = next((item for item in info.actors if item.id == body.actor_id), None)
     if actor is None:

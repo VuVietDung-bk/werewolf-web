@@ -37,13 +37,13 @@ Mọi lệnh mới kiểm tra request ID với actor/nội dung, lấy room lock
 ## Triển khai và rollback
 
 1. Sao lưu theo quy trình hiện có. Dừng API/worker và các tác vụ ghi dữ liệu phòng.
-2. Đặt đúng `DATABASE_URL`, chạy `.venv/bin/alembic -c backend/alembic.ini upgrade head` tới `0033_notice_timeline`.
+2. Đặt đúng `DATABASE_URL`, chạy `.venv/bin/alembic -c backend/alembic.ini upgrade head`. Head hiện tại là **0034_vote_visibility**, bao gồm `0033_notice_timeline` của lượt Thông báo này; áp dụng thêm [quy trình hiện tại và guard rollback G.4](../checkpoint-g/source-review.md#quyết-định-rollback).
 3. Triển khai lại API và frontend cùng phiên bản, rồi khởi động dịch vụ.
 4. Kiểm tra gửi thông báo ở sảnh, quyền player, sửa/xóa, lịch chuyển pha và badge bằng hai tài khoản.
 
 Backfill chạy trong transaction; dùng các batch 500 dòng để giới hạn bộ nhớ. Cần đo thời gian trên bản sao dữ liệu thật trước triển khai lớn. Khóa cursor và dependency không đổi.
 
-Rollback cần dừng writer, triển khai mã cũ và downgrade về `0032_message_reactions`. Downgrade bỏ projection/mốc đọc Thông báo và cột version; không xóa sự kiện, revision, lịch hay dữ liệu người chơi. Nâng lại dựng được cùng projection, bao gồm sửa toàn văn. UI cũ vẫn diễn giải tin có cấu trúc theo định dạng cũ, nên có thể không hiển thị toàn văn đã sửa giống UI mới; nhật ký vẫn giữ nội dung đầy đủ. Không coi rollback là hoàn nguyên các quyết định công khai đã xảy ra.
+Rollback phần Thông báo từ schema 0033 về `0032_message_reactions` cần dừng toàn bộ writer, hạ schema rồi mới khởi động artifact tương thích. **Nếu DB đã ở 0034 và có vòng vote public thì không được hạ qua 0033:** guard vote từ chối nguyên tử; giữ schema và sửa tiến. Artifact rollback phải giữ quyền/giao thức v2 và bản sửa chat G.4, không khởi động binary cũ tùy ý. Downgrade 0033 bỏ projection/mốc đọc Thông báo và cột version; không xóa sự kiện, revision, lịch hay dữ liệu người chơi. Nâng lại dựng được cùng projection, bao gồm sửa toàn văn. UI cũ vẫn diễn giải tin có cấu trúc theo định dạng cũ, nên có thể không hiển thị toàn văn đã sửa giống UI mới; nhật ký vẫn giữ nội dung đầy đủ. Không coi rollback là hoàn nguyên các quyết định công khai đã xảy ra.
 
 ## Kiểm chứng
 

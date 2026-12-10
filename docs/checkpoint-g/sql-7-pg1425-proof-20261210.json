@@ -1,0 +1,82 @@
+{
+  "result": "pass",
+  "provenance": {
+    "backend_source_sha256": "241db626aa626ad3cb24848800973d8529e4d365d641fb8c1374ff3bc40d883c",
+    "runner_source_sha256": "8fb1d5443ec817fe2e703fefb113ba803a69af2770d1647036ce45065a8a8c12",
+    "python": "3.10.12",
+    "dependencies": {
+      "SQLAlchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "fastapi": "0.144.0",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9",
+      "websockets": "16.1.1",
+      "playwright": "1.40.0",
+      "anyio": "4.15.1",
+      "sniffio": "1.3.1",
+      "uvloop": "0.23.0"
+    },
+    "cpu_affinity_count": 20,
+    "configured_cgroup_limits": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "9223372036854771712"
+    },
+    "frontend_build_sha256": "254461045ed8c1e5ced05c428b2c5e7dd160d575b827a580530d249f5b4cd5fd",
+    "frontend_asset_count": 37,
+    "node_version": "v22.12.0"
+  },
+  "artifacts": [
+    {
+      "label": "recovery",
+      "file": "sql-7-pg1425-proof-20261210-recovery.json",
+      "sha256": "a27bdeb757e711af292fe85f821367c4f2e9439a9574617da8c7a851e647a143",
+      "checks": 21,
+      "execution": {
+        "state": "exited",
+        "pid": 24862,
+        "returncode": 0,
+        "report": "sql-7-pg1425-proof-20261210-recovery.json",
+        "elapsed_seconds": 48.866,
+        "argv_sha256": "4802c6aa625d6f0fe6f57e95d4ac282c85078aa62597cc54697628305138366b"
+      }
+    },
+    {
+      "label": "browser",
+      "file": "sql-7-pg1425-proof-20261210-browser.json",
+      "sha256": "1455a79bd9b73d7c16d0935cc3e16f67304a1070c878bed0ee088f53e470d34f",
+      "checks": 19,
+      "execution": {
+        "state": "exited",
+        "pid": 26620,
+        "returncode": 0,
+        "report": "sql-7-pg1425-proof-20261210-browser.json",
+        "elapsed_seconds": 58.485,
+        "argv_sha256": "2f81ae1f50d84751cb5ba871bf9d8c2e82c6d754316d28337229a1567742a0b1"
+      }
+    },
+    {
+      "label": "negative",
+      "file": "sql-7-pg1425-proof-20261210-negative.json",
+      "sha256": "c1cd44cc33cd632ab841857ae82f66a7aba9698ddf5b6647a09c45528caa6d40",
+      "checks": 30,
+      "execution": {
+        "state": "exited",
+        "pid": 27804,
+        "returncode": 0,
+        "report": "sql-7-pg1425-proof-20261210-negative.json",
+        "elapsed_seconds": 0.186,
+        "argv_sha256": "93e77903cb80695e6c03a774c31cc5e3d1148d0210c5b800a0d2c7584766cd8b"
+      }
+    }
+  ],
+  "matching_fault_proof": "sql-7-pg1425-proof-20261210-recovery.json",
+  "matching_fault_proof_sha256": "a27bdeb757e711af292fe85f821367c4f2e9439a9574617da8c7a851e647a143",
+  "websocket_routing": "room-hash",
+  "native_tests": "sql-7-canonical-policy-native-tests-v3-20261207.json",
+  "source_unchanged": true,
+  "postgresql_runtime_version": "14.25 (Ubuntu 14.25-0ubuntu0.22.04.2)",
+  "owned_fixture": "sql-7-owned200-fixture-pg1425-20261210.json",
+  "capacity_qualified": false
+}
