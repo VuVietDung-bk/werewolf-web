@@ -1,0 +1,20 @@
+# Include alongside the existing /api proxy configuration. These locations only
+# raise the body limit for role-library file traffic, never chat/vote endpoints.
+location = /api/role-library/imports/preview {
+    client_max_body_size 34m;
+    client_body_timeout 30s;
+    proxy_request_buffering off;
+    proxy_read_timeout 75s;
+    proxy_pass http://api:8000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+location = /api/role-library/icons {
+    client_max_body_size 1m;
+    client_body_timeout 30s;
+    proxy_request_buffering off;
+    proxy_read_timeout 75s;
+    proxy_pass http://api:8000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}

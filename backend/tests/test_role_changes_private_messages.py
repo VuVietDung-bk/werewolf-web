@@ -34,7 +34,7 @@ def test_role_changes_and_private_messages() -> None:
                     response = await post(client, "/api/auth/guest", {"display_name": name})
                     assert response.status_code == 200
                     user_ids.append(response.json()["id"])
-                created = await post(host, "/api/rooms", {"name": "Đổi role và tin riêng", "seat_limit": 2})
+                created = await post(host, "/api/rooms", {"name": "Đổi role, tin riêng", "seat_limit": 2})
                 assert created.status_code == 201
                 room_id, code = created.json()["id"], created.json()["code"]
                 base = f"/api/rooms/{room_id}"
@@ -47,7 +47,7 @@ def test_role_changes_and_private_messages() -> None:
                         "seer_result": faction, "team_chat_label": team,
                         "role_kind": "passive", "quantity": 1})).status_code == 201
                 assert (await host.patch(f"{base}/settings", json={
-                    "name": "Đổi role và tin riêng", "seat_limit": 2, "registration_open": False},
+                    "name": "Đổi role, tin riêng", "seat_limit": 2, "registration_open": False},
                     headers={"Origin": ORIGIN})).status_code == 200
                 assert (await post(host, f"{base}/roles/distribute-random")).status_code == 200
                 original = (await service_get(target,f"{base}/roles/my-assignment")).json()["role"]

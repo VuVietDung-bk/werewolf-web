@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import type { Role } from '../api'
 import { builtinIconUrl, roleIconUrl } from '../roleIcons'
 
-export default function RoleIcon({ role, roomId, size = 48 }: {
+export default function RoleIcon({ role, roomId, srcOverride, size = 48 }: {
   role: Pick<Role, 'name' | 'faction_label' | 'icon_key' | 'icon_id'>
-  roomId: string
+  roomId?: string
+  srcOverride?: string
   size?: number
 }) {
-  const src = roleIconUrl(role, roomId)
+  const src = srcOverride ?? roleIconUrl(role, roomId ?? '')
   const generic = builtinIconUrl('generic')
   const [fallback, setFallback] = useState<'primary' | 'generic' | 'symbol'>('primary')
   useEffect(() => setFallback('primary'), [src])
@@ -16,6 +17,6 @@ export default function RoleIcon({ role, roomId, size = 48 }: {
       aria-hidden="true">✦</span>
   }
   return <img className="role-icon" src={fallback === 'generic' ? generic : src}
-    width={size} height={size} alt="" aria-hidden="true"
+    width={size} height={size} loading="lazy" alt="" aria-hidden="true"
     onError={() => setFallback(fallback === 'primary' && src !== generic ? 'generic' : 'symbol')} />
 }

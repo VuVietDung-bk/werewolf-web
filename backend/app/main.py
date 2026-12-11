@@ -5,8 +5,10 @@ import logging
 import os
 import time
 
+from fastapi.exceptions import RequestValidationError
+from app.validation import validation_error_response
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, WebSocket
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 
@@ -16,9 +18,12 @@ from app.auth import (
     websocket_user,
 )
 from app.db.models import Session, User
+from app.names import ShortName
 from app.db.session import request_db, session_factory
 from app.db.pool_config import PoolSettings
 from app.rooms import router as rooms_router
+from app.role_library import router as role_library_router, file_jobs_in_progress
+from app.room_role_library import router as room_role_library_router
 from app.roles import router as roles_router
 from app.channels import router as channels_router
 from app.chat_timeline import router as chat_timeline_router
@@ -70,6 +75,7 @@ class WebSocketPathFilter(logging.Filter):
 
 
 logging.getLogger("uvicorn.error").addFilter(WebSocketPathFilter())
+app.add_exception_handler(RequestValidationError,validation_error_response)
 app.include_router(vote_channel_router)
 app.include_router(channels_router)
 app.include_router(chat_timeline_router)
@@ -79,6 +85,8 @@ app.include_router(reactions_router)
 app.include_router(live_v2_router)
 app.include_router(rooms_router)
 app.include_router(roles_router)
+app.include_router(role_library_router)
+app.include_router(room_role_library_router)
 app.include_router(draft_router)
 app.include_router(icons_router)
 app.include_router(player_state_router)
@@ -95,7 +103,7 @@ app.include_router(transcript_router)
 
 
 class GuestInput(BaseModel):
-    display_name: str = Field(min_length=1, max_length=80)
+    display_name: ShortName
 
 
 class IdentityOutput(BaseModel):
@@ -114,6 +122,7 @@ async def metrics(request: Request) -> Response:
     if not token or not hmac.compare_digest(supplied, f"Bearer {token}"):
         raise HTTPException(status_code=404)
     output = http_metrics.render()
+    output += gauge("ma_soi_role_library_file_jobs", "Admitted role file jobs in this API process (maximum 1)", file_jobs_in_progress())
     output += gauge("ma_soi_websocket_connections", "Active room WebSocket connections in this API process",
                     sum(len(feed.connections) for source in (hub, delivery_hub) for feed in source.feeds.values()))
     output += gauge("ma_soi_websocket_rooms", "Room feeds in this API process", len(hub.feeds.keys() | delivery_hub.feeds.keys()))

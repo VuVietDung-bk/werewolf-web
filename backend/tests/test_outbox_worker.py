@@ -55,7 +55,7 @@ def test_outbox_retries_and_websocket_reconciles_without_worker(monkeypatch) -> 
                 room_id = room["id"]
                 first_sequence = room["version"]
                 changed = await host.patch(f"/api/rooms/{room_id}/settings", json={
-                    "name": "Outbox recovery updated", "seat_limit": 2,
+                    "name": "Outbox recovered", "seat_limit": 2,
                     "registration_open": True}, headers={"Origin": ORIGIN})
                 assert changed.status_code == 200
                 expected_sequence = changed.json()["version"]
@@ -114,7 +114,7 @@ def test_outbox_retries_and_websocket_reconciles_without_worker(monkeypatch) -> 
                 try:
                     await asyncio.sleep(0.05)
                     newer = await host.patch(f"/api/rooms/{room_id}/settings", json={
-                        "name": "Recovered without Redis", "seat_limit": 2,
+                        "name": "Recovered no Redis", "seat_limit": 2,
                         "registration_open": True}, headers={"Origin": ORIGIN})
                     assert newer.status_code == 200
                     await asyncio.wait_for(socket.ready.wait(), timeout=2)

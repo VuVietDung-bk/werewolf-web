@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 from starlette.concurrency import run_in_threadpool
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import current_identity, current_user, require_room_access
+from app.auth import current_user, require_room_access
 from app.db.events import append_event
 from app.db.models import RoleIcon, User
 from app.db.session import request_db
@@ -53,7 +53,16 @@ def normalize_icon(raw: bytes, declared_type: str) -> tuple[bytes, int, int]:
         raise HTTPException(status_code=415, detail="Không đọc được ảnh hợp lệ") from None
 
 
-@router.post("", response_model=IconOutput, status_code=201)
+async def room_icon_slot(user: User = Depends(current_user),db: AsyncSession = request_db):
+    # Imported lazily: the library reuses this module's image normalizer.
+    from app.role_library import upload_slot
+    await db.close()
+    async with upload_slot():
+        yield
+
+
+@router.post("", response_model=IconOutput, status_code=201,
+             dependencies=[Depends(room_icon_slot,scope='function')])
 async def upload_icon(room_id: UUID, request: Request, user: User = Depends(current_user),
                       db: AsyncSession = request_db) -> IconOutput:
     actor_id = user.id
@@ -64,20 +73,14 @@ async def upload_icon(room_id: UUID, request: Request, user: User = Depends(curr
     declared_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if declared_type not in ACCEPTED_FORMATS:
         raise HTTPException(status_code=415, detail="Chỉ nhận PNG, WebP hoặc JPEG")
-    payload = bytearray()
-    async for chunk in request.stream():
-        payload.extend(chunk)
-        if len(payload) > MAX_UPLOAD_BYTES:
-            raise HTTPException(status_code=413, detail="Icon tối đa 1 MiB")
-    if not payload:
-        raise HTTPException(status_code=422, detail="Tệp ảnh rỗng")
+    from app.role_library import read_bounded
+    payload=await read_bounded(request,MAX_UPLOAD_BYTES)
     image_bytes, width, height = await run_in_threadpool(normalize_icon, bytes(payload), declared_type)
     if len(image_bytes) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Icon sau xử lý vượt quá 1 MiB")
-    await locked_host_room(db, room_id, actor_id)
-    identity = await current_identity(request, db)
-    if identity[0].id != actor_id:
-        raise HTTPException(status_code=401, detail="Phiên tải icon đã thay đổi")
+    from app.role_library import recheck
+    await recheck(request,db,actor_id)
+    await locked_host_room(db,room_id,actor_id)
     count, stored_bytes = (await db.execute(select(
         func.count(RoleIcon.id), func.coalesce(func.sum(func.octet_length(RoleIcon.image_bytes)), 0)
     ).where(RoleIcon.room_id == room_id))).one()

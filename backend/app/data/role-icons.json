@@ -1,0 +1,164 @@
+{
+  "auto": {
+    "label": "Tự chọn theo role/phe",
+    "version": 1,
+    "path": "/assets/v1/role-generic-v1-128.png",
+    "fallback": "generic"
+  },
+  "generic": {
+    "label": "Role tự tạo",
+    "version": 1,
+    "path": "/assets/v1/role-generic-v1-128.png",
+    "fallback": "generic"
+  },
+  "village": {
+    "label": "Làng",
+    "version": 1,
+    "path": "/assets/v1/role-village-v1-128.png",
+    "fallback": "generic"
+  },
+  "wolf": {
+    "label": "Sói",
+    "version": 1,
+    "path": "/assets/v1/role-wolf-v1-128.png",
+    "fallback": "generic"
+  },
+  "neutral": {
+    "label": "Trung lập",
+    "version": 1,
+    "path": "/assets/v1/role-neutral-v1-128.png",
+    "fallback": "generic"
+  },
+  "seer": {
+    "label": "Tiên Tri",
+    "version": 1,
+    "path": "/assets/v1/role-seer-v1-128.png",
+    "fallback": "generic"
+  },
+  "hunter": {
+    "label": "Xạ thủ",
+    "version": 1,
+    "path": "/assets/v1/role-hunter-v1-128.png",
+    "fallback": "generic"
+  },
+  "potion": {
+    "label": "Phù thủy / hồi phục",
+    "version": 1,
+    "path": "/assets/v1/role-potion-v1-128.png",
+    "fallback": "generic"
+  },
+  "guardian": {
+    "label": "Bảo vệ",
+    "version": 2,
+    "path": "/assets/v2/role-guardian-v2-128.png",
+    "fallback": "generic"
+  },
+  "trap": {
+    "label": "Thợ săn",
+    "version": 2,
+    "path": "/assets/v2/role-trap-v2-128.png",
+    "fallback": "generic"
+  },
+  "alpha": {
+    "label": "Sói đầu đàn",
+    "version": 2,
+    "path": "/assets/v2/role-alpha-v2-128.png",
+    "fallback": "generic"
+  },
+  "mask": {
+    "label": "Sói ngụy trang",
+    "version": 2,
+    "path": "/assets/v2/role-mask-v2-128.png",
+    "fallback": "generic"
+  },
+  "jester": {
+    "label": "Kẻ chán đời",
+    "version": 2,
+    "path": "/assets/v2/role-jester-v2-128.png",
+    "fallback": "generic"
+  },
+  "killer": {
+    "label": "Sát nhân",
+    "version": 2,
+    "path": "/assets/v2/role-killer-v2-128.png",
+    "fallback": "generic"
+  },
+  "elder": {
+    "label": "Già làng",
+    "version": 2,
+    "path": "/assets/v2/role-elder-v2-128.png",
+    "fallback": "generic"
+  },
+  "mayor": {
+    "label": "Trưởng làng",
+    "version": 2,
+    "path": "/assets/v2/role-mayor-v2-128.png",
+    "fallback": "generic"
+  },
+  "doctor": {
+    "label": "Bác sĩ",
+    "version": 2,
+    "path": "/assets/v2/role-doctor-v2-128.png",
+    "fallback": "generic"
+  },
+  "watchman": {
+    "label": "Người gác đêm",
+    "version": 2,
+    "path": "/assets/v2/role-watchman-v2-128.png",
+    "fallback": "generic"
+  },
+  "frost": {
+    "label": "Sói băng",
+    "version": 2,
+    "path": "/assets/v2/role-frost-v2-128.png",
+    "fallback": "generic"
+  },
+  "survivor": {
+    "label": "Kẻ sống sót",
+    "version": 2,
+    "path": "/assets/v2/role-survivor-v2-128.png",
+    "fallback": "generic"
+  },
+  "investigator": {
+    "label": "Điều tra viên",
+    "version": 2,
+    "path": "/assets/v2/role-investigator-v2-128.png",
+    "fallback": "generic"
+  },
+  "celebrity": {
+    "label": "Người nổi tiếng",
+    "version": 2,
+    "path": "/assets/v2/role-celebrity-v2-128.png",
+    "fallback": "generic"
+  },
+  "matchmaker": {
+    "label": "Người kết nối",
+    "version": 2,
+    "path": "/assets/v2/role-matchmaker-v2-128.png",
+    "fallback": "generic"
+  },
+  "knight": {
+    "label": "Hiệp sĩ",
+    "version": 2,
+    "path": "/assets/v2/role-knight-v2-128.png",
+    "fallback": "generic"
+  },
+  "cub": {
+    "label": "Sói con",
+    "version": 2,
+    "path": "/assets/v2/role-cub-v2-128.png",
+    "fallback": "generic"
+  },
+  "devourer": {
+    "label": "Sói ăn xác",
+    "version": 2,
+    "path": "/assets/v2/role-devourer-v2-128.png",
+    "fallback": "generic"
+  },
+  "arsonist": {
+    "label": "Kẻ phóng hỏa",
+    "version": 2,
+    "path": "/assets/v2/role-arsonist-v2-128.png",
+    "fallback": "generic"
+  }
+}

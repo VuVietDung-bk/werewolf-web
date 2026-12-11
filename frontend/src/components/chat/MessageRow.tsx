@@ -27,7 +27,7 @@ export default function MessageRow({ item, grouped, canEdit, canReact, busy, onR
     {grouped ? <time className="u3-compact-time" dateTime={item.createdAt} title={new Date(item.createdAt).toLocaleString('vi-VN')}>{time}</time>
       : <span className="u3-avatar" aria-hidden="true">{item.isHost ? '☾' : item.authorName.slice(0,1).toUpperCase()}</span>}
     <div className="u3-message-content">
-      {!grouped && <div className="u3-message-heading"><strong>{item.authorName}</strong>{item.isHost && <span className="chat-host-badge">Quản trò</span>}
+      {!grouped && <div className="u3-message-heading"><strong title={item.authorName}>{item.authorName}</strong>{item.isHost && <span className="chat-host-badge">Quản trò</span>}
         {item.kind === 'private' && <small>Tin gửi riêng</small>}<time dateTime={item.createdAt} title={new Date(item.createdAt).toLocaleString('vi-VN')}>{time}</time></div>}
       <p>{item.deleted ? 'Tin nhắn đã xóa' : item.text}{item.editedAt && !item.deleted && <small> · đã sửa</small>}</p>
       {Boolean(item.original?.reactions?.length)&&<div className="u3-reactions" role="group" aria-label="Reaction của tin nhắn">

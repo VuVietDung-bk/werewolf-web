@@ -1,3 +1,5 @@
+const shortName=value=>Array.from(value.normalize('NFC')).slice(0,20).join('');
+const nameLength=value=>Array.from(value.normalize('NFC')).length;
 'use strict';
 
 // A local design prototype. All rooms and outcomes below are fictional.
@@ -74,7 +76,7 @@ function joinForm(inline=false) {
   const id = inline ? 'entry' : 'join';
   return `<form class="form" id="${id}-form" data-intent="join" novalidate>
     ${!state.identity?`<div class="field"><label for="${id}-name">Tên hiển thị</label>
-      <input id="${id}-name" name="name" value="${esc(state.join.name)}" maxlength="80" autocomplete="nickname" required aria-describedby="${id}-name-error ${id}-name-help">
+      <input id="${id}-name" name="name" value="${esc(state.join.name)}" maxlength="40" autocomplete="nickname" required aria-describedby="${id}-name-error ${id}-name-help">
       <span class="helper" id="${id}-name-help">Phiên khách được lưu trên trình duyệt này.</span><span class="error" id="${id}-name-error"></span></div>`:
       `<p class="account-inline"><span class="avatar" aria-hidden="true">${esc(state.identity[0])}</span>Vào với tên <strong>${esc(state.identity)}</strong></p>`}
     <div class="field"><label for="${id}-code">Mã phòng</label><input id="${id}-code" name="code" class="code-input" value="${esc(state.join.code)}"
@@ -185,8 +187,8 @@ function openModal(kind, id) {
     dialogFrame('Vào bằng mã',joinForm(),'<button class="button secondary" type="button" data-action="close">Đóng</button><button class="button primary" type="submit" form="join-form">Vào phòng</button>');
   } else if (kind==='create') {
     dialogFrame('Tạo phòng',`<form class="form" id="create-form" data-intent="create" novalidate>
-      ${!state.identity?`<div class="field"><label for="create-name">Tên hiển thị</label><input id="create-name" name="name" maxlength="80" autocomplete="nickname" value="${esc(state.create.name||state.join.name)}" required aria-describedby="create-name-error"><span class="error" id="create-name-error"></span></div>`:''}
-      <div class="field"><div class="field-heading"><label for="create-room">Tên phòng</label><span id="create-room-count" class="character-count" aria-hidden="true">${state.create.room.length}/120</span></div><input id="create-room" name="room" maxlength="120" placeholder="Ví dụ: Phòng của Linh" value="${esc(state.create.room)}" required aria-describedby="create-room-limit create-room-error"><span id="create-room-limit" class="helper">Tối đa 120 ký tự.</span><span class="error" id="create-room-error"></span></div>
+      ${!state.identity?`<div class="field"><label for="create-name">Tên hiển thị</label><input id="create-name" name="name" maxlength="40" autocomplete="nickname" value="${esc(state.create.name||state.join.name)}" required aria-describedby="create-name-error"><span class="error" id="create-name-error"></span></div>`:''}
+      <div class="field"><div class="field-heading"><label for="create-room">Tên phòng</label><span id="create-room-count" class="character-count" aria-hidden="true">${nameLength(state.create.room)}/20</span></div><input id="create-room" name="room" maxlength="40" placeholder="Ví dụ: Phòng của Linh" value="${esc(state.create.room)}" required aria-describedby="create-room-limit create-room-error"><span id="create-room-limit" class="helper">Tối đa 20 ký tự.</span><span class="error" id="create-room-error"></span></div>
       <div class="field"><label for="create-seats">Số ghế người chơi</label><input id="create-seats" name="seats" type="number" min="2" max="30" value="${esc(state.create.seats)}" required aria-describedby="create-seats-help create-seats-error"><span id="create-seats-help" class="helper">Từ 2 đến 30. Quản trò không chiếm ghế.</span><span class="error" id="create-seats-error"></span></div>
       <p class="muted small">Bạn sẽ là quản trò và tự điều khiển kết quả ván.</p>${policy()}<div class="form-error" id="create-server-error" role="alert"></div></form>`,
       '<button class="button secondary" type="button" data-action="close">Đóng</button><button class="button primary" type="submit" form="create-form">Tạo phòng</button>');
@@ -282,8 +284,9 @@ document.addEventListener('input',(event)=>{
   const form=input.closest('form[data-intent]');
   if (!form) return;
   const intent=form.dataset.intent;
+  if(input.name==='name'||input.name==='room')input.value=shortName(input.value);
   state[intent][input.name]=input.type==='checkbox'?input.checked:input.value;
-  if (intent==='create' && input.name==='room') $('#create-room-count').textContent=`${input.value.length}/120`;
+  if (intent==='create' && input.name==='room') $('#create-room-count').textContent=`${nameLength(input.value)}/20`;
   if (input.name==='code') { state.join.code=input.value.toUpperCase(); input.value=state.join.code; }
   const error=$(`#${input.id}-error`); if (error) error.textContent=''; input.removeAttribute('aria-invalid');
 });

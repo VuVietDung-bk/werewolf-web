@@ -7,10 +7,28 @@ import { blankRole, loadRoleDraft, roleDraftKey, storeRoleDraft, type RoleDraft 
 
 const phaseName = (phase: string) => phase === 'day' ? 'ngày' : 'đêm'
 
-export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }: {
+type EditorProps = {
+  scope: string; ownerId: string; role: Role | null; roles: Role[]
+  uploadHelp?: string
+  iconUrl: (role: RoleDraft) => string
+  upload: (file: File) => Promise<{id: string}>
+  save: (draft: RoleDraft) => Promise<void>
+  onClose: () => void
+}
+export default function RoleEditorDialog({room, role, roles, onSaved, onClose}: {
   room: Room; role: Role | null; roles: Role[]; onSaved: () => Promise<void>; onClose: () => void
 }) {
-  const key = roleDraftKey(room.host_id, room.id, role?.id ?? 'new')
+  return <RoleEditorForm scope={room.id} ownerId={room.host_id} role={role} roles={roles} onClose={onClose}
+    iconUrl={draft => roleIconUrl(draft, room.id)}
+    upload={file => api(`/api/rooms/${room.id}/icons`,{method:'POST',body:file,headers:{'Content-Type':file.type}})}
+    save={async draft => {
+      await api(`/api/rooms/${room.id}/roles${role ? '/'+role.id : ''}`,{method:role?'PUT':'POST',body:jsonBody(draft)})
+      await onSaved()
+    }}/>
+}
+
+export function RoleEditorForm({scope, ownerId, role, roles, iconUrl, upload, save, onClose, uploadHelp}: EditorProps) {
+  const key = roleDraftKey(ownerId, scope, role?.id ?? 'new')
   const [draft, setDraft] = useState<RoleDraft>(() => loadRoleDraft(key) ?? (role ? { ...role } : blankRole))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -49,7 +67,7 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
     }
     setBusy(true)
     try {
-      const uploaded = await api<{ id: string }>(`/api/rooms/${room.id}/icons`, { method: 'POST', body: file, headers: { 'Content-Type': file.type } })
+      const uploaded = await upload(file)
       if (mounted.current) setDraft(current => ({ ...current, icon_key: 'upload', icon_id: uploaded.id }))
     } catch (cause) { if (mounted.current) setIconError(cause instanceof Error ? cause.message : 'Không tải được icon.') }
     finally { if (mounted.current) setBusy(false) }
@@ -74,9 +92,9 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
     try {
       // Quantity is edited at the library row; an old form draft must not overwrite it.
       const quantity = roles.find(item => item.id === role?.id)?.quantity ?? 0
-      await api<Role>(`/api/rooms/${room.id}/roles${role ? '/' + role.id : ''}`, { method: role ? 'PUT' : 'POST', body: jsonBody({ ...draft, quantity }) })
+      const {id: _id, ...clean} = draft as Role
+      await save({ ...clean, quantity })
       saveDraft.current = false; storeRoleDraft(key, null)
-      await onSaved()
       if (mounted.current) onClose()
     } catch (cause) {
       if (!mounted.current) return
@@ -116,12 +134,12 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
         </>}
         <label className="consent"><input type="checkbox" checked={draft.host_contact.reply_allowed} onChange={(event) => setDraft({ ...draft, host_contact: { ...draft.host_contact, reply_allowed: event.target.checked } })} />Được trả lời khi quản trò mở chat trước</label>
         <label className="consent"><input type="checkbox" checked={draft.host_contact.when_dead} onChange={(event) => setDraft({ ...draft, host_contact: { ...draft.host_contact, when_dead: event.target.checked } })} />Được liên hệ quản trò khi đã chết</label>
-<details className="role-icon-section"><summary><RoleIcon role={draft} roomId={room.id} size={32}/><span>Icon role · chọn hoặc tải ảnh</span></summary>
+<details className="role-icon-section"><summary><RoleIcon role={draft} srcOverride={iconUrl(draft)} size={32}/><span>Icon role · chọn hoặc tải ảnh</span></summary>
           <fieldset className="role-icon-picker"><legend>Icon role</legend>
             <div className="role-icon-choices">{ICON_CHOICES.map((choice) => <label key={choice.key} className={draft.icon_key === choice.key ? 'role-icon-choice selected' : 'role-icon-choice'}>
               <input type="radio" name="role-icon" checked={draft.icon_key === choice.key}
                 onChange={() => setDraft((current) => ({ ...current, icon_key: choice.key, icon_id: null }))} />
-              <img src={choice.key === 'auto' ? roleIconUrl({ ...draft, icon_key: 'auto' }, room.id) : builtinIconUrl(choice.key)} alt="" width={40} height={40} />
+              <img loading="lazy" src={choice.key === 'auto' ? iconUrl({ ...draft, icon_key: 'auto' }) : builtinIconUrl(choice.key)} alt="" width={40} height={40} />
               <span>{choice.label}</span>
             </label>)}</div>
             <label className="role-icon-upload">Tải icon từ máy (PNG/WebP/JPEG tĩnh, tối đa 1 MiB và 512 × 512 px)
@@ -129,8 +147,9 @@ export default function RoleEditorDialog({ room, role, roles, onSaved, onClose }
                 onChange={(event) => { void uploadIcon(event.target.files?.[0]); event.target.value = '' }} />
             </label>
             {draft.icon_key === 'upload' && draft.icon_id && <div className="role-icon-uploaded">
-              <img src={roleIconUrl(draft, room.id)} alt="Icon đã tải lên" width={48} height={48} />
+              <img loading="lazy" src={iconUrl(draft)} alt="Icon đã tải lên" width={48} height={48} />
               <span>Đang dùng icon đã tải lên</span></div>}
+            {uploadHelp && <p className="role-draft-hint">{uploadHelp}</p>}
             {iconError && <p className="role-field-error" role="alert">{iconError}</p>}
           </fieldset>
         </details>

@@ -80,12 +80,12 @@ Các trạng thái phòng `open`, `closed`, `drafting`, `assigned`, `playing`, `
 4. Thành công: tải quyền/phòng thật, vào đúng phòng và màn phù hợp. Không tạo một màn chào trung gian.
 5. Nếu tạo phiên thành công nhưng vào phòng bị từ chối: giữ danh tính vừa tạo và toàn bộ dữ liệu form; thử lại mã không tạo thêm phiên khách.
 
-Giữ giới hạn tên hiện tại 80 ký tự. Mã hiện phát có 12 ký tự nhưng UI hiện chấp nhận 8–16: không âm thầm siết còn đúng 12 và làm mất tương thích mã cũ. Chuẩn hóa đầu/cuối và chữ hoa theo backend; không tự sửa ký tự bên trong thành mã khác.
+Giới hạn tên người chơi 20 ký tự. Mã hiện phát có 12 ký tự nhưng UI hiện chấp nhận 8–16: không âm thầm siết còn đúng 12 và làm mất tương thích mã cũ. Chuẩn hóa đầu/cuối và chữ hoa theo backend; không tự sửa ký tự bên trong thành mã khác.
 
 ### 4.2 Quản trò tạo phòng
 
 1. Tạo phòng mở dialog tên phòng và số ghế; người chưa có phiên nhập thêm tên hiển thị.
-2. Giới hạn giữ nguyên: tên phòng tối đa 120 ký tự; hiện gợi ý giới hạn và bộ đếm `0/120` cạnh nhãn, cập nhật khi nhập. Tên phải có nội dung sau khi bỏ khoảng trắng đầu/cuối. 2–30 ghế; quản trò không chiếm ghế. Mặc định số ghế giữ 12 như hiện tại.
+2. Theo yêu cầu mới: tên phòng tối đa 20 ký tự; hiện gợi ý giới hạn và bộ đếm `0/20` cạnh nhãn, cập nhật khi nhập. Tên phải có nội dung sau khi bỏ khoảng trắng đầu/cuối. 2–30 ghế; quản trò không chiếm ghế. Mặc định số ghế giữ 12 như hiện tại.
 3. Nhắc quy định công bố sau trận trong phần có thể mở xem. Không tự thêm yêu cầu dữ liệu mới vào API tạo phòng.
 4. Tạo thành công vào sảnh của phòng đó; chuẩn bị role và mở/đóng đăng ký tiếp tục làm trong phòng.
 
@@ -200,7 +200,7 @@ Phần style home cần namespace/tokens để tránh màu vàng và selector `.
 | HOME.A7 | Lỗi mạng khác hết phiên; tải lỗi khác danh sách rỗng; không giả nhận trạng thái mới từ cache |
 | HOME.A8 | Không gọi N+1 lấy số người, không thêm polling nền khi home đã bị tháo khỏi cây UI |
 | HOME.A9 | Thử luồng ứng dụng thật và hồi quy qua các cổng; prototype xanh không tự tick implementation hoặc G.2/G.5 |
-| HOME.A10 | Tên quản trò đặt được giữ nhất quán từ home vào phòng/menu/cài đặt; giới hạn 120 và bộ đếm rõ; header rút gọn nhưng menu xem đủ tên, kể cả mobile |
+| HOME.A10 | Tên quản trò đặt được giữ nhất quán từ home vào phòng/menu/cài đặt; giới hạn 20 và bộ đếm rõ; header rút gọn nhưng menu xem đủ tên, kể cả mobile |
 
 Triển khai theo commit riêng: khung → form/danh sách → sửa responsive → nghiệm thu. Chụp ảnh trước/sau ở cùng viewport. Nếu lỗi, hoàn nguyên phần render/style home; không cần migration hoặc rollback dữ liệu. Chưa có nhu cầu thêm feature flag hoặc hạ tầng mới chỉ cho thay đổi này.
 
@@ -212,4 +212,4 @@ Wireframe có một cảnh báo logout thực tế và không có nút khôi ph�
 
 ## 10. Phản hồi đã tiếp nhận
 
-Chủ dự án đánh giá bố cục nhìn chung ổn, yêu cầu dùng tên phòng thực tế thay tên minh họa “Làng Sương Mù” và có giới hạn tên. Bản nháp và app đã cập nhật luồng tên phòng, bộ đếm và giới hạn 120 hiện có. Header/menu/cài đặt/tên dài được kiểm tra riêng qua UI thật ở bốn viewport trong [đợt UXR/UXH](../ux-remediation/README.md).
+Chủ dự án đánh giá bố cục nhìn chung ổn, yêu cầu dùng tên phòng thực tế thay tên minh họa “Làng Sương Mù” và có giới hạn tên. Bản nháp và app đã cập nhật luồng tên phòng, bộ đếm và giới hạn 20 hiện có. Header/menu/cài đặt/tên dài được kiểm tra riêng qua UI thật ở bốn viewport trong [đợt UXR/UXH](../ux-remediation/README.md).

@@ -84,10 +84,12 @@ export type Role = {
     reply_allowed: boolean
     when_dead: boolean
   }
-  icon_key: 'auto' | 'generic' | 'wolf' | 'village' | 'neutral' | 'seer' | 'hunter' | 'potion' | 'upload'
+  icon_key: string
   icon_id: string | null
 }
 export type RoleCatalog = {
+  catalog_version: number
+  distribution_preferences: {mode?: 'random'|'draft';candidate_role_ids?:string[]}
   name: string
   locked: boolean
   distribution_mode: string | null

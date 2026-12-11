@@ -1,0 +1,311 @@
+.rla-ui {
+  --review-height: 0px;
+}
+.rla-ui .content {
+  max-width: 1100px;
+}
+.rla-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.rla-tools input {
+  flex: 1;
+  min-width: 120px;
+}
+.rla-tools [aria-pressed='true'] {
+  background: #4752c4;
+  color: white;
+}
+.rla-set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #41434a;
+  min-width: 0;
+}
+.rla-set-row > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rla-set-row p {
+  font-size: 13px;
+  color: #b5bac1;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+.rla-editor-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #313338;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid #41434a;
+}
+.rla-editor-fields {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.rla-editor-fields input,
+.rla-editor-fields textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.rla-editor-fields textarea {
+  background: #1e1f22;
+  color: #f2f3f5;
+  border: 1px solid #5c6069;
+  border-radius: 4px;
+  padding: 10px;
+  height: 86px;
+  resize: none;
+  font: inherit;
+}
+.rla-dialog {
+  max-width: 680px;
+  color-scheme: dark;
+}
+.rla-dialog h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.rla-dialog input,
+.rla-dialog select {
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: #f2f3f5;
+  background: #1e1f22;
+  border: 1px solid #5c6069;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.rla-dialog input[type='checkbox'] {
+  accent-color: #5865f2;
+  padding: 0;
+}
+.rla-dialog :is(input, select):focus-visible {
+  outline: 2px solid #9aa5ff;
+  outline-offset: 2px;
+}
+.rla-dialog p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.rla-dialog label {
+  display: block;
+  margin: 10px 0;
+}
+.rla-dialog label input:not([type='checkbox']),
+.rla-dialog select {
+  display: block;
+  width: 100%;
+}
+.rla-dialog [role='alert'],
+.rla-error {
+  color: #ffb4b4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rla-status {
+  color: #c6cdfc;
+  font-size: 13px;
+}
+.rla-ui .role-library-row {
+  flex-wrap: wrap;
+}
+.rla-ui .role-quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rla-ui .role-quantity button {
+  font-size: 12px;
+}
+.rla-ui .role-icon {
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex: none;
+}
+.rla-preview {
+  max-height: 38dvh;
+  overflow: auto;
+  border: 1px solid #41434a;
+  padding: 8px;
+}
+.rla-preview details {
+  border-bottom: 1px solid #41434a;
+  padding: 8px;
+}
+.rla-preview p {
+  white-space: pre-wrap;
+}
+.rla-preview img {
+  vertical-align: middle;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.rla-ui .mobile-nav .nav-item {
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+}
+@media (max-width: 759px) {
+  .rla-ui .main {
+    padding: 16px 12px;
+  }
+  .rla-ui .topbar {
+    padding: 0 12px;
+  }
+  .rla-ui .mobile-nav {
+    display: flex;
+  }
+  .rla-tools button {
+    min-height: 44px;
+  }
+  .rla-set-row {
+    flex-wrap: wrap;
+  }
+  .rla-set-row > div {
+    flex-basis: 100%;
+  }
+  .rla-dialog footer {
+    flex-wrap: wrap;
+  }
+  .rla-dialog button {
+    min-height: 44px;
+  }
+}
+
+.rla-ui .topbar > strong {
+  width: 232px;
+  background: #2b2d31;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  flex: none;
+}
+.rla-ui .topbar > h1 {
+  flex: 1;
+  padding: 0 24px;
+}
+.rla-ui .rla-account {
+  margin-right: 16px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 759px) {
+  .rla-ui .topbar > strong {
+    width: auto;
+    padding: 0 8px;
+  }
+  .rla-ui .topbar > h1 {
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  .rla-ui .rla-account {
+    max-width: 100px;
+    margin-right: 0;
+    font-size: 12px;
+  }
+}
+
+.rla-action-menu {
+  position: relative;
+}
+.rla-action-menu > summary {
+  cursor: pointer;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: #383a40;
+}
+.rla-action-menu > div {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 260px;
+  max-width: calc(100vw - 48px);
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 6px;
+  background: #1e1f22;
+  border: 1px solid #5c6069;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px #0006;
+}
+.rla-action-menu > div > button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  min-height: 44px;
+}
+.rla-action-menu summary:focus-visible {
+  outline: 2px solid #9aa5ff;
+  outline-offset: 2px;
+}
+.rla-ui .sidebar-footer {
+  padding: 12px;
+}
+.rla-ui .role-library-open {
+  scroll-margin-top: 150px;
+}
+@media (max-width: 759px) {
+  .rla-action-menu > div {
+    left: 0;
+    right: auto;
+  }
+  .rla-editor-head .rla-tools {
+    gap: 6px;
+    margin: 6px 0;
+  }
+  .rla-editor-head .rla-status {
+    font-size: 12px;
+  }
+  .rla-editor-head {
+    padding-bottom: 6px;
+  }
+}
+.rla-diff {
+  border: 1px solid #5c6069;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 12px 0;
+  max-height: 35dvh;
+  overflow: auto;
+}
+.rla-diff details {
+  padding: 6px 0;
+  border-bottom: 1px solid #41434a;
+}
+.rla-diff summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.rla-diff-fields {
+  margin: 8px 0;
+}
+.rla-diff-fields dt {
+  font-weight: 650;
+}
+.rla-diff-fields dd {
+  margin: 4px 0 12px;
+}
+.rla-diff-fields dd > span {
+  font-size: 12px;
+  color: #b5bac1;
+}
+.rla-diff-fields p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

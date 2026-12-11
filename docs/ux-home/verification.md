@@ -1,5 +1,7 @@
 # Kiểm tra wireframe trang chủ · 10/12/2026
 
+**Cập nhật sau báo cáo:** giới hạn nhập mới đã đổi từ 120/80 xuống 20 cho tên phòng/người chơi; [chính sách và lượt kiểm tra mới](../ux-home/name-limits.md). Các số liệu/ảnh cũ bên dưới giữ nguyên theo lượt nghiệm thu trước thay đổi.
+
 **19 nhóm kiểm tra đạt**, không có JavaScript page error hoặc yêu cầu HTTP/HTTPS. [Kết quả có cấu trúc](../QA_ARCHIVE.md#tra-cuu "Lưu trữ: docs/ux-home/browser-results.json"). Chạy bằng Chromium 120.0.6099.28 trên file local, không chạy API, DB hoặc thao tác phòng thật.
 
 ## Phạm vi đã kiểm tra

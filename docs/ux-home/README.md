@@ -16,7 +16,7 @@ Mở [wireframes.html](wireframes.html) trực tiếp trong trình duyệt, khô
 
 Các popup có thể bấm: Vào bằng mã, Tạo phòng, lịch sử sảnh/chọn ván, xem mã/sao chép, tài khoản/cảnh báo logout và hướng dẫn. Tiếp tục hoặc submit thành công sẽ mở [wireframe trong phòng UX1](../ux-1/wireframes.html); bấm Back để quay lại bản này.
 
-Tên phòng do quản trò đặt, giới hạn hiện tại **120 ký tự** và có bộ đếm khi tạo. Khi tạo/chọn phòng, bản nháp truyền tên và mã sang UX1; tên dài rút gọn trên thanh phòng nhưng hiển thị đầy đủ trong menu. “Làng Sương Mù” trước đây chỉ là tên minh họa, đã bỏ khỏi bản phòng liên kết.
+Tên phòng do quản trò đặt, giới hạn hiện tại **20 ký tự** và có bộ đếm khi tạo. Khi tạo/chọn phòng, bản nháp truyền tên và mã sang UX1; tên dài rút gọn trên thanh phòng nhưng hiển thị đầy đủ trong menu. “Làng Sương Mù” trước đây chỉ là tên minh họa, đã bỏ khỏi bản phòng liên kết.
 
 ## Kiểm tra
 

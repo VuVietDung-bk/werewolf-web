@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, jsonBody, type Role, type RoleAssignment, type RoleCatalog, type Room } from '../api'
 import { factionClass } from '../factions'
 import RoleLibrary from './roles/RoleLibrary'
+import RoomLibraryTools from './library/RoomLibraryTools'
 import RoleEditorDialog from './roles/RoleEditorDialog'
 import { loadRoleDraft, roleDraftKey, storeRoleDraft } from './roles/roleDrafts'
 import DraftPanel from './DraftPanel'
@@ -116,8 +117,7 @@ export default function RolePanel({ room, view, userId, onRoomChanged, onNavigat
       <div className="role-heading-actions">
         {catalog && <span className="role-total">{catalog.distribution_mode === 'draft' ? 'Chọn tối đa 3 role' : `Tổng số bản: ${total}/${room.members.length}`}</span>}
         {editable && <button type="button" onClick={() => setEditor('new')} disabled={busy}>+ Thêm role</button>}
-        {editable && catalog?.roles.length === 0 && <button type="button" className="button-secondary" disabled={busy}
-        onClick={() => void run(async () => { await api(`/api/rooms/${room.id}/role-set/sample`, { method: 'POST' }) }, 'Đã nạp bốn role mẫu; hãy điều chỉnh số bản.')}>Nạp bộ role mẫu</button>}
+
         <button type="button" className="button-secondary" onClick={() => void refresh().catch(cause => setError(cause instanceof Error ? cause.message : 'Không tải được role.'))} disabled={busy}>Tải lại role</button>
       </div>
     </div>
@@ -128,6 +128,7 @@ export default function RolePanel({ room, view, userId, onRoomChanged, onNavigat
         .filter(item => loadRoleDraft(roleDraftKey(room.host_id, room.id, item.id)))
       return saved.length ? <div className="role-editor-draft"><span>Nháp chưa lưu:</span>{saved.map(item => <button key={item.id} type="button" className="button-secondary" onClick={() => setEditor(item.role ?? 'new')}>{item.role ? item.name : 'Role mới'}</button>)}</div> : null
     })()}
+    {editable && catalog && <RoomLibraryTools room={room} catalog={catalog} onChanged={async()=>{setQuantityDrafts({});await refresh();await onRoomChanged()}}/>}
     {catalog && <RoleLibrary catalog={catalog} roomId={room.id} editable={editable} busy={busy}
       quantities={quantityDrafts} onQuantity={(id, value) => setQuantityDrafts(current => ({ ...current, [id]: value }))}
       onSaveQuantity={saveQuantity} onEdit={setEditor} onDelete={role => {

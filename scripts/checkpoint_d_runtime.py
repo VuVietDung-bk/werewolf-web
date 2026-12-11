@@ -115,7 +115,7 @@ async def run():
                         httpx.AsyncClient(base_url=API, timeout=10) as second_player):
                 host_id = check(await post(host, "/api/auth/guest", {"display_name": "D2 quản trò"}))["id"]
                 player_id = check(await post(player, "/api/auth/guest", {"display_name": "D2 người chơi"}))["id"]
-                second_player_id = check(await post(second_player, "/api/auth/guest", {"display_name": "D2 người chơi thứ hai"}))["id"]
+                second_player_id = check(await post(second_player, "/api/auth/guest", {"display_name": "D2 người chơi hai"}))["id"]
                 room = check(await post(host, "/api/rooms", {"name": "Kiểm tra D2", "seat_limit": 2}), 201)
                 room_id = room["id"]
                 base = f"/api/rooms/{room_id}"

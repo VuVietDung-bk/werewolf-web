@@ -44,7 +44,7 @@ def main():
         for actor, name in zip(actors, ("Quản trò chat", "Sói A", "Sói B", "Dân bị động")):
             user_ids.append(post(actor, "/api/auth/guest", {"display_name": name})["id"])
         host, first, second, third = actors
-        room = post(host, "/api/rooms", {"name": "Thử chat chung một chỗ", "seat_limit": 3}, 201)
+        room = post(host, "/api/rooms", {"name": "Thử chat chung", "seat_limit": 3}, 201)
         room_id = room["id"]
         base = f"/api/rooms/{room_id}"
         for actor in actors[1:]:

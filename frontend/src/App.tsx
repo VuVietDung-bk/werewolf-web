@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } 
 import { api, ApiError, jsonBody, type Identity, type Room, type RoomMember, type RoomSummary } from './api'
 import PixelAsset from './components/PixelAsset'
 import HomeLayout, { type HomeJoin, type HomeCreate } from './components/home/HomeLayout'
+import {withGuestSessionLock} from './guestSession'
 import { useRequestIds } from './useRequestIds'
 import { useConfirmation } from './useConfirmation'
 import { canLeaveRoom, latestAccessibleSuccessor } from './roomSeries'
@@ -11,9 +12,11 @@ import RoomHelp from './components/management/RoomHelp'
 import RoomLayout from './components/RoomLayout'
 import SettingsHub, { RoomSettingsButton } from './components/management/SettingsHub'
 import { keepDialogFocus } from './components/chat/dialogFocus'
+import {adoptAnonymousLibraryDrafts} from './components/chat/drafts'
 import { clearChatSession } from './components/chat/state'
 import { normalizeRoute, readRoomRoute, routeHash, type RoomRoute, type View } from './roomNavigation'
 
+const LibraryWorkspace = lazy(() => import('./components/library/LibraryWorkspace'))
 const RolePanel = lazy(() => import('./components/RolePanel'))
 const GameControls = lazy(() => import('./components/GameControls'))
 const VotePanel = lazy(() => import('./components/VotePanel'))
@@ -24,6 +27,7 @@ const RoleRequestsPanel = lazy(() => import('./components/RoleRequestsPanel'))
 const TranscriptPanel = lazy(() => import('./components/TranscriptPanel'))
 
 const ROOM_KEY = 'ma-soi-active-room'
+const AUTH_CHANGE_KEY='ma-soi-auth-change'
 const showAssetDemo = new URLSearchParams(window.location.search).has('asset-demo')
 const roomDefaultView = (_room: RoomSummary): View => 'chat'
 
@@ -43,11 +47,12 @@ export default function App() {
   const [kickReason, setKickReason] = useState('')
   const [route, setRoute] = useState<RoomRoute>(readRoomRoute)
   const view = route.view
-  const inRoom = Boolean(room && view !== 'home')
+  const inRoom = Boolean(room && !['home','library'].includes(view))
   const [ready, setReady] = useState(false)
   const kickDialogRef = useRef<HTMLDialogElement>(null)
   const refreshRoomRef = useRef<() => void>(() => {})
   const roomReadEpoch = useRef(0)
+  const sessionReset=useRef(0),authEpoch=useRef(0),guestFlight=useRef<Promise<Identity>|null>(null)
 
   function navigate(next: View, replace = false, selection?: RoomRoute['selection'], targetRoom = room) {
     const value = targetRoom ? normalizeRoute({ view: next, selection }, targetRoom) : { view: next, selection }
@@ -77,6 +82,20 @@ export default function App() {
     return detail
   }
 
+  useEffect(()=>{
+    const changed=(event:StorageEvent)=>{
+      if(event.key!==AUTH_CHANGE_KEY)return
+      let next:{user_id?:string|null;kind?:string}={}
+      try{next=JSON.parse(event.newValue??'{}')}catch{/* legacy notification */}
+      if(next.user_id&&next.user_id===identity?.id)return
+      if(identity||next.kind!=='created'){authEpoch.current++;sessionReset.current++}
+      roomReadEpoch.current++;clearChatSession(!identity&&next.kind==='created')
+      if(!identity&&next.user_id)adoptAnonymousLibraryDrafts(next.user_id)
+      setIdentity(null);setRoom(null);setRooms([]);setReady(false);setRestoreEpoch(value=>value+1)
+    }
+    window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed)
+  },[identity?.id])
+
   useEffect(() => {
     const syncView = () => setRoute(readRoomRoute())
     window.addEventListener('hashchange', syncView)
@@ -85,30 +104,31 @@ export default function App() {
 
   useEffect(() => {
     let alive = true
+    const generation=authEpoch.current
     async function restore() {
       setReady(false);setHomeError('')
       let user: Identity
       try { user = await api<Identity>('/api/auth/me') }
       catch (cause) {
-        if (!alive) return
+        if (!alive||generation!==authEpoch.current) return
         if(cause instanceof ApiError && cause.status===401){
           setSessionExpired(Boolean(localStorage.getItem(ROOM_KEY)));setIdentity(null);setRooms([]);setRoom(null)
-          clearChatSession();localStorage.removeItem(ROOM_KEY)
+          clearChatSession(true);localStorage.removeItem(ROOM_KEY)
         } else setHomeError(cause instanceof Error ? cause.message : 'Không xác minh được phiên. Hãy thử lại.')
         setReady(true);return
       }
-      if (!alive) return
-      setIdentity(user)
+      if (!alive||generation!==authEpoch.current) return
+      adoptAnonymousLibraryDrafts(user.id);setIdentity(user)
       try { await loadRooms() }
-      catch (cause) { if (alive) setHomeError(cause instanceof Error ? cause.message : 'Không tải được danh sách phòng.') }
-      if (alive) setReady(true)
+      catch (cause) { if (alive&&generation===authEpoch.current) setHomeError(cause instanceof Error ? cause.message : 'Không tải được danh sách phòng.') }
+      if (alive&&generation===authEpoch.current) setReady(true)
     }
     void restore()
     return () => { alive = false;roomReadEpoch.current++ }
   }, [restoreEpoch])
 
   useEffect(() => {
-    if (!ready || view === 'home') return
+    if (!ready || ['home','library'].includes(view)) return
     if (!room) { navigate('home', true); return }
     const normalized = normalizeRoute(route, room)
     const hash = routeHash(normalized)
@@ -122,7 +142,7 @@ export default function App() {
   }, [inRoom])
 
   useEffect(() => {
-    if (!room) return
+    if (!room || !inRoom) return
     const roomId = room.id
     let active = true
     let fetching = false
@@ -171,17 +191,17 @@ export default function App() {
       document.removeEventListener('visibilitychange', refreshWhenVisible)
       refreshRoomRef.current = () => {}
     }
-  }, [room?.id])
+  }, [room?.id,inRoom])
 
   useEffect(() => {
-    if (room?.status!=='finished') return
+    if (room?.status!=='finished'||!inRoom) return
     let active=true
     const refresh=()=>void api<RoomSummary[]>('/api/rooms/mine').then(list=>{if(active)setRooms(list)}).catch(()=>{})
     const visible=()=>{if(!document.hidden)refresh()}
     refresh();const timer=window.setInterval(visible,6000)
     window.addEventListener('focus',visible)
     return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',visible)}
-  }, [room?.id,room?.status,room?.next_room_id])
+  }, [room?.id,room?.status,room?.next_room_id,inRoom])
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -191,21 +211,27 @@ export default function App() {
     finally { setBusy(false) }
   }
 
-  async function ensureGuest(name: string) {
-    if (identity) return identity
-    let user: Identity
-    try { user=await api<Identity>('/api/auth/me') }
-    catch(cause){
-      if(!(cause instanceof ApiError&&cause.status===401))throw cause
-      try { user=await api<Identity>('/api/auth/guest', {method:'POST', body:jsonBody({display_name:name})}) }
-      catch(writeError){
-        // A lost reply may still have installed the cookie. Reconcile before
-        // proposing another guest creation and never create one automatically.
-        try { user=await api<Identity>('/api/auth/me') } catch { throw writeError }
+  async function ensureGuest(name: string):Promise<Identity> {
+    if(identity)return identity
+    if(guestFlight.current)return guestFlight.current
+    const generation=authEpoch.current
+    const operation=withGuestSessionLock(async()=>{
+      if(generation!==authEpoch.current)throw new Error('Phiên vừa thay đổi; kiểm tra lại trước khi lưu.')
+      let user:Identity,created=false
+      try{user=await api<Identity>('/api/auth/me')}
+      catch(cause){
+        if(!(cause instanceof ApiError&&cause.status===401))throw cause
+        try{user=await api<Identity>('/api/auth/guest',{method:'POST',body:jsonBody({display_name:name})})}
+        catch(writeError){try{user=await api<Identity>('/api/auth/me')}catch{throw writeError}}
+        created=true
       }
-    }
-    setIdentity(user);setSessionExpired(false);setHomeError('')
-    return user
+      if(generation!==authEpoch.current)throw new Error('Phiên vừa thay đổi; kiểm tra lại trước khi lưu.')
+      authEpoch.current++;adoptAnonymousLibraryDrafts(user.id);setIdentity(user);setSessionExpired(false);setHomeError('');setRestoreEpoch(value=>value+1)
+      try{if(created)localStorage.setItem(AUTH_CHANGE_KEY,JSON.stringify({user_id:user.id,kind:'created',nonce:crypto.randomUUID()}))}catch{/* unavailable */}
+      return user
+    })
+    guestFlight.current=operation
+    try{return await operation}finally{if(guestFlight.current===operation)guestFlight.current=null}
   }
 
   async function enterRoom(path:string,payload:object):Promise<Room> {
@@ -229,8 +255,17 @@ export default function App() {
   }
 
   async function leaveAccount() {
-    await api<void>('/api/auth/logout', {method:'POST'})
-    roomReadEpoch.current++;clearChatSession();setIdentity(null);setRooms([]);setRoom(null)
+    authEpoch.current++
+    await withGuestSessionLock(async()=>{
+      try{await api<void>('/api/auth/logout',{method:'POST'})}
+      catch(cause){
+        if(cause instanceof ApiError&&cause.status===401)return
+        try{await api('/api/auth/me')}catch(check){if(check instanceof ApiError&&check.status===401)return}
+        throw cause
+      }
+    })
+    try{localStorage.setItem(AUTH_CHANGE_KEY,JSON.stringify({user_id:null,kind:'logout',nonce:crypto.randomUUID()}));sessionStorage.removeItem('ma-soi-create-role-source')}catch{/* unavailable */}
+    sessionReset.current++;roomReadEpoch.current++;clearChatSession();setIdentity(null);setRooms([]);setRoom(null)
     setHomeError('');setMessage('');localStorage.removeItem(ROOM_KEY);navigate('home')
   }
 
@@ -238,7 +273,7 @@ export default function App() {
     clearChatSession()
     setRoom(null)
     localStorage.removeItem(ROOM_KEY)
-    if(code===4401){setIdentity(null);setRooms([]);setSessionExpired(true);setMessage('Phiên khách đã hết hạn. Tạo phiên mới không khôi phục ghế hoặc lịch sử cũ.')}
+    if(code===4401){authEpoch.current++;sessionReset.current++;setIdentity(null);setRooms([]);setSessionExpired(true);setMessage('Phiên khách đã hết hạn. Tạo phiên mới không khôi phục ghế hoặc lịch sử cũ.')}
     else {
       setMessage('Bạn không còn quyền vào phòng này.')
       void api<RoomSummary[]>('/api/rooms/mine').then(setRooms).catch(()=>{})
@@ -248,7 +283,11 @@ export default function App() {
 
   async function createRoom(input: HomeCreate) {
     setMessage('');await ensureGuest(input.guestName)
-    const created = await enterRoom('/api/rooms',{name:input.name,seat_limit:input.seats})
+    const actor=identity??await api<Identity>('/api/auth/me')
+    const payload={name:input.name,seat_limit:input.seats,role_source:input.roleSource??null}
+    const command=requestIdFor({owner:actor.id,createRoom:payload})
+    const created = await enterRoom('/api/rooms',{...payload,client_request_id:command.id})
+    command.acknowledge()
     const selected=await loadRooms(created.id)
     if(selected)navigate('chat',false,undefined,selected)
   }
@@ -387,9 +426,13 @@ export default function App() {
         const next:RoomRoute={view:'home',...(homeView==='history'?{homeView:'history'}:{}),...(homeSearch?{homeSearch}:{})}
         window.history.replaceState(null,'',routeHash(next));setRoute(next)
       }}
-      onReload={()=>setRestoreEpoch(value=>value+1)} onJoin={joinRoom} onCreate={createRoom} onOpen={selectRoom} onLogout={leaveAccount}/>}
+      onLibrary={()=>{window.location.hash='library/templates'}} onReload={()=>setRestoreEpoch(value=>value+1)} onJoin={joinRoom} onCreate={createRoom} onOpen={selectRoom} onLogout={leaveAccount}/>}
 
-    {room && identity && view !== 'home' && <RoomLayout key={`${room.id}:${identity.id}`} room={room} userId={identity.id} route={route}
+    {view === 'library' && <Suspense fallback={<p role="status">Đang mở thư viện…</p>}><LibraryWorkspace identity={identity} ensureGuest={ensureGuest} activeRoomName={activeRoom?.name} sessionReset={sessionReset.current} sessionReady={ready}
+      onHome={history=>{window.location.hash=history?'home?view=history':'home'}}
+      onCreate={(source,detail)=>{sessionStorage.setItem('ma-soi-create-role-source',JSON.stringify({source,name:detail.document.name,owner_id:identity?.id??null}));navigate('home')}}/></Suspense>}
+
+    {room && identity && !['home','library'].includes(view) && <RoomLayout key={`${room.id}:${identity.id}`} room={room} userId={identity.id} route={route}
       onNavigate={(next, selection) => navigate(next, false, selection)} onRefresh={refreshRoom} onKick={openKick} onAccessLost={accessLost} onRealtimeRefresh={()=>refreshRoomRef.current()}>
       <Suspense fallback={<div className="room-skeleton" role="status" aria-label="Đang tải màn hình"><span /><span /><span /></div>}>
       {view === 'lobby' && room.status === 'finished' && <p><button type="button" onClick={() => navigate('game')}>Kết quả, rời phòng hoặc mở ván mới</button></p>}

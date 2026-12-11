@@ -14,4 +14,4 @@ Script kiểm tra prototype dùng Python Playwright và Chromium local đã có 
 
 Đây là mẫu tương tác dùng dữ liệu giả; lưu/gửi không tác động ván thật. Bản thiết kế tiếp tục được chỉnh theo phản hồi trước khi thay giao diện sản phẩm.
 
-Tên phòng có thể truyền bằng `?room=...&code=...` từ [bản trang chủ](../ux-home/wireframes.html); mở trực tiếp dùng “Phòng mẫu”. Header/menu/cài đặt dùng cùng tên, giới hạn 120 ký tự và có bộ đếm trong popup sửa. Header mobile có tên ở hàng trên ba tab; menu hiển thị đầy đủ tên dài. Kiểm tra phần nối tên mới nằm trong [biên bản UXH](../ux-home/verification.md); biên bản UX1 cũ là mốc kiểm tra trước thay đổi này.
+Tên phòng có thể truyền bằng `?room=...&code=...` từ [bản trang chủ](../ux-home/wireframes.html); mở trực tiếp dùng “Phòng mẫu”. Header/menu/cài đặt dùng cùng tên, giới hạn 20 ký tự và có bộ đếm trong popup sửa. Header mobile có tên ở hàng trên ba tab; menu hiển thị đầy đủ tên dài. Kiểm tra phần nối tên mới nằm trong [biên bản UXH](../ux-home/verification.md); biên bản UX1 cũ là mốc kiểm tra trước thay đổi này.

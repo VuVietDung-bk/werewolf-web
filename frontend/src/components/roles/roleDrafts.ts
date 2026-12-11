@@ -1,4 +1,5 @@
 import type { Role } from '../../api'
+import { ROLE_ICONS } from '../../roleIconRegistry'
 import { draftKey, readDraft, writeDraft } from '../chat/drafts'
 
 export type RoleDraft = Omit<Role, 'id'>
@@ -18,7 +19,7 @@ export function loadRoleDraft(key: string): RoleDraft | null {
       !Number.isInteger(item.quantity) || item.quantity < 0 || item.quantity > 30 ||
       !['active', 'passive'].includes(item.role_kind) || !phases(item.request_phases) || typeof item.request_when_dead !== 'boolean' ||
       !item.host_contact || !['can_initiate', 'reply_allowed', 'when_dead'].every(field => typeof item.host_contact[field as keyof Role['host_contact']] === 'boolean') ||
-      !phases(item.host_contact.initiate_phases) || !['auto', 'generic', 'wolf', 'village', 'neutral', 'seer', 'hunter', 'potion', 'upload'].includes(item.icon_key) ||
+      !phases(item.host_contact.initiate_phases) || !(item.icon_key==='upload'||Object.hasOwn(ROLE_ICONS,item.icon_key)) ||
       !(item.icon_id === null || typeof item.icon_id === 'string')) return null
     return item
   } catch { return null }

@@ -31,7 +31,7 @@ def main():
             page.locator('.room-name-menu').click();page.get_by_role('button',name='Về trang vào làng',exact=True).click();expect(page.locator('.home-ui')).to_be_visible()
         try:
             h=new('Chủ biên home UXR');h.get_by_role('button',name='Tạo phòng',exact=True).click();d=h.get_by_role('dialog',name='Tạo phòng',exact=True)
-            expect(d.get_by_label('Tên hiển thị',exact=True)).to_have_attribute('maxlength','80');expect(d.get_by_label('Tên phòng',exact=True)).to_have_attribute('maxlength','120')
+            d.get_by_label('Tên hiển thị',exact=True).fill('W'*21);expect(d.get_by_label('Tên hiển thị',exact=True)).to_have_value('W'*20);d.get_by_label('Tên hiển thị',exact=True).fill('Chủ biên home UXR');d.get_by_label('Tên phòng',exact=True).fill('🌙'*21);expect(d.get_by_label('Tên phòng',exact=True)).to_have_value('🌙'*20);expect(d.locator('.character-count')).to_have_text('20/20')
             d.get_by_label('Tên phòng',exact=True).fill('Biên home UXR');d.get_by_label('Số ghế người chơi',exact=True).fill('2')
             pending=[];posts=[]
             def hold(route):pending.append(route);posts.append(route.request.method)
@@ -46,7 +46,7 @@ def main():
             # Fetch is on the real intercepted browser request, never a fixture.
             h.unroute(re.compile(r'.*/api/rooms$'),hold);expect(h.locator('.room-topbar')).to_be_visible();assert posts==['POST'];h.set_viewport_size({'width':1440,'height':900})
             h.get_by_role('button',name='Quản lý',exact=True).click();h.locator('.room-sidebar').get_by_role('button',name='Thông tin phòng',exact=True).click();code=h.locator('.invite-line strong').inner_text()
-            passed('display-name-80-room-name-120-and-disabled-submit-enter-does-not-repeat-create')
+            passed('display-name-20-room-name-20-and-disabled-submit-enter-does-not-repeat-create')
             users=[]
             for name in ('Mai biên home','Nam biên home'):
                 page=new(name);users.append(page);page.get_by_label('Mã phòng',exact=True).fill(code)
@@ -87,7 +87,7 @@ def main():
             passed('real-missing-cookie-401-is-distinct-from-network-error-and-does-not-show-old-room-or-recovery')
             # A reduced visual viewport represents space taken by a keyboard;
             # physical keyboard/device testing remains G.2.
-            h.set_viewport_size({'width':390,'height':420});h.get_by_role('button',name='Tạo phòng',exact=True).click();d=h.get_by_role('dialog',name='Tạo phòng',exact=True);d.get_by_label('Tên phòng',exact=True).fill('Nháp với vùng nhìn ngắn')
+            h.set_viewport_size({'width':390,'height':420});h.get_by_role('button',name='Tạo phòng',exact=True).click();d=h.get_by_role('dialog',name='Tạo phòng',exact=True);d.get_by_label('Tên phòng',exact=True).fill('Nháp vùng nhìn ngắn')
             expect(d.get_by_role('button',name='Tạo phòng',exact=True)).to_be_in_viewport();h.keyboard.press('Escape');expect(h.get_by_role('button',name='Tạo phòng',exact=True)).to_be_focused()
             passed('short-visual-viewport-create-footer-visible-and-escape-restores-trigger-focus')
             assert not errors,errors

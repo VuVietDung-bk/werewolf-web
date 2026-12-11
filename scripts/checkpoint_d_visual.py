@@ -58,7 +58,7 @@ def main():
         for client, name in zip((host, first, second),
                                 ("D5 quản trò mẫu", "D5 người chơi A", "D5 người chơi B")):
             user_ids.append(post(client, "/api/auth/guest", {"display_name": name})["id"])
-        room = post(host, "/api/rooms", {"name": "Làng thử giao diện D5", "seat_limit": 2}, 201)
+        room = post(host, "/api/rooms", {"name": "Làng thử D5", "seat_limit": 2}, 201)
         room_id = room["id"]
         base = f"/api/rooms/{room_id}"
         for client in (first, second):

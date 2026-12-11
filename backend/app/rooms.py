@@ -3,9 +3,9 @@
 import secrets
 from datetime import datetime
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,6 +14,8 @@ from app.auth import POSTGAME_POLICY_VERSION, current_user, now_utc, require_roo
 from app.db.events import append_event
 from app.db.models import DraftTurn, GameEvent, PlayerState, RoleAssignment, RoleDefinition, RoleIcon, RoleSet, RoleSnapshot, Room, RoomMember, User, VoteRound
 from app.db.session import request_db
+from app.names import ShortName
+from app.role_library_schema import RoleSource
 from app.scheduled_announcements import cancel_all_scheduled, cancel_status_schedule, release_scheduled
 
 router = APIRouter(prefix="/api/rooms", tags=["rooms"])
@@ -21,8 +23,10 @@ CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
 class CreateRoomInput(BaseModel):
-    name: str = Field(min_length=1, max_length=120)
+    name: ShortName
     seat_limit: int = Field(ge=2, le=30)
+    role_source: RoleSource | None = None
+    client_request_id: UUID | None = None
 
 
 class JoinRoomInput(BaseModel):
@@ -31,7 +35,8 @@ class JoinRoomInput(BaseModel):
 
 
 class RoomSettingsInput(BaseModel):
-    name: str = Field(min_length=1, max_length=120)
+    # Omission preserves legacy names while changing unrelated settings.
+    name: ShortName | None = None
     seat_limit: int = Field(ge=2, le=30)
     registration_open: bool
     expected_settings_version: UUID | None = None
@@ -152,12 +157,35 @@ async def room_output(db: AsyncSession, room: Room, user_id: UUID) -> RoomOutput
 
 @router.post("", response_model=RoomOutput, status_code=201)
 async def create_room(
-    body: CreateRoomInput, user: User = Depends(current_user), db: AsyncSession = request_db
+    body: CreateRoomInput, request: Request, user: User = Depends(current_user), db: AsyncSession = request_db
 ) -> RoomOutput:
-    name = body.name.strip()
+    if body.role_source:
+        from app.role_library import upload_slot
+        await db.close()
+        async with upload_slot():
+            return await create_room_command(body,request,user,db)
+    return await create_room_command(body,request,user,db)
+
+
+async def create_room_command(body,request,user,db):
+    name = body.name
     if not name:
         raise HTTPException(status_code=422, detail="Tên phòng không được để trống")
     await lock_account(db, user.id)
+    from app.role_library import recheck
+    await recheck(request,db,user.id)
+    from app.role_library_store import replay, receipt, source_document
+    payload = body.model_dump(mode='json')
+    if body.role_source and not body.client_request_id:
+        raise HTTPException(422, 'Tạo phòng từ bộ role cần mã thao tác')
+    if body.client_request_id:
+        previous = await replay(db,user.id,body.client_request_id,'room-create',payload)
+        if previous:
+            existing = await db.get(Room, UUID(previous['id']))
+            if existing is None or existing.owner_user_id != user.id:
+                raise HTTPException(410, 'Phòng của thao tác này đã bị xóa')
+            return await room_output(db,existing,user.id)
+    document = await source_document(db,user.id,body.role_source) if body.role_source else None
     if await active_room_id(db, user.id) is not None:
         raise HTTPException(status_code=409, detail="Bạn đang ở một phòng hoạt động; hãy rời hoặc kết thúc phòng đó trước")
     room = Room(owner_user_id=user.id, code=room_code(), name=name, seat_limit=body.seat_limit)
@@ -166,6 +194,13 @@ async def create_room(
     db.add(RoleSet(room_id=room.id))
     await append_event(db, room.id, user.id, "room.created", "room",
                        {"name": name, "seat_limit": body.seat_limit})
+    if document:
+        from app.room_role_library import apply_document
+        result = await apply_document(db,room.id,user.id,document)
+        result['source_version']=body.role_source.revision
+        await append_event(db,room.id,user.id,'role_set.applied','room',result)
+    if body.client_request_id:
+        receipt(db,user.id,body.client_request_id,'room-create',payload,{'id':str(room.id)})
     await db.commit()
     return await room_output(db, room, user.id)
 
@@ -277,7 +312,7 @@ async def update_settings(
         ).order_by(GameEvent.sequence.desc()).limit(1))
         if version != body.expected_settings_version:
             raise HTTPException(status_code=409, detail="Cài đặt phòng đã thay đổi ở cửa sổ khác. Tải cài đặt mới trước khi lưu.")
-    name = body.name.strip()
+    name = room.name if body.name is None else body.name
     if not name:
         raise HTTPException(status_code=422, detail="Tên phòng không được để trống")
     highest_seat = max((await db.scalars(select(RoomMember.seat_number).where(
@@ -448,14 +483,21 @@ async def next_game(room_id: UUID, user: User = Depends(current_user),
         db.add(copy)
         await db.flush()
         icon_ids[icon.id] = copy.id
+    role_id_map = {}
     for role in roles:
-        db.add(RoleDefinition(room_id=successor.id, name=role.name,
+        new_id = uuid4()
+        role_id_map[str(role.id)] = str(new_id)
+        db.add(RoleDefinition(id=new_id, room_id=successor.id, name=role.name,
             description=role.description, faction_label=role.faction_label,
             seer_result=role.seer_result, team_chat_label=role.team_chat_label,
             quantity=role.quantity, role_kind=role.role_kind,
             request_phases=role.request_phases, request_when_dead=role.request_when_dead,
             host_contact=role.host_contact, icon_key=role.icon_key,
             icon_id=icon_ids.get(role.icon_id)))
+    new_set = await db.get(RoleSet, successor.id)
+    preferences = role_set.distribution_preferences if role_set else {}
+    new_set.distribution_preferences = {**preferences, 'candidate_role_ids':
+        [role_id_map[key] for key in preferences.get('candidate_role_ids',[]) if key in role_id_map]}
     for member in carried:
         db.add(RoomMember(room_id=successor.id, user_id=member.user_id,
             seat_number=member.seat_number, consent_version=member.consent_version,

@@ -233,6 +233,8 @@ class RoleSet(Base):
         PG_UUID(as_uuid=True), ForeignKey("rooms.id", ondelete="CASCADE"), primary_key=True
     )
     name: Mapped[str] = mapped_column(String(120), nullable=False, server_default="Bộ role của phòng")
+    catalog_version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    distribution_preferences: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
 
 
 class RoleIcon(Base):
@@ -646,3 +648,65 @@ class DraftTurn(Base):
     choice_reason: Mapped[str | None] = mapped_column(String(1000))
     offered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     chosen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserRoleSet(Base):
+    __tablename__ = 'user_role_sets'
+    __table_args__ = (
+        Index('ix_user_role_sets_owner_updated', 'owner_user_id', 'updated_at', 'id'),
+        Index('ix_user_role_sets_active_owner_updated','owner_user_id','updated_at','id',postgresql_where=text('deleted_at IS NULL')),
+        CheckConstraint('revision >= 1', name='ck_user_role_sets_revision'),
+    )
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    name: Mapped[str] = mapped_column(String(40), nullable=False)
+    description: Mapped[str] = mapped_column(String(1000), nullable=False, server_default='')
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, server_default='1')
+    role_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default='0')
+    total_quantity: Mapped[int] = mapped_column(Integer, nullable=False, server_default='0')
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserRoleSetRevision(Base):
+    __tablename__ = 'user_role_set_revisions'
+    set_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey('user_role_sets.id', ondelete='CASCADE'), primary_key=True)
+    revision: Mapped[int] = mapped_column(Integer, primary_key=True)
+    document: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class UserRoleIcon(Base):
+    __tablename__ = 'user_role_icons'
+    __table_args__ = (UniqueConstraint('owner_user_id','checksum',name='uq_user_role_icons_owner_checksum'),)
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    image_bytes: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    width: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    height: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class UserRoleImport(Base):
+    __tablename__ = 'user_role_imports'
+    __table_args__ = (UniqueConstraint('owner_user_id',name='uq_user_role_import_owner'), Index('ix_user_role_import_expiry','expires_at'))
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey('users.id', ondelete='CASCADE'), nullable=False)
+    content_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    upload_bytes: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class UserRoleReceipt(Base):
+    __tablename__ = 'user_role_receipts'
+    __table_args__ = (Index('ix_user_role_receipts_created','created_at'),)
+    owner_user_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    request_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    operation: Mapped[str] = mapped_column(String(48), nullable=False)
+    payload_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    result: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

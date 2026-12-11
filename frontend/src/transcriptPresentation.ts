@@ -1,7 +1,7 @@
 import type { TranscriptEvent, TranscriptInfo } from './api'
 
 const labels: Record<string, string> = {
-  'role_set.renamed':'Đổi tên bộ role', 'role_set.sample_added':'Nạp bộ role mẫu',
+  'role_set.applied':'Nạp bộ từ thư viện', 'role_set.preferences_updated':'Lưu cách phát role', 'role_set.renamed':'Đổi tên bộ role', 'role_set.sample_added':'Nạp bộ role mẫu',
   'role.created':'Tạo role', 'role.updated':'Chỉnh sửa role', 'role.deleted':'Xóa role', 'role.quantity_updated':'Đổi số bản role',
   'content.notice_edited':'Sửa thông báo', 'content.notice_deleted':'Xóa thông báo',
   'room.created': 'Tạo phòng', 'room.settings_updated': 'Đổi cài đặt phòng',
@@ -89,6 +89,8 @@ export function summary(item: TranscriptEvent, info: TranscriptInfo): string {
   const payload = item.payload
   const request = object(payload.request)
   if(item.kind==='role.quantity_updated')return `${payload.name??named(payload.role_id,info.roles)}: ${payload.previous??'?'} → ${payload.quantity??'?'} bản`
+  if(item.kind==='role_set.applied')return `${payload.mode==='add'?'Thêm':'Thay bộ'} ${payload.name??''} · ${Array.isArray(payload.roles)?payload.roles.length:0} role · bản danh mục ${payload.catalog_version??'?'} · nguồn ${payload.source_version??'đã sao chép'}`
+  if(item.kind==='role_set.preferences_updated'){const prefs=object(payload.distribution_preferences);return `Cách phát: ${prefs.mode==='draft'?'chọn 1–3':'ngẫu nhiên'} · ${Array.isArray(prefs.candidate_role_ids)?prefs.candidate_role_ids.length:0} ứng viên`}
   if(item.kind==='role_set.sample_added')return 'Đã thêm bộ role mẫu vào thư viện.'
   if(item.kind==='role_set.renamed')return `Tên bộ role: ${payload.name??''}`
   if(item.kind==='role.created'||item.kind==='role.deleted')return `${payload.name??''} · ${payload.faction_label??''}`

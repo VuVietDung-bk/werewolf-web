@@ -8,3 +8,9 @@ PG_CLIENT=host
 PGSERVICE=ma_soi_prod
 0 1 * * * cd /srv/ma-soi-bot && BACKUP_DIR=/var/lib/ma-soi-backups RETENTION_POLICY_APPROVED=1 bash scripts/postgres_maintenance.sh backup-prune 7
 0 2 * * * cd /srv/ma-soi-bot && BACKUP_DIR=/var/lib/ma-soi-backups RETENTION_POLICY_APPROVED=1 bash scripts/postgres_maintenance.sh daily
+
+# Use the same restricted libpq service for the Python maintenance command.
+# Preview before enabling; personal sets have no automatic90-day retention.
+DATABASE_URL=postgresql+psycopg:///?service=ma_soi_prod
+PYTHONPATH=/srv/ma-soi-bot/backend
+30 2 * * * cd /srv/ma-soi-bot && .venv/bin/python -m app.role_library_maintenance --apply --all

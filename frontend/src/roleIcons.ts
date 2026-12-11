@@ -1,16 +1,8 @@
 import type { Role } from './api'
+import { ROLE_ICONS } from './roleIconRegistry'
 
 export type BuiltinIconKey = Exclude<Role['icon_key'], 'upload'>
-export const ICON_CHOICES: { key: BuiltinIconKey; label: string }[] = [
-  { key: 'auto', label: 'Tự chọn theo role/phe' },
-  { key: 'generic', label: 'Role tự tạo' },
-  { key: 'village', label: 'Làng' },
-  { key: 'wolf', label: 'Sói' },
-  { key: 'neutral', label: 'Trung lập' },
-  { key: 'seer', label: 'Tiên Tri' },
-  { key: 'hunter', label: 'Xạ thủ' },
-  { key: 'potion', label: 'Phù thủy / hồi phục' },
-]
+export const ICON_CHOICES: { key: BuiltinIconKey; label: string }[] = Object.entries(ROLE_ICONS).map(([key,item])=>({key,label:item.label}))
 
 function simplified(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd')
@@ -30,7 +22,7 @@ export function resolvedIconKey(role: Pick<Role, 'name' | 'faction_label' | 'ico
 }
 
 export function builtinIconUrl(key: BuiltinIconKey): string {
-  return `/assets/v1/role-${key === 'auto' ? 'generic' : key}-v1-128.png`
+  return (ROLE_ICONS[key]??ROLE_ICONS.generic).path
 }
 
 export function roleIconUrl(role: Pick<Role, 'name' | 'faction_label' | 'icon_key' | 'icon_id'>,

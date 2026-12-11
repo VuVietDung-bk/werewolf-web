@@ -30,7 +30,7 @@ def test_private_message_and_death_notice_edit_delete(monkeypatch) -> None:
             host, target, other, outsider = [await stack.enter_async_context(
                 httpx.AsyncClient(transport=transport, base_url="http://test")) for _ in range(4)]
             try:
-                for client, name in ((host, "Quản trò sửa nội dung"), (target, "Người nhận"),
+                for client, name in ((host, "Host sửa nội dung"), (target, "Người nhận"),
                                      (other, "Người cùng phòng"), (outsider, "Người ngoài")):
                     response = await post(client, "/api/auth/guest", {"display_name": name})
                     assert response.status_code == 200

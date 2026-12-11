@@ -68,6 +68,7 @@ def test_private_metrics_and_bounded_routes(monkeypatch) -> None:
             assert "ma_soi_outbox_pending 2" in body
             assert "ma_soi_database_size_bytes 123456" in body
             assert "ma_soi_postgres_up 1" in body
+            assert "ma_soi_role_library_file_jobs 0" in body
             assert "ma_soi_redis_up 1" in body
             assert "ma_soi_outbox_worker_heartbeat_age_seconds" in body
             assert redis.closed

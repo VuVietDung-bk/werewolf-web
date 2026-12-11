@@ -26,12 +26,13 @@ body.in-room { overflow: hidden; }
 .room-channel-group { margin-bottom: 18px; }
 .room-channel-group > button { display: flex; width: 100%; gap: 9px; align-items: center; text-align: left; padding: 7px 8px; margin: 2px 0; background: transparent; color: var(--room-muted); }
 .room-channel-group > button.active { color: #fff; background: #404249; }
-.room-entry-name { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.room-entry-name { min-width: 0; flex: 1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .room-channel-group .chat-glyph { width: 21px; height: 21px; flex: none; }
 .room-readonly { font-size: 10px; color: var(--room-muted); font-weight: 400; }
 .room-member { display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px; text-align: left; overflow-wrap: anywhere; background: transparent !important; }
-.room-member > span:last-child { min-width: 0; }
-.room-member small { display: block; color: var(--room-muted); font-size: 11px; margin-top: 2px; }
+.room-member > span:last-child { min-width: 0; flex:1; }
+.room-member-name { display:block; font-weight:inherit; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.room-member small { display: block; color: var(--room-muted); font-size: 11px; margin-top: 2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .room-avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none; background: #51566e; font-size: 13px; }
 .room-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .room-channel-header { height: 48px; flex: none; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--room-line); padding: 0 16px; }

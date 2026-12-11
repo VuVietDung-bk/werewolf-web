@@ -8,8 +8,8 @@ import './roles.css'
 const phaseName = (phase: string) => phase === 'day' ? 'ngày' : 'đêm'
 const searchable = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi')
 
-export default function RoleLibrary({ catalog, roomId, editable, busy, quantities, onQuantity, onSaveQuantity, onEdit, onDelete }: {
-  catalog: RoleCatalog; roomId: string; editable: boolean; busy: boolean
+export default function RoleLibrary({ catalog, roomId, editable, busy, quantities, onQuantity, onSaveQuantity, onEdit, onDelete, iconUrl }: {
+  catalog: RoleCatalog; roomId?: string; iconUrl?: (role: Role) => string; editable: boolean; busy: boolean
   quantities: Record<string, string>; onQuantity: (id: string, value: string) => void
   onSaveQuantity: (event: FormEvent<HTMLFormElement>, role: Role) => void
   onEdit: (role: Role) => void; onDelete: (role: Role) => void
@@ -42,7 +42,7 @@ export default function RoleLibrary({ catalog, roomId, editable, busy, quantitie
       const quantity = quantities[role.id] ?? String(role.quantity)
       return <li className={`role-library-row ${factionClass(role.faction_label)}`} key={role.id}>
         <button type="button" className="role-library-open" onClick={() => inspect(role)} aria-label={`Chi tiết ${role.name}`}>
-          <RoleIcon role={role} roomId={roomId} size={40} />
+          <RoleIcon role={role} roomId={roomId} srcOverride={iconUrl?.(role)} size={40} />
           <span className="role-library-summary"><strong>{role.name}</strong><small>{role.role_kind === 'active' ? 'Chủ động' : 'Bị động'} · Tiên tri soi ra: {role.seer_result}</small></span>
         </button>
         <span className={`faction-badge ${factionClass(role.faction_label)}`}>{role.faction_label}</span>
@@ -60,7 +60,7 @@ export default function RoleLibrary({ catalog, roomId, editable, busy, quantitie
       onClose={() => { setSelectedId(null); trigger.current?.focus() }}>
       <header><h2 id="role-detail-title">{selected?.name ?? 'Chi tiết role'}</h2><button type="button" className="button-secondary" onClick={close} aria-label="Đóng chi tiết role">✕</button></header>
       <div className="role-detail-body">{selected ? <>
-        <div className="role-detail-identity"><RoleIcon role={selected} roomId={roomId} size={64} /><span className={`faction-badge ${factionClass(selected.faction_label)}`}>{selected.faction_label}</span></div>
+        <div className="role-detail-identity"><RoleIcon role={selected} roomId={roomId} srcOverride={iconUrl?.(selected)} size={64} /><span className={`faction-badge ${factionClass(selected.faction_label)}`}>{selected.faction_label}</span></div>
         <dl><dt>Loại role</dt><dd>{selected.role_kind === 'active' ? 'Chủ động' : 'Bị động'}</dd><dt>Tiên tri soi ra</dt><dd>{selected.seer_result}</dd><dt>Đội chat</dt><dd>{selected.team_chat_label || 'Không có'}</dd></dl>
         <h3>Mô tả đầy đủ</h3><p className="role-detail-description">{selected.description}</p>
         <h3>Quyền liên hệ</h3><p>Yêu cầu: {selected.request_phases.length ? selected.request_phases.map(phaseName).join(', ') : 'không chủ động'}{selected.request_when_dead ? ' · được gửi khi chết' : ''}.</p>

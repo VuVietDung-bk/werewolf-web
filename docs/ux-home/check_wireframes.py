@@ -107,7 +107,7 @@ def main():
 
             load('empty', 390, 844)
             page.get_by_role('button', name='Tạo phòng', exact=True).click()
-            page.get_by_label('Tên phòng', exact=True).fill('Phòng có tên rất dài để thử cách xuống dòng')
+            page.get_by_label('Tên phòng', exact=True).fill('Phòng thử bố cục')
             page.get_by_label('Số ghế người chơi', exact=True).fill('31')
             page.get_by_role('button', name='Tạo phòng', exact=True).last.click()
             assert page.locator('#create-seats-error').inner_text()
@@ -123,7 +123,7 @@ def main():
             assert not page.locator('#dialog').evaluate('(d)=>d.open')
             assert page.get_by_role('button', name='Tạo phòng', exact=True).evaluate('(e)=>e===document.activeElement')
             page.get_by_role('button', name='Tạo phòng', exact=True).click()
-            assert page.get_by_label('Tên phòng', exact=True).input_value().startswith('Phòng có tên rất dài')
+            assert page.get_by_label('Tên phòng', exact=True).input_value()== 'Phòng thử bố cục'
             assert page.get_by_label('Số ghế người chơi', exact=True).input_value() == '2'
             checks.append({'case': 'create-bounds-draft-focus-escape-mobile', 'result': 'pass'})
 
@@ -222,14 +222,14 @@ def main():
             checks.append({'case': 'resume-opens-existing-room-design', 'result': 'pass'})
             load('empty', 390, 844)
             page.get_by_role('button', name='Tạo phòng', exact=True).click()
-            name = 'Tên phòng ' + 'Đ' * 110
-            assert len(name) == 120
+            name = 'W' * 20
+            assert len(name) == 20
             field = page.get_by_label('Tên phòng', exact=True)
             field.fill('')
-            assert page.locator('#create-room-count').inner_text() == '0/120'
+            assert page.locator('#create-room-count').inner_text() == '0/20'
             field.fill(name)
-            assert field.get_attribute('maxlength') == '120'
-            assert page.locator('#create-room-count').inner_text() == '120/120'
+            assert field.get_attribute('maxlength') == '40'
+            assert page.locator('#create-room-count').inner_text() == '20/20'
             field.press('End')
             field.type('x')
             assert field.input_value() == name
@@ -238,7 +238,7 @@ def main():
             page.wait_for_url(re.compile(r'.*/ux-1/wireframes\.html.*'))
             assert parse_qs(urlparse(page.url).query)['room'] == [name]
             assert page.locator('.room-label').inner_text() == name
-            checks.append({'case': 'create-room-name-visible-counter-and-120-character-cap', 'result': 'pass'})
+            checks.append({'case': 'create-room-name-visible-counter-and-20-character-cap', 'result': 'pass'})
 
             room_url = (ROOT.parent / 'ux-1' / 'wireframes.html').as_uri()
             for width, height in [(1440, 900), (1024, 768), (390, 844), (320, 740)]:
@@ -249,7 +249,9 @@ def main():
                 assert page.locator('#room-menu').get_attribute('title') == name
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert page.evaluate('document.documentElement.scrollHeight<=innerHeight')
-                assert label.evaluate('(e)=>e.scrollWidth>e.clientWidth')
+                assert label.evaluate('(e)=>getComputedStyle(e).textOverflow') == 'ellipsis'
+                if width == 320:
+                    assert label.evaluate('(e)=>e.scrollWidth>e.clientWidth')
                 if width == 320:
                     shot('room-name-header-320')
                 page.locator('#room-menu').click()
@@ -265,14 +267,14 @@ def main():
             page.locator('#room-settings').click()
             field = page.get_by_label('Tên phòng', exact=True)
             assert field.input_value() == name
-            assert page.locator('#room-name-count').inner_text() == '120/120'
+            assert page.locator('#room-name-count').inner_text() == '20/20'
             field.fill('   ')
             page.get_by_role('button', name='Lưu', exact=True).click()
             assert page.locator('#room-name-error').inner_text()
             assert field.evaluate('(e)=>e===document.activeElement')
-            changed = 'Phòng <b>Mai & bạn</b>'
+            changed = '<b>Mai & bạn</b>'
             field.fill(changed)
-            assert page.locator('#room-name-count').inner_text() == str(len(changed))+'/120'
+            assert page.locator('#room-name-count').inner_text() == str(len(changed))+'/20'
             page.get_by_role('button', name='Lưu', exact=True).click()
             assert page.locator('.room-label').inner_text() == changed
             assert page.locator('.room-label b').count() == 0

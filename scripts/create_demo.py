@@ -66,7 +66,7 @@ def create(players: int) -> dict:
         if availability.status_code == 404 and availability.json().get("detail") == "Chế độ trải nghiệm chưa bật":
             raise RuntimeError("API cần chạy với APP_ENV=local và ENABLE_DEMO_MODE=1")
         host_id = post(host, "/api/auth/guest", {"display_name": "Quản trò thử"})["id"]
-        room = post(host, "/api/rooms", {"name": "Phòng trải nghiệm Ma Sói", "seat_limit": players})
+        room = post(host, "/api/rooms", {"name": "Trải nghiệm Ma Sói", "seat_limit": players})
         actors = [{"id": host_id, "name": "Quản trò thử", "kind": "host", "seat": None}]
         for seat in range(1, players + 1):
             with httpx.Client(base_url=API, timeout=10, trust_env=False) as player:

@@ -1,7 +1,7 @@
 import type { ChatChannel, Room } from './api'
 
 // Legacy screen keys stay internal while their components move into workspaces.
-export type View = 'home' | 'lobby' | 'help' | 'members' | 'settings' | 'catalog' | 'manage' | 'distribution' | 'assignment' | 'game' | 'chat' | 'requests' | 'vote' | 'control' | 'dead' | 'transcript'
+export type View = 'library' | 'home' | 'lobby' | 'help' | 'members' | 'settings' | 'catalog' | 'manage' | 'distribution' | 'assignment' | 'game' | 'chat' | 'requests' | 'vote' | 'control' | 'dead' | 'transcript'
 export type Workspace = 'chat' | 'role' | 'management'
 export type ChatSelection = { channel: ChatChannel; team?: string; participant?: string }
 export type RoomRoute = { view: View; selection?: ChatSelection; historyRequest?: string; homeView?: 'history'; homeSearch?: string }
@@ -13,6 +13,7 @@ const lookup = (values: Record<string, View>, key: string, fallback: View): View
 
 export function readRoomRoute(): RoomRoute {
   const [raw, query] = window.location.hash.slice(1).split('?', 2)
+  if(raw?.split('/')[0]==='library')return {view:'library'}
   if(raw==='home'){
     const params=new URLSearchParams(query),search=(params.get('q')??'').slice(0,120)
     return {view:'home',...(params.get('view')==='history'?{homeView:'history' as const}:{}),...(search?{homeSearch:search}:{})}
@@ -42,6 +43,7 @@ export function readRoomRoute(): RoomRoute {
 
 export function routeHash(route: RoomRoute): string {
   const { view, selection } = route
+  if(view==='library')return (window.location.hash==='#library'||window.location.hash.startsWith('#library/'))?window.location.hash:'#library/templates'
   if(view==='home'){
     const params=new URLSearchParams()
     if(route.homeView)params.set('view',route.homeView)
@@ -59,7 +61,7 @@ export function routeHash(route: RoomRoute): string {
 
 export function normalizeRoute(route: RoomRoute, room: Room): RoomRoute {
   const playing = ['playing', 'finished'].includes(room.status)
-  if (route.view === 'home') return route
+  if (route.view === 'home' || route.view === 'library') return route
   if (route.view === 'game' && room.status!=='finished' && (!room.is_host||room.status!=='playing')) return {view:'lobby'}
   if (route.view === 'settings' && (!room.is_host || room.status === 'finished')) return { view: 'lobby' }
   if (route.view === 'members' && (!room.is_host||room.status==='finished')) return { view: 'lobby' }

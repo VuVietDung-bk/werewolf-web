@@ -16,7 +16,7 @@ import httpx
 
 ROOT=Path(__file__).resolve().parents[1]
 PYTHON=str(ROOT/'.venv/bin/python')
-SCRIPTS={'core':'check_uxr.py','lifecycle':'check_uxr_lifecycle.py','home':'check_uxr_home.py','mobile':'check_uxr_mobile_controls.py','edges':'check_uxr_home_edges.py'}
+SCRIPTS={'resources':'check_rla_resources.py','rla-edges':'check_rla_edges.py','rla':'check_rla.py','core':'check_uxr.py','lifecycle':'check_uxr_lifecycle.py','home':'check_uxr_home.py','mobile':'check_uxr_mobile_controls.py','edges':'check_uxr_home_edges.py','names':'check_name_layout.py'}
 
 
 def main():
@@ -32,6 +32,7 @@ def main():
             if connection.connect_ex(('127.0.0.1',port))==0:raise SystemExit(f'Port {port} in use; refusing another service')
     env={**os.environ,'DATABASE_URL':'postgresql+psycopg://postgres@127.0.0.1:55432/ma_soi_uxr','APP_ENV':'local',
       'APP_ORIGINS':'http://127.0.0.1:4177','API_PROXY_TARGET':'http://127.0.0.1:8027'}
+    if 'resources' in args.suite:env.update(DB_POOL_SIZE='4',DB_POOL_MAX_OVERFLOW='0',METRICS_TOKEN='rla-local-probe-only')
     env.pop('REDIS_URL',None)
     if args.mode=='redis':env['REDIS_URL']='redis://127.0.0.1:56379/0'
     logs=Path(tempfile.mkdtemp(prefix='ma-soi-uxr-services-'));processes=[];files=[]
@@ -41,7 +42,8 @@ def main():
         processes.append((name,process));return process
     result=1
     try:
-        launch('api',[PYTHON,'-m','uvicorn','app.main:app','--app-dir','backend','--host','127.0.0.1','--port','8027','--no-access-log','--timeout-graceful-shutdown','5'])
+        api_process=launch('api',[PYTHON,'-m','uvicorn','app.main:app','--app-dir','backend','--host','127.0.0.1','--port','8027','--no-access-log','--timeout-graceful-shutdown','5'])
+        env['UXR_API_PID']=str(api_process.pid)
         launch('vite',['npm','run','dev','--prefix','frontend','--','--host','127.0.0.1','--port','4177','--strictPort'])
         if args.mode=='redis':launch('worker',[PYTHON,'-m','app.outbox_worker'])
         with httpx.Client(trust_env=False,timeout=1) as client:

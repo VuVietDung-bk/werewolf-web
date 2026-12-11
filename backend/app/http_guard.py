@@ -2,7 +2,8 @@
 from time import perf_counter
 
 from starlette.datastructures import Headers, MutableHeaders, URL
-from starlette.responses import Response
+from starlette.responses import Response, JSONResponse
+from starlette.exceptions import HTTPException
 
 
 class RequestGuardMiddleware:
@@ -65,11 +66,29 @@ class RequestGuardMiddleware:
                     message['type'] == 'http.response.body' and not message.get('more_body', False)):
                 complete = True
 
+        original_receive=receive
+        body_limit=None
+        if path.startswith('/api/role-library/') and method in {'POST','PUT','PATCH','DELETE'}:
+            body_limit=(34 if path=='/api/role-library/imports/preview' else 1 if path=='/api/role-library/icons' else 2)*1024*1024
+        received=0
+        async def bounded_receive():
+            nonlocal received
+            message=await original_receive()
+            if message['type']=='http.request':
+                received+=len(message.get('body',b''))
+                if body_limit is not None and received>body_limit:
+                    raise HTTPException(413,'Nội dung thư viện vượt giới hạn kích thước')
+            return message
+
         try:
             if method not in {'GET', 'HEAD', 'OPTIONS'} and not self.origin_check(Headers(scope=scope).get('origin')):
                 await Response(status_code=403, content='Origin không được phép')(scope, receive, guarded_send)
             else:
-                await self.app(scope, receive, guarded_send)
+                length=Headers(scope=scope).get('content-length')
+                if body_limit is not None and length and length.isdecimal() and (len(length)>20 or int(length)>body_limit):
+                    await JSONResponse({'detail':'Nội dung thư viện vượt giới hạn kích thước'},status_code=413)(scope,receive,guarded_send)
+                else:
+                    await self.app(scope, bounded_receive if body_limit else receive, guarded_send)
             if downstream_error is not None:
                 raise downstream_error
         except BaseException as error:

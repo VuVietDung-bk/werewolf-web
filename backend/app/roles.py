@@ -1,18 +1,21 @@
 """Room role catalog and moderator controlled random distribution."""
 
 import secrets
+from unicodedata import normalize as unicode_normalize
 from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field, model_validator
-from sqlalchemy import select
+from pydantic import BaseModel, Field, field_validator, model_validator
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import current_user, require_room_access
 from app.db.events import append_event
 from app.db.models import PlayerState, RoleAssignment, RoleDefinition, RoleIcon, RoleSet, RoleSnapshot, Room, RoomMember, User
 from app.db.session import request_db
+from app.role_assets import ALLOWED_ICON_KEYS
+from app.names import validated_text
 
 router = APIRouter(prefix="/api/rooms/{room_id}", tags=["roles"])
 Phase = Literal["day", "night"]
@@ -46,8 +49,20 @@ class RoleInput(BaseModel):
     request_phases: list[Phase] = Field(default_factory=list)
     request_when_dead: bool = False
     host_contact: HostContact = Field(default_factory=HostContact)
-    icon_key: Literal["auto", "generic", "wolf", "village", "neutral", "seer", "hunter", "potion", "upload"] = "auto"
+    icon_key: str = Field(default="auto", max_length=24)
     icon_id: UUID | None = None
+
+    @field_validator('name','description','faction_label','seer_result','team_chat_label')
+    @classmethod
+    def valid_text(cls,value):
+        return validated_text(value) if value is not None else None
+
+    @field_validator('icon_key')
+    @classmethod
+    def published_icon(cls, value: str) -> str:
+        if value not in ALLOWED_ICON_KEYS:
+            raise ValueError('Icon không có trong registry được phát hành')
+        return value
 
     @model_validator(mode="after")
     def valid_permissions(self):
@@ -69,6 +84,11 @@ class RoleInput(BaseModel):
 class SetNameInput(BaseModel):
     name: str = Field(min_length=1, max_length=120)
 
+    @field_validator('name')
+    @classmethod
+    def valid_text(cls,value):
+        return validated_text(value)
+
 
 class QuantityInput(BaseModel):
     quantity: int = Field(ge=0, le=30)
@@ -84,6 +104,8 @@ class CatalogOutput(BaseModel):
     distribution_mode: str | None
     roles: list[RoleOutput]
     draft_config: dict | None = None
+    catalog_version: int = 0
+    distribution_preferences: dict = Field(default_factory=dict)
 
 
 class AssignmentOutput(BaseModel):
@@ -148,9 +170,13 @@ async def locked_host_room(db: AsyncSession, room_id: UUID, user_id: UUID) -> Ro
     return room
 
 
+def role_name_key(name):
+    return unicode_normalize('NFC',name.strip()).casefold()
+
+
 async def check_unique_name(db: AsyncSession, room_id: UUID, name: str, except_id: UUID | None = None) -> None:
     roles = (await db.scalars(select(RoleDefinition).where(RoleDefinition.room_id == room_id))).all()
-    if any(role.id != except_id and role.name.casefold() == name.casefold() for role in roles):
+    if any(role.id != except_id and role_name_key(role.name) == role_name_key(name) for role in roles):
         raise HTTPException(status_code=409, detail="Tên role đã có trong bộ này")
 
 
@@ -172,7 +198,18 @@ async def get_catalog(room_id: UUID, user: User = Depends(current_user),
                               .order_by(RoleDefinition.name))).all()
     return CatalogOutput(name=role_set.name if role_set else "Bộ role của phòng", locked=False,
                          distribution_mode=None,
+                         catalog_version=role_set.catalog_version if role_set else 0,
+                         distribution_preferences=role_set.distribution_preferences if role_set else {},
                          roles=[RoleOutput.model_validate(role_data(role)) for role in roles])
+
+
+async def bump_catalog(db, room_id):
+    role_set = await db.get(RoleSet, room_id)
+    if role_set is None:
+        role_set = RoleSet(room_id=room_id, catalog_version=0)
+        db.add(role_set)
+    role_set.catalog_version = (role_set.catalog_version or 0) + 1
+    return role_set
 
 
 @router.patch("/role-set", response_model=CatalogOutput)
@@ -186,6 +223,7 @@ async def rename_set(room_id: UUID, body: SetNameInput, user: User = Depends(cur
     role_set.name = body.name.strip()
     if not role_set.name:
         raise HTTPException(status_code=422, detail="Tên bộ role không được để trống")
+    await bump_catalog(db, room_id)
     await append_event(db, room_id, user.id, "role_set.renamed", "room", {"name": role_set.name})
     await db.commit()
     return await get_catalog(room_id, user, db)
@@ -195,12 +233,15 @@ async def rename_set(room_id: UUID, body: SetNameInput, user: User = Depends(cur
 async def create_role(room_id: UUID, body: RoleInput, user: User = Depends(current_user),
                       db: AsyncSession = request_db) -> RoleOutput:
     await locked_host_room(db, room_id, user.id)
+    if await db.scalar(select(func.count()).select_from(RoleDefinition).where(RoleDefinition.room_id == room_id)) >= 100:
+        raise HTTPException(413, "Một phòng tối đa 100 loại role")
     data = normalize(body)
     await validate_role_icon(db, room_id, body)
     await check_unique_name(db, room_id, data["name"])
     role = RoleDefinition(room_id=room_id, **data)
     db.add(role)
     await db.flush()
+    await bump_catalog(db, room_id)
     await append_event(db, room_id, user.id, "role.created", "room", role_data(role))
     await db.commit()
     return RoleOutput.model_validate(role_data(role))
@@ -219,6 +260,7 @@ async def update_role(room_id: UUID, role_id: UUID, body: RoleInput,
     previous = role_data(role)
     for key, value in data.items():
         setattr(role, key, value)
+    await bump_catalog(db, room_id)
     await append_event(db, room_id, user.id, "role.updated", "room",
                        {**role_data(role), "previous": previous, "current": role_data(role)})
     await db.commit()
@@ -236,6 +278,7 @@ async def update_role_quantity(room_id: UUID, role_id: UUID, body: QuantityInput
     if role.quantity != body.quantity:
         previous = role.quantity
         role.quantity = body.quantity
+        await bump_catalog(db, room_id)
         await append_event(db, room_id, user.id, "role.quantity_updated", "room",
                            {"role_id": str(role_id), "name": role.name,
                             "previous": previous, "quantity": body.quantity})
@@ -251,6 +294,9 @@ async def delete_role(room_id: UUID, role_id: UUID, user: User = Depends(current
     if role is None or role.room_id != room_id:
         raise HTTPException(status_code=404, detail="Không tìm thấy role")
     await db.delete(role)
+    role_set=await bump_catalog(db, room_id)
+    preferences=role_set.distribution_preferences or {}
+    role_set.distribution_preferences={**preferences,'candidate_role_ids':[key for key in preferences.get('candidate_role_ids',[]) if key!=str(role_id)]}
     await append_event(db, room_id, user.id, "role.deleted", "room",
                        {"role_id": str(role_id), "name": role.name})
     await db.commit()
@@ -281,6 +327,7 @@ async def add_sample_roles(room_id: UUID, user: User = Depends(current_user),
         raise HTTPException(status_code=409, detail="Bộ role đã có nội dung")
     for sample in SAMPLE_ROLES:
         db.add(RoleDefinition(room_id=room_id, **normalize(RoleInput.model_validate(sample))))
+    await bump_catalog(db, room_id)
     await append_event(db, room_id, user.id, "role_set.sample_added", "room",
                        {"names": [role["name"] for role in SAMPLE_ROLES]})
     await db.commit()

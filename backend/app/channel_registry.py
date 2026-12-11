@@ -19,7 +19,7 @@ async def register_channels(db: AsyncSession, room_id: UUID, entries: set[tuple[
 
 async def register_for_event(db: AsyncSession, room_id: UUID, kind: str, payload: dict) -> None:
     entries: set[tuple[str, str]] = set()
-    if kind in {"room.created", "game.started", "role_set.sample_added"}:
+    if kind in {"room.created", "game.started", "role_set.sample_added", "role_set.applied"}:
         entries.update((name, "") for name in ("common", "announcement", "vote"))
         entries.update(("moderator_dm", str(user_id)) for user_id in (await db.scalars(
             select(RoomMember.user_id).where(RoomMember.room_id == room_id))).all())

@@ -135,7 +135,7 @@
 .home-ui .dialog::backdrop { background: #000a; }
 .home-ui .dialog-head { flex: none; padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
 .home-ui .dialog-head h2 { font-size: 18px; flex: 1; overflow-wrap: anywhere; }
-.home-ui .dialog-body { min-height: 0; overflow: auto; padding: 20px; overscroll-behavior: contain; }
+.home-ui .dialog-body { min-height: 0; overflow: auto; padding: 20px; overscroll-behavior: contain; overflow-wrap:anywhere; }
 .home-ui .dialog-body > p { margin-bottom: 16px; }
 .home-ui .dialog-footer { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; flex: none; }
 .home-ui .dialog-footer .footer-note { margin-right: auto; color: var(--muted); font-size: 12px; }

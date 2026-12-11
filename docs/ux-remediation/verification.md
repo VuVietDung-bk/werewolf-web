@@ -1,5 +1,7 @@
 # Kiểm chứng UXR / UXH · 11/12/2026
 
+**Cập nhật sau báo cáo:** giới hạn nhập mới đã đổi từ 120/80 xuống 20 cho tên phòng/người chơi; [chính sách và lượt kiểm tra mới](../ux-home/name-limits.md). Các số liệu/ảnh cũ bên dưới giữ nguyên theo lượt nghiệm thu trước thay đổi.
+
 **Đạt 57 nhóm UI trên từng cấu hình**, không có page error: PostgreSQL riêng và Redis + outbox worker. Mỗi lượt dùng tài khoản/phòng mới tạo qua UI; không cộng backend/unit thành số thao tác UI. [Ma trận yêu cầu](completion.md) ghi đối chiếu từng UXR, cổng KT và HOME.A1–A10.
 
 | Suite | PostgreSQL | Redis | Phạm vi |

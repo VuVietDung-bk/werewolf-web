@@ -126,10 +126,10 @@ def main():
             h.get_by_role('button',name='Tạo phòng',exact=True).click()
             d=h.get_by_role('dialog',name='Tạo phòng',exact=True)
             d.get_by_label('Tên hiển thị',exact=True).fill('Chủ UXR')
-            long_name='Phòng sương '+('Đ'*(120-len('Phòng sương ')))
-            assert len(long_name)==120
+            long_name='Phòng sương '+('Đ'*(20-len('Phòng sương ')))
+            assert len(long_name)==20
             d.get_by_label('Tên phòng',exact=True).fill(long_name)
-            expect(d.locator('.character-count')).to_have_text('120/120')
+            expect(d.locator('.character-count')).to_have_text('20/20')
             d.get_by_label('Tên phòng',exact=True).press('End');d.get_by_label('Tên phòng',exact=True).type('x')
             expect(d.get_by_label('Tên phòng',exact=True)).to_have_value(long_name)
             d.get_by_label('Tên phòng',exact=True).fill('Phòng kiểm tra UXR')
@@ -187,7 +187,7 @@ def main():
             passed('host-and-player-cancel-logout-and-reopen-real-persistent-browser-profile-keeps-room')
 
             nav(h,'Role','Bộ role')
-            expect(h.get_by_role('button',name='Nạp bộ role mẫu',exact=True)).to_be_visible()
+            expect(h.get_by_role('button',name='Nạp bộ role…',exact=True)).to_be_visible()
             add_role(h,'Tiên Tri UXR','Làng','')
             add_role(h,'Sói đầu đàn UXR','Sói','Sói')
             add_role(h,'Sói chiến binh UXR','Sói','Sói')

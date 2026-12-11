@@ -29,8 +29,8 @@ def test_corrections_and_failed_action_rollback(monkeypatch) -> None:
                 httpx.AsyncClient(transport=transport, base_url="http://test")) for _ in range(3)]
             try:
                 for client, name in ((host, "Quản trò đính chính"),
-                                     (player, "Người chơi đính chính"),
-                                     (outsider, "Người ngoài đính chính")):
+                                     (player, "Người chơi sửa"),
+                                     (outsider, "Ngoài phòng sửa")):
                     response = await post(client, "/api/auth/guest", {"display_name": name})
                     assert response.status_code == 200
                     user_ids.append(response.json()["id"])

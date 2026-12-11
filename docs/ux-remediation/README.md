@@ -1,5 +1,7 @@
 # Xử lý UXR và triển khai trang chủ · 11/12/2026
 
+**Cập nhật sau báo cáo:** giới hạn nhập mới đã đổi từ 120/80 xuống 20 cho tên phòng/người chơi; [chính sách và lượt kiểm tra mới](../ux-home/name-limits.md). Các số liệu/ảnh cũ bên dưới giữ nguyên theo lượt nghiệm thu trước thay đổi.
+
 Đợt này sửa các phát hiện trong [lượt đánh giá UX](../ux-review-20261210/README.md) và đưa [thiết kế trang chủ đã duyệt](../ux-home/PLAN.md) vào ứng dụng. Đã nghiệm thu UXR và UXH qua 57 nhóm UI trên mỗi cấu hình; không có page error. Trạng thái từng cổng nằm trong [ma trận nghiệm thu](completion.md).
 
 ## Thay đổi trong sản phẩm

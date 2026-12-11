@@ -8,7 +8,7 @@
 .chat-panel .u3-message-list .u3-avatar { grid-column: 1; grid-row: 1; display: grid; place-items: center; align-self: start; width: 38px; height: 38px; border-radius: 50%; background: #5865a4; color: #fff; font-size: 19px; font-weight: 650; user-select: none; }
 .chat-panel .u3-message-list .u3-message-content { display: block; min-width: 0; color: #f2f3f5; font-size: 15px; }
 .chat-panel .u3-message-list .u3-message-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; min-width: 0; line-height: 22px; }
-.chat-panel .u3-message-heading strong { font-size: 15px; font-weight: 650; }
+.chat-panel .u3-message-heading strong { font-size: 15px; font-weight: 650; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .chat-panel .u3-message-list .u3-message-heading time { margin: 0; color: #b5bac1; font-size: 11px; }
 .chat-panel .u3-message-heading small { color: #b5bac1; font-size: 11px; }
 .chat-panel .u3-message-list .u3-message-content > p { margin: 0; white-space: pre-wrap; line-height: 22px; font-size: 15px; color: #dbdee1; }

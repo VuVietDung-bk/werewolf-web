@@ -122,7 +122,7 @@ def test_one_active_room_and_next_game_keeps_history() -> None:
                 assert (await post(second, "/api/rooms/join", {
                     "code": old["code"], "accept_postgame_transcript": True})).status_code == 200
                 assert (await post(host, "/api/rooms", {
-                    "name": "Không thể tạo song song", "seat_limit": 2})).status_code == 409
+                    "name": "Tạo phòng song song", "seat_limit": 2})).status_code == 409
                 next_base = f"/api/rooms/{next_room['id']}"
                 assert (await host.patch(f"{next_base}/settings", json={
                     "name": "Làng cũ", "seat_limit": 2, "registration_open": False},

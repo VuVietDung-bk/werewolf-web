@@ -38,13 +38,13 @@ def main():
         def close_registration(page):
             nav(page,'Quản lý','Thông tin phòng');page.get_by_role('button',name='Cài đặt phòng',exact=True).click();d=page.get_by_role('dialog',name='Cài đặt phòng',exact=True);d.get_by_label('Tiếp tục nhận người chơi',exact=True).uncheck();d.get_by_role('button',name='Lưu cài đặt',exact=True).click();expect(d).not_to_be_visible()
         def random_roles(page):
-            nav(page,'Role','Phát role');page.get_by_role('button',name='Phát role ngẫu nhiên',exact=True).click();page.get_by_role('dialog',name='Bắt đầu phát role?',exact=True).get_by_role('button',name='Xác nhận phát role',exact=True).click();expect(page.get_by_role('button',name='Bắt đầu ngày 0',exact=True)).to_be_visible()
+            nav(page,'Role','Phát role');page.get_by_role('button',name='Phát ngẫu nhiên',exact=False).click();page.get_by_role('button',name='Phát role ngẫu nhiên',exact=True).click();page.get_by_role('dialog',name='Bắt đầu phát role?',exact=True).get_by_role('button',name='Xác nhận phát role',exact=True).click();expect(page.get_by_role('button',name='Bắt đầu ngày 0',exact=True)).to_be_visible()
         try:
             h=new();h.get_by_role('button',name='Tạo phòng',exact=True).click();d=h.get_by_role('dialog',name='Tạo phòng',exact=True)
             d.get_by_label('Tên hiển thị',exact=True).fill('Chủ vòng đời UXR');d.get_by_label('Tên phòng',exact=True).fill('Vòng đời UXR');d.get_by_label('Số ghế người chơi',exact=True).fill('3');d.get_by_role('button',name='Tạo phòng',exact=True).click();expect(h.locator('.room-topbar')).to_be_visible()
             nav(h,'Quản lý','Thông tin phòng');code=h.locator('.invite-line strong').inner_text()
             a=new();b=new();join(a,'Mai vòng đời',code);join(b,'Nam vòng đời',code)
-            nav(h,'Role','Bộ role');h.get_by_role('button',name='Nạp bộ role mẫu',exact=True).click();expect(h.locator('.role-library-row')).to_have_count(4)
+            nav(h,'Role','Bộ role');h.get_by_role('button',name='Nạp bộ role…',exact=True).click();h.get_by_role('dialog').get_by_role('button',name='Chọn Bộ khởi đầu4 role',exact=True).click();h.get_by_role('dialog').get_by_role('button',name='Xác nhận áp dụng',exact=True).click();expect(h.locator('.role-library-row')).to_have_count(4)
             h.get_by_role('button',name='Sửa Xạ thủ',exact=True).click();d=h.get_by_role('dialog',name='Sửa role',exact=True)
             original=d.get_by_label('Mô tả đầy đủ điều kiện, giới hạn và cách dùng',exact=True).input_value()
             for width,height in [(1440,900),(1024,768),(390,844),(320,740)]:
